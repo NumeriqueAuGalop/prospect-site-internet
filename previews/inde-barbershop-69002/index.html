@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indé Barbershop | Barbier à Lyon</title>
+  <meta name="description" content="Indé Barbershop, barbier à Lyon 2, quai Jules Courmont. Taille de barbe, coupe homme et soins dans un cadre soigné au cœur de Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1115;
+      --surface:#171a20;
+      --text:#f5f1e8;
+      --muted:#c9c0b1;
+      --line:rgba(255,255,255,.1);
+      --primary:#d8b37a;
+      --secondary:#232833;
+      --accent:#7ee0c3;
+      --shadow:0 20px 60px rgba(0,0,0,.28);
+      --radius:24px;
+      --radius-sm:18px;
+      --header-h:78px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(216,179,122,.16), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(126,224,195,.1), transparent 22%),
+        linear-gradient(180deg, #0d0f13 0%, #11151b 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px, calc(100% - 32px));margin-inline:auto}
+    .section{padding:88px 0}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      min-height:44px;padding:10px 16px;border-radius:999px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+      color:var(--muted);font-size:.95rem;
+    }
+    .demo-band{
+      position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1200;
+      padding:8px 14px;border-radius:999px;font-size:.82rem;letter-spacing:.02em;
+      background:rgba(15,17,21,.78);color:var(--text);border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(10px);
+    }
+
+    header.site-header{
+      position:fixed;top:0;left:0;right:0;z-index:1100;
+      background:rgba(15,17,21,.55);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-wrap{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.01em;
+      min-height:44px;
+    }
+    .brand-mark{
+      width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(216,179,122,.2), rgba(126,224,195,.14));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+      color:var(--primary);
+      flex:0 0 auto;
+    }
+    .brand small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+    nav ul{list-style:none;display:flex;gap:8px;padding:0;margin:0}
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:0 14px;border-radius:999px;color:var(--muted);
+    }
+    nav a:hover, nav a:focus-visible{background:rgba(255,255,255,.06);color:var(--text)}
+
+    .menu-toggle{display:none}
+    .burger{
+      display:none;cursor:pointer;min-width:44px;min-height:44px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.1);align-items:center;justify-content:center;
+      background:rgba(255,255,255,.04)
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:'';display:block;width:18px;height:2px;background:var(--text);border-radius:2px;position:relative;
+      transition:transform .28s ease, opacity .28s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .hero{
+      position:relative;min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--header-h) + 38px);
+      overflow:hidden;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+    .eyebrow{color:var(--primary);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+    h1,h2,h3{margin:0;line-height:1.02}
+    h1{
+      font-family:'Syne',system-ui,sans-serif;font-size:clamp(3rem, 8vw, 6.5rem);
+      letter-spacing:-.04em;max-width:10ch;margin-top:12px;
+    }
+    .hero p.lead{
+      font-size:clamp(1.05rem, 2vw, 1.25rem);color:var(--muted);max-width:58ch;margin:20px 0 0;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{
+      min-height:48px;padding:0 20px;border-radius:16px;border:1px solid transparent;
+      display:inline-flex;align-items:center;justify-content:center;font-weight:800;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .btn-primary{background:var(--primary);color:#19140f;box-shadow:0 10px 30px rgba(216,179,122,.25)}
+    .btn-secondary{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:var(--text)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+
+    .hero-card{
+      position:relative;padding:24px;border-radius:32px;overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+    }
+    .hero-card::before{
+      content:'';position:absolute;inset:auto -10% -20% auto;width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle, rgba(126,224,195,.18), transparent 65%);
+    }
+    .hero-card svg{width:100%;height:auto}
+    .quick-points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+    .quick-points div{
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;padding:14px;color:var(--muted)
+    }
+
+    .section-title{font-family:'Syne',system-ui,sans-serif;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em;margin-top:12px}
+    .section-intro{color:var(--muted);max-width:62ch;margin-top:14px}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:34px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+      padding:24px;box-shadow:var(--shadow);transition:transform .28s ease, border-color .28s ease;
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(216,179,122,.35)}
+    .card h3{font-size:1.25rem;margin-top:14px}
+    .card p{color:var(--muted);margin:10px 0 0}
+    .span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}
+    .icon{
+      width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+      background:rgba(216,179,122,.12);color:var(--primary);border:1px solid rgba(216,179,122,.18)
+    }
+
+    .hours-wrap,.reviews-wrap,.contact-wrap{
+      margin-top:34px;background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)
+    }
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:14px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+    th{color:var(--text)}
+    td{color:var(--muted)}
+    tr:last-child td{border-bottom:0}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-item{
+      padding:20px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)
+    }
+    .contact-item strong{display:block;margin-bottom:8px}
+    .contact-item a{color:var(--accent);font-weight:700}
+
+    footer{
+      padding:28px 0 110px;color:var(--muted);border-top:1px solid rgba(255,255,255,.08);margin-top:40px
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:1150;display:none;
+      gap:12px;padding:10px;border-radius:22px;background:rgba(15,17,21,.78);
+      backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)
+    }
+    .mobile-bar a{
+      flex:1;min-height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800
+    }
+    .mobile-bar a:first-child{background:var(--primary);color:#19140f}
+    .mobile-bar a:last-child{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.08)}
+
+    .reveal{opacity:0;transform:translateY(16px);animation:rise .8s ease forwards}
+    .reveal:nth-child(2){animation-delay:.08s}
+    .reveal:nth-child(3){animation-delay:.16s}
+    .reveal:nth-child(4){animation-delay:.24s}
+    @keyframes rise{to{opacity:1;transform:none}}
+
+    @media (max-width: 920px){
+      .hero-grid,.contact-grid{grid-template-columns:1fr}
+      .span-4,.span-5,.span-6,.span-7{grid-column:span 6}
+    }
+
+    @media (max-width: 760px){
+      .demo-band{top:auto;bottom:82px}
+      .burger{display:flex}
+      nav{
+        position:absolute;top:calc(100% + 8px);left:16px;right:16px;opacity:0;pointer-events:none;transform:translateY(-8px);
+        transition:opacity .25s ease, transform .25s ease;
+      }
+      nav ul{
+        flex-direction:column;padding:10px;background:rgba(18,21,27,.94);backdrop-filter:blur(16px);
+        border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:var(--shadow)
+      }
+      nav a{justify-content:flex-start;padding:12px 14px}
+      .menu-toggle:checked ~ nav{opacity:1;pointer-events:auto;transform:none}
+      .menu-toggle:checked + .burger span{background:transparent}
+      .menu-toggle:checked + .burger span::before{transform:translateY(6px) rotate(45deg)}
+      .menu-toggle:checked + .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+      .span-4,.span-5,.span-6,.span-7{grid-column:1/-1}
+      .section{padding:72px 0}
+      .mobile-bar{display:flex}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Barbershop",
+    "name": "Indé Barbershop",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3 quai Jules Courmont",
+      "postalCode": "69002",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33658229648"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-band">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand" aria-label="Indé Barbershop - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 3h10v4a5 5 0 1 1-10 0V3Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9 12v7m6-7v7M7.5 19h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Indé Barbershop<small>Barbier à Lyon 2</small></span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu">
+      <label for="menu-toggle" class="burger" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-label="Accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="tag">Barbier indépendant · Presqu'île, Lyon 2</div>
+          <p class="eyebrow">Coupe, barbe, précision</p>
+          <h1>Indé Barbershop</h1>
+          <p class="lead">Retrouvez-nous quai Jules Courmont, à deux pas de Bellecour, pour une coupe nette, une barbe soignée et un moment à part au cœur de Lyon.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Prendre rendez-vous</a>
+            <a href="tel:0658229648" class="btn btn-secondary">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal" aria-hidden="true">
+          <svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration barbier">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d8b37a" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#7ee0c3" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+            <rect x="28" y="26" width="504" height="368" rx="34" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.08)"/>
+            <circle cx="144" cy="118" r="58" fill="url(#g1)" opacity="0.18"/>
+            <circle cx="436" cy="300" r="72" fill="url(#g1)" opacity="0.12"/>
+            <g transform="translate(120 82)">
+              <rect x="115" y="30" width="90" height="150" rx="40" fill="none" stroke="#d8b37a" stroke-width="10"/>
+              <path d="M115 92H75c-17 0-30 13-30 30s13 30 30 30h40" fill="none" stroke="#7ee0c3" stroke-width="10" stroke-linecap="round"/>
+              <path d="M205 92h40c17 0 30 13 30 30s-13 30-30 30h-40" fill="none" stroke="#7ee0c3" stroke-width="10" stroke-linecap="round"/>
+              <path d="M145 182v54m30-54v54M122 236h76" stroke="#f5f1e8" stroke-width="10" stroke-linecap="round"/>
+              <path d="M70 248c22 16 47 24 75 24 28 0 53-8 75-24" fill="none" stroke="#d8b37a" stroke-width="10" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="quick-points">
+            <div>Coupe homme soignée</div>
+            <div>Taille de barbe précise</div>
+            <div>Adresse centrale à Lyon 2</div>
+            <div>Accueil sur rendez-vous</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="tag">Services</div>
+        <h2 class="section-title">Nos prestations</h2>
+        <p class="section-intro">Chez Indé Barbershop, nous prenons le temps de travailler la coupe, la ligne et la finition pour un résultat propre, durable et adapté à votre style.</p>
+
+        <div class="bento">
+          <article class="card span-7 reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 4l12 12M9 3l9 9M5 8l11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Coupe homme</h3>
+            <p>Dégradé, coupe courte, longueur maîtrisée ou entretien régulier : nous réalisons une coupe nette, équilibrée et adaptée à votre visage.</p>
+          </article>
+
+          <article class="card span-5 reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10v4a5 5 0 1 1-10 0V4Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12v7m6-7v7M7.5 19h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Taille de barbe</h3>
+            <p>Contours précis, lignes propres et longueur harmonieuse pour une barbe entretenue avec soin.</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12c2-4 6-6 8-6s6 2 8 6c-2 4-6 6-8 6s-6-2-8-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>Rasage de finition</h3>
+            <p>Travail des contours et finitions soignées pour un rendu net au plus près du détail.</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M5 8h14M7 16h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Entretien régulier</h3>
+            <p>Un passage rapide pour garder une coupe fraîche et une barbe propre entre deux transformations.</p>
+          </article>
+
+          <article class="card span-4 reveal">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 18c2-4 4-6 6-6s4 2 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 10a4 4 0 1 1 8 0" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <h3>Conseil style</h3>
+            <p>Nous vous orientons vers la coupe et la barbe qui correspondent à votre implantation, vos habitudes et votre allure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires">
+      <div class="container">
+        <div class="tag">Horaires</div>
+        <h2 class="section-title">Nous trouver au bon moment</h2>
+        <div class="hours-wrap reveal">
+          <p style="margin:0 0 10px;color:var(--muted)">Horaires à compléter</p>
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr><th>Jour</th><th>Ouverture</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis">
+      <div class="container">
+        <div class="tag">Avis clients</div>
+        <h2 class="section-title">Ils parlent de nous</h2>
+        <div class="reviews-wrap reveal">
+          <p style="margin:0;color:var(--muted)">Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="tag">Contact</div>
+        <h2 class="section-title">Passez nous voir</h2>
+        <p class="section-intro">Indé Barbershop vous accueille à Lyon 2, sur le quai Jules Courmont, dans le secteur Bellecour / Presqu'île.</p>
+
+        <div class="contact-wrap reveal">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <strong>Adresse</strong>
+              <p style="margin:0 0 12px">3 quai Jules Courmont<br>69002 Lyon</p>
+              <a href="https://www.google.com/maps/search/?api=1&query=3+quai+Jules+Courmont,+69002+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+            </div>
+
+            <div class="contact-item">
+              <strong>Téléphone</strong>
+              <p style="margin:0 0 12px"><a href="tel:0658229648">06 58 22 96 48</a></p>
+              <p style="margin:0;color:var(--muted)">Pour votre coupe ou votre barbe, contactez-nous directement.</p>
+            </div>
+
+            <div class="contact-item">
+              <strong>Plan d'accès</strong>
+              <p style="margin:0;color:var(--muted)">À deux pas de la place Bellecour et des quais du Rhône. Métro A et D : Bellecour. Stations de bus et vélos en libre-service à proximité immédiate.</p>
+            </div>
+
+            <div class="contact-item">
+              <strong>Prendre rendez-vous</strong>
+              <p style="margin:0 0 12px;color:var(--muted)">Nous vous recevons dans une ambiance soignée et attentive au détail.</p>
+              <a href="tel:0658229648">Appeler maintenant</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong style="color:var(--text)">Indé Barbershop</strong><br>
+      3 quai Jules Courmont, 69002 Lyon<br>
+      © Indé Barbershop
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:0658229648">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=3+quai+Jules+Courmont,+69002+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=inde-barbershop-69002" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
