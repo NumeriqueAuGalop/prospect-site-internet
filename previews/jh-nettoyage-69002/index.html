@@ -4,270 +4,260 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JH NETTOYAGE | Nettoyage à Lyon</title>
-  <meta name="description" content="JH NETTOYAGE, entreprise de nettoyage à Lyon 2e. Entretien de bureaux, commerces, vitres et remise en état à Lyon.">
+  <meta name="description" content="JH NETTOYAGE, entreprise de nettoyage à Lyon 2e, Rue de la République. Entretien régulier, remise en état et nettoyage soigné au cœur de Lyon.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#f4fbfb;
-      --surface:#ffffff;
-      --text:#0d1b2a;
-      --muted:#536471;
-      --primary:#0f766e;
-      --secondary:#164e63;
-      --accent:#22c55e;
-      --line:rgba(13,27,42,.08);
-      --shadow:0 10px 30px rgba(15,118,110,.10), 0 2px 10px rgba(13,27,42,.05);
+      --bg:#f5fbff;
+      --primary:#0f3d56;
+      --secondary:#7dd3e8;
+      --accent:#19c37d;
+      --text:#123042;
+      --muted:#5b7485;
+      --card:rgba(255,255,255,.72);
+      --line:rgba(15,61,86,.12);
+      --shadow:0 20px 60px rgba(15,61,86,.12);
       --radius:24px;
-      --radius-sm:18px;
-      --max:1200px;
-      --header:74px;
+      --radius-lg:34px;
+      --max:1180px;
+      --header-h:74px;
     }
 
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
       margin:0;
-      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
       color:var(--text);
       background:
-        radial-gradient(circle at top left, rgba(34,197,94,.10), transparent 28%),
-        radial-gradient(circle at top right, rgba(15,118,110,.14), transparent 22%),
-        linear-gradient(180deg,#f7fdfd 0%, #eff8f8 100%);
+        radial-gradient(circle at 10% 10%, rgba(125,211,232,.28), transparent 28%),
+        radial-gradient(circle at 90% 15%, rgba(25,195,125,.14), transparent 22%),
+        linear-gradient(180deg,#f8fdff 0%, #eef8fd 100%);
       line-height:1.6;
     }
 
     a{color:inherit;text-decoration:none}
-    img,svg{display:block;max-width:100%}
-    .container{width:min(calc(100% - 32px), var(--max));margin-inline:auto}
-    .demo-banner{
+    img,svg{max-width:100%;display:block}
+    .container{width:min(calc(100% - 32px),var(--max));margin-inline:auto}
+    .demo-bar{
+      position:sticky;top:0;z-index:60;
       text-align:center;
-      background:#0d1b2a;
-      color:#fff;
-      font-size:.82rem;
       padding:8px 12px;
-      letter-spacing:.02em;
+      font-size:.9rem;
+      color:#083147;
+      background:rgba(255,255,255,.72);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(8,49,71,.08);
     }
 
     .site-header{
-      position:sticky;top:0;z-index:50;
-      backdrop-filter:blur(14px);
-      -webkit-backdrop-filter:blur(14px);
-      background:rgba(255,255,255,.72);
-      border-bottom:1px solid rgba(255,255,255,.4);
+      position:sticky;top:41px;z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(255,255,255,.62);
+      border-bottom:1px solid var(--line);
     }
     .nav-wrap{
-      min-height:var(--header);
+      min-height:var(--header-h);
       display:flex;align-items:center;justify-content:space-between;gap:16px;
     }
     .brand{
       display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;
+      min-height:44px;
     }
-    .brand-badge{
+    .brand-mark{
       width:42px;height:42px;border-radius:14px;
-      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      background:linear-gradient(135deg,var(--primary),#19607f 58%,var(--secondary));
       box-shadow:var(--shadow);
-      display:grid;place-items:center;color:#fff;flex:none;
+      display:grid;place-items:center;color:white;font-weight:800;
     }
-    .brand-badge svg{width:22px;height:22px}
-    .brand-name{font-family:Manrope,Inter,sans-serif;font-size:1rem}
+    .brand small{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
 
-    #nav-toggle{display:none}
-    .burger{
-      display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
-      width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
-      background:rgba(255,255,255,.8);cursor:pointer;
+    .nav-links{display:flex;align-items:center;gap:10px}
+    .nav-links a{
+      min-height:44px;display:inline-flex;align-items:center;
+      padding:0 14px;border-radius:999px;color:var(--text);font-weight:600;
     }
-    .burger span{
-      width:22px;height:2px;background:var(--text);border-radius:2px;margin-inline:auto;
-      transition:transform .3s ease, opacity .3s ease;
-    }
+    .nav-links a:hover,.nav-links a:focus-visible{background:rgba(15,61,86,.06);outline:none}
 
-    .nav-menu{
-      position:fixed;left:16px;right:16px;top:calc(var(--header) + 10px);
-      background:rgba(255,255,255,.94);
-      backdrop-filter:blur(18px);
-      -webkit-backdrop-filter:blur(18px);
-      border:1px solid rgba(13,27,42,.08);
-      border-radius:22px;
-      box-shadow:var(--shadow);
-      padding:10px;
-      display:none;
-    }
-    .nav-menu a{
-      display:block;padding:14px 16px;border-radius:14px;font-weight:600;min-height:44px;
-    }
-    .nav-menu a:hover,.nav-menu a:focus-visible{background:#f2f7f7;outline:none}
-    #nav-toggle:checked ~ .nav-menu{display:block}
-    #nav-toggle:checked + label .l1{transform:translateY(7px) rotate(45deg)}
-    #nav-toggle:checked + label .l2{opacity:0}
-    #nav-toggle:checked + label .l3{transform:translateY(-7px) rotate(-45deg)}
+    #nav-toggle,.burger{display:none}
 
     .hero{
       position:relative;
+      min-height:calc(100svh - 115px);
+      display:flex;align-items:center;
+      padding:52px 0 34px;
       overflow:hidden;
-      padding:36px 0 28px;
     }
     .hero-grid{
-      display:grid;gap:24px;align-items:center;
-      min-height:calc(100svh - var(--header) - 40px);
-    }
-    .hero-card,.hero-visual,.section-card,.service-card,.hours-card,.reviews-card,.contact-card{
-      background:rgba(255,255,255,.82);
-      border:1px solid rgba(255,255,255,.7);
-      box-shadow:var(--shadow);
-      border-radius:var(--radius);
-    }
-    .hero-card{
-      padding:28px;
-      position:relative;
-      overflow:hidden;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:28px;align-items:center;
     }
     .eyebrow{
       display:inline-flex;align-items:center;gap:8px;
-      padding:8px 12px;border-radius:999px;
-      background:rgba(15,118,110,.08);color:var(--secondary);font-weight:700;font-size:.92rem;
+      padding:8px 12px;border:1px solid rgba(15,61,86,.1);
+      border-radius:999px;background:rgba(255,255,255,.65);
+      color:var(--primary);font-weight:700;font-size:.92rem;
     }
     h1{
-      font-family:Manrope,Inter,sans-serif;
-      font-size:clamp(2.4rem,8vw,5.5rem);
-      line-height:.95;
-      letter-spacing:-.04em;
-      margin:16px 0 16px;
+      margin:16px 0 14px;
+      font-family:'Manrope','Inter',sans-serif;
+      font-size:clamp(2.7rem,7vw,5.8rem);
+      line-height:.95;letter-spacing:-.05em;
+      color:var(--primary);
     }
     .hero p{
-      margin:0 0 22px;color:var(--muted);font-size:1.05rem;max-width:58ch;
+      font-size:clamp(1rem,2vw,1.18rem);
+      color:var(--muted);
+      max-width:62ch;
+      margin:0 0 26px;
     }
-    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
     .btn{
-      min-height:48px;
-      padding:14px 18px;border-radius:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      min-height:52px;padding:0 20px;border-radius:16px;
+      display:inline-flex;align-items:center;justify-content:center;
+      font-weight:800;letter-spacing:.01em;transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      border:1px solid transparent;
     }
-    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 12px 24px rgba(15,118,110,.22)}
-    .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--text)}
+    .btn-primary{background:var(--accent);color:#062f20;box-shadow:0 14px 30px rgba(25,195,125,.22)}
+    .btn-secondary{background:rgba(255,255,255,.8);border-color:var(--line);color:var(--primary)}
     .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
 
-    .hero-visual{
-      padding:18px;
-      min-height:280px;
-      display:grid;place-items:center;
-      background:
-        linear-gradient(135deg, rgba(15,118,110,.10), rgba(22,78,99,.05)),
-        rgba(255,255,255,.85);
+    .hero-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.52));
+      border:1px solid rgba(255,255,255,.6);
+      backdrop-filter:blur(16px);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      padding:22px;
     }
-    .hero-visual svg{width:min(100%,460px);height:auto}
+    .hero-badges{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    .badge-card,.mini-card,.service-card,.hours-card,.review-card,.contact-card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.68);
+      backdrop-filter:blur(12px);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+    }
+    .badge-card{padding:18px}
+    .badge-card strong{display:block;font-size:1.05rem;color:var(--primary)}
+    .badge-card span{color:var(--muted);font-size:.95rem}
 
-    section{padding:24px 0}
-    .section-head{margin-bottom:18px}
-    .section-head h2{
+    .section{padding:34px 0}
+    .section-title{
       margin:0 0 8px;
-      font-family:Manrope,Inter,sans-serif;
-      font-size:clamp(1.7rem,4vw,3rem);
-      line-height:1;
-      letter-spacing:-.03em;
+      font-family:'Manrope','Inter',sans-serif;
+      font-size:clamp(1.9rem,4vw,3rem);
+      line-height:1;letter-spacing:-.04em;color:var(--primary);
     }
-    .section-head p{margin:0;color:var(--muted)}
+    .section-intro{margin:0 0 24px;color:var(--muted);max-width:70ch}
 
-    .services-grid{
-      display:grid;gap:16px;
-      grid-template-columns:1fr;
+    .bento{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:18px;
     }
     .service-card{
-      padding:22px;position:relative;overflow:hidden;
-      transition:transform .25s ease, box-shadow .25s ease;
+      padding:22px;transition:transform .25s ease, box-shadow .25s ease;
+      min-height:210px;
     }
-    .service-card:hover,.service-card:focus-within{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,118,110,.12), 0 8px 18px rgba(13,27,42,.06)}
+    .service-card:hover,.service-card:focus-within{transform:translateY(-4px)}
+    .service-card:nth-child(1){grid-column:span 5}
+    .service-card:nth-child(2){grid-column:span 7}
+    .service-card:nth-child(3){grid-column:span 4}
+    .service-card:nth-child(4){grid-column:span 4}
+    .service-card:nth-child(5){grid-column:span 4}
     .service-icon{
-      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;
-      background:linear-gradient(135deg,var(--primary),var(--secondary));margin-bottom:14px;
+      width:54px;height:54px;border-radius:18px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(125,211,232,.25),rgba(25,195,125,.14));
+      margin-bottom:16px;
     }
-    .service-card h3{margin:0 0 8px;font-size:1.08rem}
+    .service-card h3{margin:0 0 8px;color:var(--primary);font-size:1.16rem}
     .service-card p{margin:0;color:var(--muted)}
 
-    .hours-card,.reviews-card,.contact-card{padding:24px}
-    .hours-table{width:100%;border-collapse:collapse;margin-top:8px}
-    .hours-table th,.hours-table td{
-      text-align:left;padding:12px 0;border-bottom:1px solid var(--line);
+    .hours-grid,.reviews-grid,.contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:18px;
     }
-    .hours-table th{font-size:1rem}
-    .hours-note{margin:14px 0 0;color:var(--secondary);font-weight:700}
+    .hours-card,.review-card,.contact-card{padding:22px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+    th{color:var(--primary);font-size:.95rem}
+    td{color:var(--muted)}
 
-    .reviews-card p,.contact-card p{margin:0;color:var(--muted)}
-    .contact-list{display:grid;gap:14px;margin-top:18px}
-    .contact-item{
-      display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
+    .note{
+      display:inline-block;margin-top:14px;padding:10px 12px;border-radius:14px;
+      background:rgba(25,195,125,.12);color:#14563d;font-weight:700;font-size:.95rem;
     }
-    .contact-icon{
-      width:44px;height:44px;border-radius:14px;background:#eef8f7;color:var(--secondary);display:grid;place-items:center;
-    }
-    .contact-item strong{display:block;margin-bottom:2px}
-    .map-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;color:var(--primary)}
 
-    .two-col{display:grid;gap:16px}
+    .contact-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+    .contact-list a{color:var(--primary);font-weight:700}
+    .map-link{display:inline-flex;margin-top:16px;font-weight:800;color:var(--primary)}
+    .map-link:hover,.map-link:focus-visible{text-decoration:underline;outline:none}
 
     footer{
-      padding:30px 0 100px;
+      padding:28px 0 92px;
       color:var(--muted);
     }
     .footer-card{
-      padding:20px 22px;
-      border-radius:22px;
-      background:rgba(255,255,255,.72);
-      border:1px solid rgba(13,27,42,.08);
+      padding:20px 22px;border-radius:24px;background:rgba(255,255,255,.66);border:1px solid var(--line)
     }
-    .footer-card strong{color:var(--text)}
 
-    .bottom-bar{
-      position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
-      display:grid;grid-template-columns:1fr 1fr;gap:10px;
-      padding:10px;
-      background:rgba(255,255,255,.88);
-      backdrop-filter:blur(14px);
-      -webkit-backdrop-filter:blur(14px);
-      border:1px solid rgba(13,27,42,.08);
-      border-radius:22px;
-      box-shadow:var(--shadow);
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+      display:none;grid-template-columns:1fr 1fr;gap:12px;
     }
-    .bottom-bar a{
-      min-height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;
+    .mobile-bar a{
+      min-height:56px;border-radius:18px;font-weight:800;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:var(--shadow)
     }
-    .bottom-bar .call{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}
-    .bottom-bar .route{background:#fff;border:1px solid var(--line)}
-
-    .reveal{opacity:0;transform:translateY(18px);animation:fadeUp .8s ease forwards}
-    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}.delay-4{animation-delay:.32s}
-    @keyframes fadeUp{to{opacity:1;transform:none}}
+    .mobile-bar a:first-child{background:var(--primary);color:#fff}
+    .mobile-bar a:last-child{background:var(--accent);color:#062f20}
 
     .sr-only{
-      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+      position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0
     }
 
-    @media (min-width: 860px){
-      .burger{display:none}
-      .nav-menu{
-        position:static;display:flex !important;box-shadow:none;background:transparent;border:0;padding:0;backdrop-filter:none;
+    .fade-up{animation:fadeUp .8s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    @media (max-width: 920px){
+      .hero-grid,.hours-grid,.reviews-grid,.contact-grid{grid-template-columns:1fr}
+      .bento{grid-template-columns:1fr}
+      .service-card:nth-child(n){grid-column:auto}
+      .site-header{top:41px}
+      .burger{
+        display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+        width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.75)
       }
-      .nav-menu a{padding:10px 14px}
-      .hero-grid{grid-template-columns:1.15fr .85fr}
-      .services-grid{
-        grid-template-columns:repeat(12,1fr);
+      .burger span,.burger span::before,.burger span::after{
+        content:'';display:block;width:20px;height:2px;background:var(--primary);border-radius:2px;position:relative;transition:.25s ease
       }
-      .services-grid .service-card:nth-child(1){grid-column:span 5}
-      .services-grid .service-card:nth-child(2){grid-column:span 7}
-      .services-grid .service-card:nth-child(3){grid-column:span 7}
-      .services-grid .service-card:nth-child(4){grid-column:span 5}
-      .services-grid .service-card:nth-child(5){grid-column:span 6}
-      .services-grid .service-card:nth-child(6){grid-column:span 6}
-      .two-col{grid-template-columns:1fr 1fr}
-      .bottom-bar{display:none}
+      .burger span::before{position:absolute;top:-6px}
+      .burger span::after{position:absolute;top:6px}
+      .nav-links{
+        position:absolute;left:16px;right:16px;top:calc(100% + 8px);
+        display:grid;gap:8px;padding:14px;background:rgba(255,255,255,.88);
+        backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;
+        box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-6px);transition:.25s ease
+      }
+      #nav-toggle:checked ~ .nav-links{opacity:1;pointer-events:auto;transform:translateY(0)}
+      #nav-toggle:checked + .burger span{background:transparent}
+      #nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+      #nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+      .mobile-bar{display:grid}
+      footer{padding-bottom:108px}
     }
 
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
-      *,*::before,*::after{animation:none !important;transition:none !important}
-      .reveal{opacity:1;transform:none}
+      *,*::before,*::after{animation:none!important;transition:none!important}
     }
   </style>
   <script type="application/ld+json">
@@ -284,141 +274,139 @@
     },
     "telephone": "",
     "url": "",
-    "areaServed": "Lyon"
+    "image": ""
   }
   </script>
 </head>
 <body>
-  <div class="demo-banner">Maquette de démonstration</div>
+  <div class="demo-bar">Maquette de démonstration</div>
 
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="#accueil" class="brand" aria-label="JH NETTOYAGE - Accueil">
-        <span class="brand-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 13.5C7.5 10 10 7 13.5 5.5C15.3 9.2 14.5 13.6 11.4 16.4C9.5 18.1 7.2 19 5 19C5 16.8 5.9 14.9 7.6 13.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M12.5 8.5C13.7 10.2 13.8 12.3 12.8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M4 20H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">JH NETTOYAGE</span>
+      <a class="brand" href="#accueil" aria-label="JH NETTOYAGE - Accueil">
+        <span class="brand-mark" aria-hidden="true">JH</span>
+        <span>JH NETTOYAGE<small>Nettoyage à Lyon</small></span>
       </a>
 
-      <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
-      <label for="nav-toggle" class="burger" aria-hidden="true">
-        <span class="l1"></span><span class="l2"></span><span class="l3"></span>
-      </label>
-
-      <nav class="nav-menu" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-        <a href="#services">Services</a>
-        <a href="#horaires">Horaires</a>
-        <a href="#avis">Avis</a>
-        <a href="#contact">Contact</a>
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+        <div class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="accueil">
+    <section class="hero" id="accueil" aria-labelledby="titre-principal">
       <div class="container hero-grid">
-        <div class="hero-card reveal">
-          <span class="eyebrow">Nettoyage professionnel • Lyon 2e</span>
-          <h1>Des espaces nets, soignés et prêts à accueillir.</h1>
-          <p>JH NETTOYAGE accompagne les bureaux, commerces et locaux du secteur République, Cordeliers et Presqu'île avec un entretien régulier, discret et rigoureux.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
-            <a class="btn btn-secondary" href="tel:">Appeler</a>
+        <div>
+          <span class="eyebrow fade-up">Nettoyage soigné • Lyon Presqu’île</span>
+          <h1 id="titre-principal" class="fade-up delay-1">JH NETTOYAGE</h1>
+          <p class="fade-up delay-2">Nous prenons soin de vos espaces au cœur de Lyon, de la Rue de la République à Bellecour, avec un entretien net, régulier et appliqué pour les professionnels comme les particuliers.</p>
+          <div class="actions fade-up delay-3">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:" aria-label="Appeler JH NETTOYAGE">Appeler</a>
           </div>
         </div>
 
-        <div class="hero-visual reveal delay-1" aria-hidden="true">
-          <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration nettoyage professionnel">
+        <div class="hero-card fade-up delay-2" aria-hidden="true">
+          <svg viewBox="0 0 600 420" role="img" aria-label="Illustration nettoyage" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0f766e"/>
-                <stop offset="100%" stop-color="#164e63"/>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#0f3d56"/>
+                <stop offset="100%" stop-color="#7dd3e8"/>
               </linearGradient>
-              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#22c55e" stop-opacity=".22"/>
-                <stop offset="100%" stop-color="#0f766e" stop-opacity=".08"/>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0%" stop-color="#19c37d"/>
+                <stop offset="100%" stop-color="#7dd3e8"/>
               </linearGradient>
             </defs>
-            <rect x="30" y="32" width="460" height="356" rx="36" fill="url(#g2)"/>
-            <rect x="68" y="76" width="384" height="268" rx="28" fill="#ffffff" opacity=".92"/>
-            <rect x="96" y="106" width="156" height="26" rx="13" fill="#dff4f1"/>
-            <rect x="96" y="150" width="328" height="18" rx="9" fill="#e8f3f3"/>
-            <rect x="96" y="182" width="278" height="18" rx="9" fill="#e8f3f3"/>
-            <rect x="96" y="214" width="222" height="18" rx="9" fill="#e8f3f3"/>
-            <rect x="96" y="258" width="110" height="56" rx="18" fill="url(#g1)"/>
-            <g transform="translate(310 80)">
-              <circle cx="72" cy="72" r="72" fill="#ecfdf5"/>
-              <path d="M62 132c-10-24-6-54 14-76 15-17 37-27 61-28 5 17 4 36-3 53-7 18-19 34-35 46-11 8-24 13-37 15z" fill="url(#g1)"/>
-              <path d="M86 61c8 11 10 26 5 39" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-              <path d="M57 144h94" stroke="#164e63" stroke-width="8" stroke-linecap="round" opacity=".18"/>
-            </g>
+            <rect x="26" y="46" rx="28" ry="28" width="548" height="320" fill="rgba(255,255,255,.55)" stroke="rgba(15,61,86,.08)"/>
+            <rect x="88" y="112" rx="24" ry="24" width="168" height="176" fill="url(#g1)" opacity="0.95"/>
+            <rect x="284" y="88" rx="24" ry="24" width="214" height="88" fill="url(#g2)" opacity="0.92"/>
+            <rect x="284" y="198" rx="24" ry="24" width="120" height="90" fill="#ffffff" stroke="rgba(15,61,86,.08)"/>
+            <rect x="422" y="198" rx="24" ry="24" width="76" height="90" fill="#dff8ee"/>
+            <path d="M164 150c21 0 38 17 38 38v16h14c8 0 14 6 14 14s-6 14-14 14h-14v22c0 8-6 14-14 14s-14-6-14-14v-22h-20v22c0 8-6 14-14 14s-14-6-14-14v-22h-8c-8 0-14-6-14-14s6-14 14-14h8v-16c0-21 17-38 38-38h4v-16c0-8 6-14 14-14s14 6 14 14v16h4z" fill="#fff"/>
+            <circle cx="456" cy="132" r="18" fill="#fff" opacity=".95"/>
+            <circle cx="409" cy="132" r="10" fill="#fff" opacity=".75"/>
+            <circle cx="370" cy="132" r="7" fill="#fff" opacity=".6"/>
           </svg>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Nos services</h2>
-          <p>Des prestations adaptées aux besoins quotidiens des professionnels et des espaces accueillant du public.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card reveal delay-1">
-            <div class="service-icon" aria-hidden="true">🧽</div>
-            <h3>Entretien de bureaux</h3>
-            <p>Nettoyage des postes de travail, sols, sanitaires, espaces partagés et points de contact pour des locaux toujours agréables.</p>
-          </article>
-
-          <article class="service-card reveal delay-2">
-            <div class="service-icon" aria-hidden="true">✨</div>
-            <h3>Nettoyage de commerces</h3>
-            <p>Vitrine, accueil, cabines, comptoirs et circulation client entretenus avec soin pour une présentation impeccable tout au long de la semaine.</p>
-          </article>
-
-          <article class="service-card reveal delay-3">
-            <div class="service-icon" aria-hidden="true">🪟</div>
-            <h3>Lavage de vitres</h3>
-            <p>Vitres, baies, cloisons vitrées et surfaces brillantes nettoyées avec précision pour une lumière nette et une finition sans trace.</p>
-          </article>
-
-          <article class="service-card reveal delay-4">
-            <div class="service-icon" aria-hidden="true">🧴</div>
-            <h3>Remise en état</h3>
-            <p>Intervention après travaux, déménagement, ouverture de local ou besoin ponctuel de nettoyage renforcé avant reprise d'activité.</p>
-          </article>
-
-          <article class="service-card reveal delay-1">
-            <div class="service-icon" aria-hidden="true">🌿</div>
-            <h3>Entretien des parties communes</h3>
-            <p>Halls, escaliers, couloirs, ascenseurs et zones de passage suivis régulièrement pour garder des immeubles propres et accueillants.</p>
-          </article>
-
-          <article class="service-card reveal delay-2">
-            <div class="service-icon" aria-hidden="true">📋</div>
-            <h3>Passages réguliers ou ponctuels</h3>
-            <p>Organisation souple selon vos horaires, vos contraintes d'ouverture et la fréquentation de vos espaces à Lyon et alentours.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="horaires">
-      <div class="container two-col">
-        <div class="hours-card reveal">
-          <div class="section-head">
-            <h2>Horaires</h2>
-            <p>Nous adaptons nos interventions à votre activité.</p>
+          <div class="hero-badges">
+            <div class="badge-card">
+              <strong>Entretien régulier</strong>
+              <span>Pour bureaux, commerces et parties communes.</span>
+            </div>
+            <div class="badge-card">
+              <strong>Intervention locale</strong>
+              <span>Autour de Lyon 2e et des quartiers voisins.</span>
+            </div>
           </div>
-          <table class="hours-table" aria-label="Horaires de JH NETTOYAGE">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 class="section-title" id="services-title">Nos services</h2>
+        <p class="section-intro">Nous adaptons nos interventions à vos besoins, avec un soin particulier apporté aux finitions, à la régularité et au confort de vos lieux.</p>
+
+        <div class="bento">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M6 20h12M9 20V9l3-5 3 5v11" stroke="#0f3d56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Entretien de bureaux</h3>
+            <p>Nous assurons la propreté quotidienne ou régulière des postes de travail, sols, sanitaires, vitrages intérieurs et espaces d’accueil.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Zm3-3h10" stroke="#0f3d56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Nettoyage de commerces</h3>
+            <p>Nous gardons vos espaces de vente, vitrines et zones de circulation propres et accueillants pour vos clients, en plein centre de Lyon.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M6 9h12M7 15h10" stroke="#0f3d56" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Vitres et surfaces</h3>
+            <p>Nous intervenons sur les surfaces vitrées, portes, miroirs et éléments exposés afin de conserver une présentation nette et lumineuse.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 19c0-3.5 2.5-6 7-6s7 2.5 7 6M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="#0f3d56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Parties communes</h3>
+            <p>Nous entretenons halls, escaliers, paliers et zones de passage avec une attention constante à la propreté et à la régularité.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 18h16M7 18l2-8h6l2 8M10 6h4" stroke="#0f3d56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Remise en état</h3>
+            <p>Nous réalisons un nettoyage approfondi après travaux, emménagement, déménagement ou avant une réouverture de local.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires" aria-labelledby="horaires-title">
+      <div class="container hours-grid">
+        <div class="hours-card">
+          <h2 class="section-title" id="horaires-title">Horaires</h2>
+          <table aria-label="Horaires de JH NETTOYAGE">
             <thead>
-              <tr><th>Jour</th><th>Disponibilité</th></tr>
+              <tr><th>Jour</th><th>Horaires</th></tr>
             </thead>
             <tbody>
               <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
@@ -430,72 +418,62 @@
               <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
             </tbody>
           </table>
-          <p class="hours-note">Horaires à compléter</p>
+          <span class="note">Horaires à compléter</span>
         </div>
 
-        <div class="reviews-card reveal delay-1" id="avis">
-          <div class="section-head">
-            <h2>Avis clients</h2>
-            <p>La confiance se construit dans la durée.</p>
-          </div>
-          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        <div class="mini-card hours-card">
+          <h2 class="section-title">Notre secteur</h2>
+          <p class="section-intro" style="margin-bottom:0">Nous intervenons au cœur de la Presqu’île et plus largement à Lyon selon vos besoins : bureaux, commerces, immeubles et espaces professionnels à entretenir avec régularité.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="contact-card reveal">
-          <div class="section-head">
-            <h2>Contact</h2>
-            <p>Parlons de vos besoins d'entretien à Lyon.</p>
-          </div>
+    <section class="section" id="avis" aria-labelledby="avis-title">
+      <div class="container reviews-grid">
+        <div class="review-card">
+          <h2 class="section-title" id="avis-title">Avis clients</h2>
+          <p style="margin:0;color:var(--muted)">Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+        <div class="review-card">
+          <h2 class="section-title">Adresse</h2>
+          <p style="margin:0;color:var(--muted)">Retrouvez-nous au <strong style="color:var(--primary)">33 Rue de la République, 69002 Lyon</strong>, au centre de la Presqu’île, entre Cordeliers et Bellecour.</p>
+        </div>
+      </div>
+    </section>
 
-          <div class="contact-list">
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">📍</div>
-              <div>
-                <strong>Adresse</strong>
-                <p>33 Rue de la République, 69002 Lyon</p>
-              </div>
-            </div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h2 class="section-title" id="contact-title">Contact</h2>
+          <ul class="contact-list">
+            <li><strong>JH NETTOYAGE</strong></li>
+            <li>33 Rue de la République, 69002 Lyon</li>
+            <li><a href="tel:" aria-label="Appeler JH NETTOYAGE">Téléphone à compléter</a></li>
+          </ul>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=33+Rue+de+la+R%C3%A9publique%2C+69002+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
 
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">📞</div>
-              <div>
-                <strong>Téléphone</strong>
-                <p><a href="tel:" aria-label="Appeler JH NETTOYAGE">Téléphone à compléter</a></p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon" aria-hidden="true">🚇</div>
-              <div>
-                <strong>Accès</strong>
-                <p>Au cœur de la Presqu'île, sur la Rue de la République. À proximité des stations Cordeliers et Bellecour, avec de nombreux accès TCL et un passage piéton fréquent entre commerces et bureaux.</p>
-              </div>
-            </div>
-          </div>
-
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=33+Rue+de+la+R%C3%A9publique%2C+69002+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+        <div class="contact-card">
+          <h2 class="section-title">Accès</h2>
+          <p style="margin-top:0;color:var(--muted)">Notre adresse se situe sur la Rue de la République, dans le 2e arrondissement de Lyon, à proximité de la place des Cordeliers et de Bellecour.</p>
+          <p style="color:var(--muted)"><strong style="color:var(--primary)">Transports en commun proches :</strong><br>Métro A Cordeliers ou Bellecour, Métro D Bellecour, nombreuses lignes de bus dans le secteur de la Presqu’île.</p>
+          <p style="margin-bottom:0;color:var(--muted)"><strong style="color:var(--primary)">Repères :</strong><br>Accès facile à pied depuis les commerces de la Rue de la République et les axes centraux du quartier.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-card">
-        <strong>JH NETTOYAGE</strong><br>
-        33 Rue de la République, 69002 Lyon<br>
-        © JH NETTOYAGE
-      </div>
+    <div class="container footer-card">
+      <strong style="color:var(--primary)">JH NETTOYAGE</strong><br>
+      33 Rue de la République, 69002 Lyon<br>
+      © JH NETTOYAGE
     </div>
   </footer>
 
-  <div class="bottom-bar" aria-label="Actions rapides">
-    <a class="call" href="tel:">Appeler</a>
-    <a class="route" href="https://www.google.com/maps/search/?api=1&amp;query=33+Rue+de+la+R%C3%A9publique%2C+69002+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:" aria-label="Appeler JH NETTOYAGE">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=33+Rue+de+la+R%C3%A9publique%2C+69002+Lyon" target="_blank" rel="noopener" aria-label="Itinéraire vers JH NETTOYAGE">Itinéraire</a>
   </div>
 <img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=jh-nettoyage-69002" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
 </html>
