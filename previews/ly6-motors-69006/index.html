@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LY6 MOTORS | Garage automobile à Lyon</title>
-  <meta name="description" content="LY6 MOTORS, garage automobile à Lyon 6e. Entretien, diagnostic, révision et réparations à deux pas des Brotteaux et de la Part-Dieu.">
+  <title>LY6 MOTORS | Garage auto à Lyon</title>
+  <meta name="description" content="LY6 MOTORS, garage auto à Lyon 6e, entretien, diagnostic et réparations près de la Rue Baraban à Lyon.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#0b1220;
-      --surface:#121a2b;
+      --surface:#111a2b;
       --surface-2:rgba(255,255,255,0.08);
-      --text:#f3f7ff;
-      --muted:#b7c2d9;
+      --text:#f4f7fb;
+      --muted:#b8c3d6;
       --line:rgba(255,255,255,0.12);
-      --primary:#13233d;
-      --secondary:#dfe7f5;
-      --accent:#55d6ff;
-      --accent-2:#8ef0c8;
+      --primary:#1f6feb;
+      --primary-2:#4cc9f0;
+      --accent:#ff6b35;
+      --success:#19c37d;
       --shadow:0 20px 60px rgba(0,0,0,0.28);
       --radius:24px;
-      --radius-lg:32px;
-      --max:1200px;
-      --header-h:78px;
+      --radius-sm:18px;
+      --container:min(1120px, calc(100vw - 32px));
+      --header-h:76px;
     }
 
     *{box-sizing:border-box}
@@ -34,426 +34,619 @@
       font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
       color:var(--text);
       background:
-        radial-gradient(circle at 20% 20%, rgba(85,214,255,0.12), transparent 28%),
-        radial-gradient(circle at 80% 10%, rgba(142,240,200,0.10), transparent 25%),
-        linear-gradient(180deg, #0a101d 0%, #0b1220 30%, #0d1525 100%);
-      line-height:1.6;
+        radial-gradient(circle at 10% 10%, rgba(76,201,240,0.16), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(255,107,53,0.12), transparent 26%),
+        linear-gradient(180deg, #0a101c 0%, #0d1423 100%);
+      line-height:1.5;
     }
 
     a{color:inherit;text-decoration:none}
     img,svg{display:block;max-width:100%}
-    .container{width:min(calc(100% - 32px), var(--max));margin-inline:auto}
-    .demo-banner{
-      position:sticky;top:0;z-index:60;
+    .sr-only{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+
+    .demo-bar{
+      position:sticky;top:0;z-index:1000;
       text-align:center;
-      font-size:0.84rem;
-      letter-spacing:.04em;
       padding:8px 12px;
-      color:#d8f7ff;
-      background:linear-gradient(90deg, rgba(85,214,255,.18), rgba(142,240,200,.14));
-      border-bottom:1px solid rgba(255,255,255,.08);
-      backdrop-filter:blur(12px);
+      font-size:14px;
+      color:#08111f;
+      background:linear-gradient(90deg, #ffd8c8, #ffe7a8);
     }
 
     .site-header{
-      position:sticky;top:37px;z-index:50;
-      padding:12px 0;
+      position:sticky;
+      top:40px;
+      z-index:999;
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      background:rgba(11,18,32,0.58);
+      border-bottom:1px solid var(--line);
     }
-    .nav-shell{
-      display:flex;align-items:center;justify-content:space-between;gap:16px;
+
+    .header-wrap{
+      width:var(--container);
       min-height:var(--header-h);
-      padding:12px 18px;
-      background:rgba(14,20,35,0.62);
-      border:1px solid var(--line);
-      border-radius:22px;
-      backdrop-filter:blur(18px) saturate(140%);
-      box-shadow:var(--shadow);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
     }
+
     .brand{
-      display:flex;align-items:center;gap:12px;min-width:0;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:44px;
     }
+
     .brand-badge{
-      width:46px;height:46px;border-radius:16px;
+      width:44px;height:44px;
+      border-radius:14px;
       display:grid;place-items:center;
-      background:linear-gradient(135deg, rgba(85,214,255,.22), rgba(142,240,200,.18));
-      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:var(--shadow);
       flex:0 0 auto;
     }
+
     .brand-name{
-      font-family:"Space Grotesk",Inter,sans-serif;
-      font-weight:700;font-size:1.02rem;letter-spacing:.04em;
+      font-family:"Space Grotesk", Inter, sans-serif;
+      font-weight:800;
+      letter-spacing:.02em;
+      font-size:1rem;
     }
-    .brand-sub{font-size:.84rem;color:var(--muted)}
 
-    .nav-toggle{position:absolute;opacity:0;pointer-events:none}
+    .brand-sub{
+      display:block;
+      font-size:.8rem;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    #nav-toggle{display:none}
     .burger{
-      display:none;cursor:pointer;
-      width:48px;height:48px;border-radius:14px;
-      border:1px solid var(--line);background:rgba(255,255,255,.04);
-      align-items:center;justify-content:center;flex-direction:column;gap:5px;
+      width:48px;height:48px;
+      display:grid;place-items:center;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(255,255,255,0.04);
+      cursor:pointer;
     }
-    .burger span{width:20px;height:2px;background:var(--text);border-radius:2px;transition:.3s ease}
 
-    .menu{
-      display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    .burger span,
+    .burger span:before,
+    .burger span:after{
+      content:"";
+      display:block;
+      width:20px;height:2px;
+      border-radius:2px;
+      background:var(--text);
+      transition:transform .25s ease, opacity .25s ease;
+      position:relative;
     }
-    .menu a{
-      min-height:44px;display:inline-flex;align-items:center;justify-content:center;
-      padding:10px 14px;border-radius:14px;color:var(--secondary);
-      transition:transform .25s ease, background .25s ease, color .25s ease;
+    .burger span:before{position:absolute;top:-6px}
+    .burger span:after{position:absolute;top:6px}
+
+    .nav-menu{
+      position:absolute;
+      left:16px;right:16px;top:calc(100% + 10px);
+      display:grid;
+      gap:8px;
+      padding:12px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:rgba(13,20,35,0.94);
+      backdrop-filter:blur(18px);
+      transform-origin:top;
+      transform:scaleY(.95);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .25s ease, transform .25s ease;
+      box-shadow:var(--shadow);
     }
-    .menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.08);color:var(--text);transform:translateY(-1px)}
+
+    .nav-menu a{
+      min-height:44px;
+      display:flex;align-items:center;
+      padding:10px 14px;
+      border-radius:14px;
+      color:var(--text);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible{
+      background:rgba(255,255,255,0.06);
+      outline:none;
+    }
+
+    #nav-toggle:checked ~ .nav-menu{
+      opacity:1;
+      pointer-events:auto;
+      transform:scaleY(1);
+    }
+
+    #nav-toggle:checked + .burger span{background:transparent}
+    #nav-toggle:checked + .burger span:before{transform:translateY(6px) rotate(45deg)}
+    #nav-toggle:checked + .burger span:after{transform:translateY(-6px) rotate(-45deg)}
 
     main{overflow:hidden}
+    .container{width:var(--container);margin:0 auto}
+
     .hero{
+      min-height:calc(100svh - 40px);
+      display:grid;
+      align-items:center;
+      padding:56px 0 32px;
       position:relative;
-      padding:52px 0 34px;
-      min-height:calc(100svh - 120px);
-      display:flex;align-items:center;
     }
+
     .hero-grid{
-      display:grid;grid-template-columns:1.2fr .9fr;gap:28px;align-items:center;
+      display:grid;
+      gap:22px;
     }
-    .hero-copy,.hero-card,.card,.hours-card,.review-card,.contact-card{
-      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
-      backdrop-filter:blur(14px);
-    }
-    .hero-copy{
-      border-radius:var(--radius-lg);
-      padding:32px;
-    }
+
     .eyebrow{
-      display:inline-flex;align-items:center;gap:8px;
-      font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-      color:#d7f8ff;padding:8px 12px;border-radius:999px;
-      background:rgba(85,214,255,.12);border:1px solid rgba(85,214,255,.18);
-    }
-    h1{
-      margin:18px 0 14px;
-      font-family:"Space Grotesk",Inter,sans-serif;
-      font-size:clamp(2.4rem, 7vw, 5.6rem);
-      line-height:.95;letter-spacing:-.05em;
-    }
-    .hero p{
-      margin:0 0 22px;
-      font-size:clamp(1rem, 1.8vw, 1.2rem);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      width:max-content;
+      min-height:40px;
+      padding:8px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,0.06);
       color:var(--muted);
+      font-size:.92rem;
+    }
+
+    h1,h2,h3{margin:0 0 12px}
+    h1{
+      font-family:"Space Grotesk", Inter, sans-serif;
+      font-size:clamp(2.5rem, 9vw, 5.5rem);
+      line-height:.95;
+      letter-spacing:-.04em;
+      max-width:10ch;
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:1.05rem;
       max-width:62ch;
     }
-    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:10px;
+    }
+
     .btn{
-      min-height:50px;padding:0 18px;border-radius:16px;border:1px solid transparent;
-      display:inline-flex;align-items:center;justify-content:center;gap:10px;
-      font-weight:700;transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      min-height:48px;
+      padding:12px 18px;
+      border-radius:16px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border:1px solid transparent;
+      font-weight:700;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    .btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+
     .btn-primary{
-      color:#051019;background:linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow:0 12px 30px rgba(85,214,255,.22);
+      color:#08111f;
+      background:linear-gradient(135deg, var(--accent), #ffb36b);
+      box-shadow:0 14px 30px rgba(255,107,53,.28);
     }
+
     .btn-secondary{
-      background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text);
+      color:var(--text);
+      background:rgba(255,255,255,0.05);
+      border-color:var(--line);
+    }
+
+    .btn:hover,.btn:focus-visible{
+      transform:translateY(-2px);
+      outline:none;
     }
 
     .hero-card{
-      border-radius:var(--radius-lg);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border-radius:32px;
       padding:18px;
-      position:relative;overflow:hidden;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
     }
+
     .hero-visual{
-      min-height:440px;border-radius:26px;position:relative;overflow:hidden;
+      aspect-ratio:1.08/1;
+      display:grid;
+      place-items:center;
       background:
-        radial-gradient(circle at 20% 15%, rgba(85,214,255,.22), transparent 24%),
-        linear-gradient(135deg, rgba(19,35,61,1) 0%, rgba(11,18,32,1) 55%, rgba(16,27,44,1) 100%);
-      border:1px solid rgba(255,255,255,.08);
-      display:flex;align-items:flex-end;justify-content:center;padding:24px;
+        radial-gradient(circle at 25% 20%, rgba(76,201,240,.18), transparent 20%),
+        radial-gradient(circle at 70% 25%, rgba(31,111,235,.2), transparent 18%),
+        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,0.08);
     }
-    .floating-chip{
-      position:absolute;top:18px;left:18px;
-      background:rgba(255,255,255,.08);border:1px solid var(--line);
-      color:var(--text);padding:10px 12px;border-radius:999px;font-size:.9rem;
-      backdrop-filter:blur(12px);
-    }
+
     .hero-stats{
-      position:absolute;right:18px;bottom:18px;left:18px;
-      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:12px;
     }
+
     .stat{
-      padding:14px;border-radius:18px;background:rgba(8,14,24,.72);
-      border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(10px);
+      padding:14px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
     }
     .stat strong{display:block;font-size:1rem}
-    .stat span{display:block;color:var(--muted);font-size:.86rem}
+    .stat span{display:block;color:var(--muted);font-size:.92rem}
 
-    .section{padding:28px 0}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
-    .section h2{
-      margin:0;font-family:"Space Grotesk",Inter,sans-serif;
-      font-size:clamp(1.8rem, 3.2vw, 3rem);letter-spacing:-.04em;
+    section{
+      padding:64px 0;
     }
-    .section-intro{margin:0;color:var(--muted);max-width:64ch}
+
+    .section-head{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-bottom:22px;
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:68ch;
+    }
+
+    h2{
+      font-family:"Space Grotesk", Inter, sans-serif;
+      font-size:clamp(1.8rem, 5vw, 3rem);
+      line-height:1;
+      letter-spacing:-.03em;
+    }
 
     .bento{
-      display:grid;grid-template-columns:repeat(12,1fr);gap:18px;
+      display:grid;
+      gap:14px;
     }
+
     .card{
-      border-radius:26px;padding:22px;position:relative;overflow:hidden;
-      transition:transform .28s ease, border-color .28s ease, background .28s ease;
-    }
-    .card:hover,.card:focus-within{transform:translateY(-4px);border-color:rgba(85,214,255,.28)}
-    .card::after{
-      content:"";position:absolute;inset:auto -20% -40% auto;width:180px;height:180px;border-radius:50%;
-      background:radial-gradient(circle, rgba(85,214,255,.16), transparent 60%);pointer-events:none;
-    }
-    .span-4{grid-column:span 4}
-    .span-6{grid-column:span 6}
-    .span-8{grid-column:span 8}
-    .service-icon{
-      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;
-      background:linear-gradient(135deg, rgba(85,214,255,.16), rgba(142,240,200,.14));
-      border:1px solid rgba(255,255,255,.10);
-    }
-    .card h3{margin:0 0 8px;font-size:1.16rem}
-    .card p{margin:0;color:var(--muted)}
-
-    .hours-card,.review-card,.contact-card{
-      border-radius:28px;padding:22px;
-    }
-    .hours-wrap{display:grid;grid-template-columns:1fr .95fr;gap:18px}
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left}
-    th{font-size:.95rem;color:var(--secondary)}
-    td{color:var(--muted)}
-    .note{
-      margin-top:14px;padding:12px 14px;border-radius:16px;
-      background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--secondary)
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .22s ease, border-color .22s ease, background .22s ease;
     }
 
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .contact-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-    .contact-item{
-      padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)
+    .card:hover,.card:focus-within{
+      transform:translateY(-4px);
+      border-color:rgba(76,201,240,0.35);
+      background:linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
     }
-    .contact-item strong{display:block;margin-bottom:4px}
-    .map-link{color:#bff4ff;text-decoration:underline;text-underline-offset:3px}
 
-    .footer{padding:22px 0 110px;color:var(--muted)}
-    .footer-shell{
-      display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
-      padding:18px 0;border-top:1px solid var(--line)
+    .icon{
+      width:54px;height:54px;
+      border-radius:18px;
+      display:grid;place-items:center;
+      margin-bottom:16px;
+      background:linear-gradient(135deg, rgba(31,111,235,.22), rgba(76,201,240,.2));
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .card h3{
+      font-size:1.1rem;
+      margin-bottom:8px;
+    }
+
+    .card p,
+    .hours-note,
+    .contact-copy,
+    .review-box,
+    td,th{
+      color:var(--muted);
+    }
+
+    .hours-wrap,
+    .review-box,
+    .contact-grid > article{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hours-wrap{padding:18px;overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:280px}
+    th,td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--line)}
+    th{color:var(--text);font-size:.98rem}
+    tr:last-child td{border-bottom:none}
+    .hours-note{margin:14px 2px 0}
+
+    .review-box{
+      padding:26px;
+      text-align:center;
+      font-size:1.05rem;
+    }
+
+    .contact-grid{
+      display:grid;
+      gap:14px;
+    }
+
+    .contact-grid > article{padding:22px}
+    .contact-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+    .contact-list a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+    .map-link{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-height:44px;
+      margin-top:8px;
+      color:var(--primary-2);
+      font-weight:700;
+    }
+
+    footer{
+      padding:28px 0 100px;
+      color:var(--muted);
+    }
+
+    .footer-box{
+      width:var(--container);
+      margin:0 auto;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      display:grid;
+      gap:8px;
     }
 
     .mobile-bar{
-      position:fixed;left:12px;right:12px;bottom:12px;z-index:70;
-      display:none;grid-template-columns:1fr 1fr;gap:10px;
-      padding:10px;border-radius:22px;
-      background:rgba(9,15,27,.85);border:1px solid var(--line);
-      backdrop-filter:blur(16px);box-shadow:var(--shadow)
+      position:fixed;
+      left:12px;right:12px;bottom:12px;
+      z-index:1000;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:rgba(11,18,32,0.78);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
     }
+
     .mobile-bar a{
-      min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-      font-weight:700
+      min-height:48px;
+      border-radius:16px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;
     }
-    .mobile-bar a:first-child{background:linear-gradient(135deg, var(--accent), var(--accent-2));color:#04111a}
-    .mobile-bar a:last-child{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+    .mobile-bar a:first-child{background:linear-gradient(135deg, var(--accent), #ffb36b);color:#08111f}
+    .mobile-bar a:last-child{background:rgba(255,255,255,0.06);border:1px solid var(--line)}
 
-    .reveal{animation:fadeUp .7s ease both}
-    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-    .sr-only{
-      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
-    }
-
-    @media (max-width: 980px){
-      .hero-grid,.hours-wrap,.contact-grid{grid-template-columns:1fr}
-      .span-8,.span-6,.span-4{grid-column:span 12}
-      .hero-visual{min-height:380px}
+    .reveal{
+      animation:fadeUp .7s ease both;
+      animation-delay:var(--d, 0s);
     }
 
-    @media (max-width: 760px){
-      .site-header{top:37px}
-      .burger{display:flex}
-      .menu{
-        position:absolute;left:0;right:0;top:calc(100% + 10px);
-        display:grid;gap:8px;padding:12px;
-        background:rgba(10,16,29,.96);border:1px solid var(--line);border-radius:22px;
-        backdrop-filter:blur(18px);box-shadow:var(--shadow);
-        opacity:0;transform:translateY(-8px);pointer-events:none;transition:.28s ease;
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media (min-width: 768px){
+      .site-header{top:40px}
+      .burger{display:none}
+      .nav-menu{
+        position:static;
+        display:flex;
+        align-items:center;
+        gap:4px;
+        padding:0;
+        border:none;
+        background:none;
+        backdrop-filter:none;
+        opacity:1;
+        pointer-events:auto;
+        transform:none;
+        box-shadow:none;
       }
-      .nav-toggle:checked ~ .menu{opacity:1;transform:none;pointer-events:auto}
-      .nav-toggle:checked + .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-      .nav-toggle:checked + .burger span:nth-child(2){opacity:0}
-      .nav-toggle:checked + .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-      .hero{padding-top:24px}
-      .hero-copy,.hero-card,.card,.hours-card,.review-card,.contact-card{padding:18px}
-      .hero-stats{grid-template-columns:1fr}
-      .mobile-bar{display:grid}
-      .footer{padding-bottom:120px}
+      .nav-menu a{padding:10px 12px}
+      .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:26px}
+      .bento{grid-template-columns:repeat(6,1fr)}
+      .bento .card:nth-child(1){grid-column:span 3}
+      .bento .card:nth-child(2){grid-column:span 3}
+      .bento .card:nth-child(3){grid-column:span 2}
+      .bento .card:nth-child(4){grid-column:span 2}
+      .bento .card:nth-child(5){grid-column:span 2}
+      .contact-grid{grid-template-columns:1.1fr .9fr}
+      footer{padding-bottom:36px}
+      .mobile-bar{display:none}
     }
 
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
-      *,*::before,*::after{animation:none!important;transition:none!important}
+      *,*::before,*::after{animation:none !important;transition:none !important}
     }
   </style>
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"AutoRepair",
-    "name":"LY6 MOTORS",
-    "telephone":"+33478520101",
-    "address":{
-      "@type":"PostalAddress",
-      "streetAddress":"3-5 Rue Baraban",
-      "postalCode":"69006",
-      "addressLocality":"Lyon",
-      "addressCountry":"FR"
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "LY6 MOTORS",
+    "telephone": "04 78 52 01 01",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3-5 Rue Baraban",
+      "postalCode": "69006",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
     }
   }
   </script>
 </head>
 <body>
-  <div class="demo-banner">Maquette de démonstration</div>
+  <div class="demo-bar">Maquette de démonstration</div>
 
   <header class="site-header">
-    <div class="container">
-      <div class="nav-shell">
-        <a href="#accueil" class="brand" aria-label="LY6 MOTORS - Accueil">
-          <span class="brand-badge" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 14.5 6.1 9.8A3 3 0 0 1 8.84 8H15.16a3 3 0 0 1 2.74 1.8L20 14.5" stroke="#8EF0C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M5 16h14v1.5A1.5 1.5 0 0 1 17.5 19H17a1 1 0 0 1-1-1v-.5H8V18a1 1 0 0 1-1 1h-.5A1.5 1.5 0 0 1 5 17.5V16Z" stroke="#55D6FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="7.5" cy="14.5" r="1" fill="#55D6FF"/>
-              <circle cx="16.5" cy="14.5" r="1" fill="#55D6FF"/>
-            </svg>
-          </span>
-          <span>
-            <span class="brand-name">LY6 MOTORS</span>
-            <span class="brand-sub">Garage automobile à Lyon 6</span>
-          </span>
-        </a>
+    <div class="header-wrap">
+      <a href="#accueil" class="brand" aria-label="LY6 MOTORS, retour à l'accueil">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 14.5 7.2 9.8A3 3 0 0 1 9.9 8h4.2a3 3 0 0 1 2.7 1.8L19 14.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 15h16v3a2 2 0 0 1-2 2h-1v-2H7v2H6a2 2 0 0 1-2-2v-3Z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="7.5" cy="15.5" r="1" fill="#fff"/>
+            <circle cx="16.5" cy="15.5" r="1" fill="#fff"/>
+          </svg>
+        </span>
+        <span>
+          <strong class="brand-name">LY6 MOTORS</strong>
+          <span class="brand-sub">Garage auto • Lyon 6e</span>
+        </span>
+      </a>
 
-        <nav aria-label="Navigation principale" style="position:relative;">
-          <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
-          <label for="nav-toggle" class="burger" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </label>
-          <div class="menu">
-            <a href="#accueil">Accueil</a>
-            <a href="#services">Services</a>
-            <a href="#horaires">Horaires</a>
-            <a href="#avis">Avis</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </nav>
-      </div>
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" id="accueil" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow">Garage automobile • Lyon 6e</span>
-          <h1 id="hero-title">Votre voiture entre de bonnes mains à Lyon.</h1>
-          <p>Chez LY6 MOTORS, nous vous accueillons près de la rue Baraban, à deux pas des Brotteaux et de la Part-Dieu, pour l'entretien courant, le diagnostic et les réparations de votre véhicule avec un suivi clair et soigné.</p>
+        <div class="reveal" style="--d:.05s">
+          <span class="eyebrow">⚙️ Entretien, diagnostic et réparation à Lyon 6e</span>
+          <h1 id="hero-title">Votre voiture entre de bonnes mains à deux pas de Baraban.</h1>
+          <p>Chez LY6 MOTORS, nous accueillons les automobilistes du 6e arrondissement, de la Part-Dieu et des Brotteaux pour l'entretien courant, les contrôles mécaniques et les réparations du quotidien.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#contact">Voir la carte</a>
-            <a class="btn btn-secondary" href="tel:+33478520101">Appeler</a>
+            <a class="btn btn-secondary" href="tel:0478520101">Appeler</a>
           </div>
         </div>
 
-        <div class="hero-card reveal delay-1" aria-label="Illustration automobile">
-          <div class="hero-visual">
-            <div class="floating-chip">Entretien • Diagnostic • Réparations</div>
-            <svg viewBox="0 0 700 460" role="img" aria-label="Silhouette d'une voiture dans un atelier" style="width:100%;height:auto;max-width:640px;">
+        <div class="hero-card reveal" style="--d:.15s">
+          <div class="hero-visual" aria-hidden="true">
+            <svg viewBox="0 0 640 520" role="img" aria-label="Illustration d'une voiture en atelier">
               <defs>
                 <linearGradient id="carGlow" x1="0" x2="1">
-                  <stop offset="0%" stop-color="#55D6FF" stop-opacity="0.95"/>
-                  <stop offset="100%" stop-color="#8EF0C8" stop-opacity="0.95"/>
+                  <stop offset="0%" stop-color="#4cc9f0"/>
+                  <stop offset="100%" stop-color="#1f6feb"/>
                 </linearGradient>
-                <linearGradient id="glass" x1="0" x2="1">
-                  <stop offset="0%" stop-color="#dfe7f5" stop-opacity="0.65"/>
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+                <linearGradient id="lift" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ff6b35"/>
+                  <stop offset="100%" stop-color="#ffb36b"/>
                 </linearGradient>
               </defs>
-              <ellipse cx="355" cy="392" rx="232" ry="22" fill="rgba(0,0,0,.35)"/>
-              <path d="M150 310c14-54 48-102 102-128 35-16 72-23 126-23 72 0 127 13 174 48 27 20 45 43 57 72l20 4c23 4 40 23 40 47v9H120v-13c0-18 13-34 31-40l-1 24Z" fill="rgba(255,255,255,.04)" stroke="url(#carGlow)" stroke-width="4"/>
-              <path d="M221 278c19-44 52-80 111-95 26-7 50-9 86-8 40 1 74 8 104 31 16 12 31 31 41 55H221Z" fill="rgba(255,255,255,.03)" stroke="url(#glass)" stroke-width="2"/>
-              <path d="M283 184h146" stroke="url(#glass)" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="228" cy="335" r="45" fill="#0c1322" stroke="url(#carGlow)" stroke-width="4"/>
-              <circle cx="228" cy="335" r="20" fill="rgba(223,231,245,.15)" stroke="rgba(255,255,255,.2)"/>
-              <circle cx="542" cy="335" r="45" fill="#0c1322" stroke="url(#carGlow)" stroke-width="4"/>
-              <circle cx="542" cy="335" r="20" fill="rgba(223,231,245,.15)" stroke="rgba(255,255,255,.2)"/>
-              <path d="M155 307h87" stroke="#55D6FF" stroke-width="4" stroke-linecap="round"/>
-              <path d="M532 306h106" stroke="#8EF0C8" stroke-width="4" stroke-linecap="round"/>
-              <path d="M136 330h35M568 330h35" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="40" y="355" width="560" height="16" rx="8" fill="rgba(255,255,255,0.08)"/>
+              <rect x="112" y="120" width="22" height="230" rx="11" fill="url(#lift)" opacity="0.95"/>
+              <rect x="506" y="120" width="22" height="230" rx="11" fill="url(#lift)" opacity="0.95"/>
+              <rect x="126" y="182" width="68" height="12" rx="6" fill="#ffd0b8" opacity="0.8"/>
+              <rect x="446" y="182" width="68" height="12" rx="6" fill="#ffd0b8" opacity="0.8"/>
+              <path d="M172 296c14-43 32-83 53-120 9-16 25-26 43-26h102c18 0 34 10 43 26 21 37 39 77 53 120" fill="none" stroke="url(#carGlow)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M140 300c0-22 18-40 40-40h280c22 0 40 18 40 40v22H140v-22Z" fill="rgba(255,255,255,0.06)" stroke="url(#carGlow)" stroke-width="12"/>
+              <path d="M214 178h212" stroke="#9edcf7" stroke-width="12" stroke-linecap="round" opacity="0.85"/>
+              <path d="M244 174c12-28 31-54 58-78h36c27 24 46 50 58 78" fill="none" stroke="#9edcf7" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="210" cy="328" r="38" fill="#0b1220" stroke="#d7eff8" stroke-width="10"/>
+              <circle cx="430" cy="328" r="38" fill="#0b1220" stroke="#d7eff8" stroke-width="10"/>
+              <circle cx="210" cy="328" r="10" fill="#ff6b35"/>
+              <circle cx="430" cy="328" r="10" fill="#ff6b35"/>
+              <path d="M168 288h50M422 288h50" stroke="#d7eff8" stroke-width="10" stroke-linecap="round"/>
             </svg>
-            <div class="hero-stats">
-              <div class="stat"><strong>Entretien</strong><span>Révision, vidange, contrôles essentiels</span></div>
-              <div class="stat"><strong>Diagnostic</strong><span>Recherche de panne et vérifications ciblées</span></div>
-              <div class="stat"><strong>Réparations</strong><span>Interventions mécaniques du quotidien</span></div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Garage de proximité</strong>
+              <span>Accessible depuis Lyon 6e et la Part-Dieu</span>
+            </div>
+            <div class="stat">
+              <strong>Interventions courantes</strong>
+              <span>Révisions, freins, batterie, diagnostic</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services" aria-labelledby="services-title">
+    <section id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head reveal">
-          <div>
-            <h2 id="services-title">Nos services</h2>
-            <p class="section-intro">Nous prenons en charge les besoins les plus courants de votre véhicule, avec une attention particulière portée à la fiabilité, au diagnostic et au suivi de l'entretien.</p>
-          </div>
+          <span class="eyebrow">Services</span>
+          <h2 id="services-title">Nos prestations à l'atelier</h2>
+          <p>Nous accompagnons les conducteurs pour l'entretien régulier du véhicule comme pour les besoins mécaniques les plus fréquents.</p>
         </div>
 
         <div class="bento">
-          <article class="card span-4 reveal delay-1">
-            <div class="service-icon" aria-hidden="true">🔧</div>
+          <article class="card reveal" style="--d:.05s">
+            <div class="icon" aria-hidden="true">🔧</div>
             <h3>Entretien courant</h3>
-            <p>Vidange, filtres, niveaux, points de contrôle et suivi périodique pour rouler sereinement au quotidien.</p>
+            <p>Vidange, filtres, niveaux, points de contrôle et suivi de l'entretien pour rouler sereinement au quotidien.</p>
           </article>
 
-          <article class="card span-4 reveal delay-2">
-            <div class="service-icon" aria-hidden="true">🛠️</div>
-            <h3>Révision constructeur</h3>
-            <p>Révision adaptée à l'usage de votre voiture pour préserver ses performances et son bon fonctionnement.</p>
+          <article class="card reveal" style="--d:.1s">
+            <div class="icon" aria-hidden="true">🛞</div>
+            <h3>Pneumatiques</h3>
+            <p>Contrôle d'usure, remplacement, équilibrage et vérifications indispensables pour garder une tenue de route sûre.</p>
           </article>
 
-          <article class="card span-4 reveal delay-3">
-            <div class="service-icon" aria-hidden="true">⚙️</div>
-            <h3>Diagnostic mécanique</h3>
-            <p>Analyse des symptômes, lecture des défauts et recherche de panne pour orienter l'intervention avec précision.</p>
+          <article class="card reveal" style="--d:.15s">
+            <div class="icon" aria-hidden="true">🧰</div>
+            <h3>Freinage</h3>
+            <p>Contrôle du système de freinage, remplacement des pièces d'usure et vérification du bon fonctionnement.</p>
           </article>
 
-          <article class="card span-6 reveal delay-1">
-            <div class="service-icon" aria-hidden="true">🚗</div>
-            <h3>Freinage et liaisons au sol</h3>
-            <p>Contrôle des éléments de sécurité, usure, comportement routier et interventions sur les organes essentiels à la tenue de route.</p>
+          <article class="card reveal" style="--d:.2s">
+            <div class="icon" aria-hidden="true">🔋</div>
+            <h3>Batterie & démarrage</h3>
+            <p>Tests, contrôle de charge et remplacement en cas de faiblesse pour éviter les mauvaises surprises.</p>
           </article>
 
-          <article class="card span-6 reveal delay-2">
-            <div class="service-icon" aria-hidden="true">🔋</div>
-            <h3>Batterie, démarrage et éclairage</h3>
-            <p>Vérifications et remplacement des composants liés au démarrage, à la charge et à la visibilité.</p>
+          <article class="card reveal" style="--d:.25s">
+            <div class="icon" aria-hidden="true">🖥️</div>
+            <h3>Diagnostic</h3>
+            <p>Recherche de pannes et lecture des voyants afin d'orienter la réparation avec précision.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="horaires" aria-labelledby="horaires-title">
-      <div class="container hours-wrap">
-        <div class="hours-card reveal">
-          <h2 id="horaires-title">Horaires</h2>
+    <section id="horaires" aria-labelledby="horaires-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Horaires</span>
+          <h2 id="horaires-title">Quand nous trouver</h2>
+        </div>
+
+        <div class="hours-wrap reveal" style="--d:.05s">
           <table aria-describedby="horaires-note">
             <thead>
               <tr>
-                <th>Jour</th>
-                <th>Ouverture</th>
+                <th scope="col">Jour</th>
+                <th scope="col">Ouverture</th>
               </tr>
             </thead>
             <tbody>
@@ -466,66 +659,73 @@
               <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
             </tbody>
           </table>
-          <p class="note" id="horaires-note">Horaires à compléter</p>
-        </div>
-
-        <div class="review-card reveal delay-1" id="avis" aria-labelledby="avis-title">
-          <h2 id="avis-title">Avis clients</h2>
-          <p class="section-intro">Vos meilleurs avis Google s'afficheront ici</p>
-          <div style="margin-top:18px;padding:18px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);min-height:220px;display:grid;place-items:center;">
-            <svg width="82" height="82" viewBox="0 0 82 82" aria-hidden="true">
-              <circle cx="41" cy="41" r="40" fill="rgba(85,214,255,.10)" stroke="rgba(255,255,255,.10)"/>
-              <path d="M27 50h28M27 40h20M27 30h28" stroke="#55D6FF" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <p class="hours-note" id="horaires-note">Horaires à compléter</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="contact-card reveal">
-          <h2 id="contact-title">Contact</h2>
-          <ul class="contact-list">
-            <li class="contact-item">
-              <strong>Adresse</strong>
-              <span>3-5 Rue Baraban, 69006 Lyon</span>
-            </li>
-            <li class="contact-item">
-              <strong>Téléphone</strong>
-              <a href="tel:+33478520101">04 78 52 01 01</a>
-            </li>
-            <li class="contact-item">
-              <strong>Accès</strong>
-              <span>À proximité des Brotteaux et de la Part-Dieu. Secteur facilement accessible depuis le cours Lafayette, la gare Part-Dieu et les lignes TCL du quartier.</span>
-            </li>
-          </ul>
+    <section id="avis" aria-labelledby="avis-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Avis clients</span>
+          <h2 id="avis-title">Ils parleront bientôt de nous ici</h2>
+        </div>
+        <div class="review-box reveal" style="--d:.05s">Vos meilleurs avis Google s'afficheront ici</div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">Nous trouver à Lyon 6e</h2>
+          <p>Nous vous accueillons au 3-5 Rue Baraban, à proximité de la Part-Dieu et des axes du 6e arrondissement.</p>
         </div>
 
-        <div class="contact-card reveal delay-1">
-          <h2>Plan d'accès</h2>
-          <p class="section-intro">Retrouvez-nous rue Baraban, dans l'est du 6e arrondissement, à quelques minutes de la gare Part-Dieu. Le secteur est bien desservi par les transports en commun lyonnais et les grands axes du quartier.</p>
-          <p style="margin:18px 0 0;">
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=3-5+Rue+Baraban%2C+69006+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
-          </p>
+        <div class="contact-grid">
+          <article class="reveal" style="--d:.05s">
+            <ul class="contact-list">
+              <li>
+                <strong>Adresse</strong><br>
+                <span class="contact-copy">3-5 Rue Baraban, 69006 Lyon</span>
+              </li>
+              <li>
+                <strong>Téléphone</strong><br>
+                <a href="tel:0478520101">04 78 52 01 01</a>
+              </li>
+              <li>
+                <strong>Accès</strong><br>
+                <span class="contact-copy">À quelques minutes du secteur Part-Dieu et des Brotteaux. Bus TCL à proximité sur le secteur Baraban et liaisons faciles depuis la gare Lyon Part-Dieu.</span>
+              </li>
+            </ul>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=3-5+Rue+Baraban,+69006+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          </article>
+
+          <article class="reveal" style="--d:.1s">
+            <h3>Plan d'accès</h3>
+            <p class="contact-copy">Depuis la gare Lyon Part-Dieu, rejoignez facilement la Rue Baraban en quelques minutes. Le quartier est pratique d'accès depuis le 6e arrondissement, les Brotteaux, Masséna et les grands axes urbains de l'est lyonnais.</p>
+            <p class="contact-copy">Pour préparer votre venue, utilisez le lien Google Maps ci-dessus ou appelez-nous directement.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="tel:0478520101">Appeler</a>
+              <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=3-5+Rue+Baraban,+69006+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-shell">
-      <div>
-        <strong>LY6 MOTORS</strong><br>
-        3-5 Rue Baraban, 69006 Lyon
-      </div>
-      <div>© LY6 MOTORS</div>
+  <footer>
+    <div class="footer-box">
+      <strong>LY6 MOTORS</strong>
+      <span>3-5 Rue Baraban, 69006 Lyon</span>
+      <span>© LY6 MOTORS</span>
     </div>
   </footer>
 
   <div class="mobile-bar" aria-label="Actions rapides">
-    <a href="tel:+33478520101">Appeler</a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=3-5+Rue+Baraban%2C+69006+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+    <a href="tel:0478520101">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=3-5+Rue+Baraban,+69006+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
   </div>
 <img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=ly6-motors-69006" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
 </html>
