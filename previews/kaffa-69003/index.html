@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaffa | Restaurant à Lyon</title>
+  <meta name="description" content="Kaffa, restaurant à Lyon 3, Place Voltaire. Découvrez notre univers, notre carte, nos horaires et toutes les informations pratiques pour nous rendre visite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f1e8;
+      --surface: #fffaf4;
+      --primary: #5a2d1f;
+      --secondary: #8c5a3c;
+      --accent: #d96f32;
+      --text: #241713;
+      --muted: #6f5a52;
+      --border: rgba(90,45,31,0.12);
+      --shadow: 0 18px 50px rgba(58, 28, 18, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(217,111,50,0.12), transparent 28%),
+        radial-gradient(circle at left center, rgba(140,90,60,0.10), transparent 24%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    a, button, label { -webkit-tap-highlight-color: transparent; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img, svg { display: block; max-width: 100%; }
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .demo-banner {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      text-align: center;
+      background: rgba(36, 23, 19, 0.9);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 35px;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 250, 244, 0.7);
+      border-bottom: 1px solid rgba(90,45,31,0.08);
+    }
+
+    .nav-wrap {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    #nav-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .burger {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      cursor: pointer;
+    }
+
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      position: relative;
+    }
+    .burger span::before { position: absolute; top: -6px; }
+    .burger span::after { position: absolute; top: 6px; }
+
+    .nav-menu {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: calc(100% + 10px);
+      background: rgba(255,250,244,0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 12px;
+      display: grid;
+      gap: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .nav-menu a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+      background: rgba(217,111,50,0.12);
+      outline: none;
+    }
+
+    #nav-toggle:checked ~ .burger span { transform: rotate(45deg); }
+    #nav-toggle:checked ~ .burger span::before { transform: rotate(90deg) translateX(-6px); top: 0; }
+    #nav-toggle:checked ~ .burger span::after { opacity: 0; }
+    #nav-toggle:checked ~ .nav-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    main { overflow: hidden; }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 35px);
+      display: flex;
+      align-items: center;
+      padding: 40px 0 64px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23d96f32' stroke-opacity='.12'%3E%3Cpath d='M80 280c140-120 320-160 520-80s380 80 540-40 280-140 380-120'/%3E%3Cpath d='M0 460c160-100 320-100 480 0s340 120 520 20 360-120 600-20'/%3E%3Cpath d='M40 720c120-40 260-20 420 60s360 100 560 20 380-80 580-20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(90,45,31,0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.55);
+      color: var(--secondary);
+      font-weight: 700;
+      width: fit-content;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    h1, h2 {
+      margin: 0;
+      color: var(--primary);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.2rem, 12vw, 6.6rem);
+      max-width: 9ch;
+    }
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 6vw, 3.3rem);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      margin: 18px 0 0;
+      max-width: 58ch;
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.54));
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #bf5620);
+      box-shadow: 0 12px 24px rgba(217,111,50,0.22);
+    }
+    .btn-secondary {
+      color: var(--primary);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+    }
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .hero-plate {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 140px;
+    }
+    .mini-card strong {
+      display: block;
+      margin: 12px 0 8px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 56px 0;
+      scroll-margin-top: calc(var(--header-h) + 56px);
+    }
+
+    .section-intro {
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+    .section-intro p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .bento {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(58, 28, 18, 0.12);
+    }
+    .card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(217,111,50,0.16), rgba(140,90,60,0.12));
+      color: var(--accent);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hours-wrap,
+    .reviews,
+    .contact-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .hours-note {
+      margin: 0 0 16px;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    .reviews p,
+    .contact-wrap p,
+    .contact-wrap li {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .contact-block {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid var(--border);
+    }
+    .contact-block h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 0 110px;
+      color: var(--muted);
+    }
+    .footer-box {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 55;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(255,250,244,0.92);
+      border: 1px solid rgba(90,45,31,0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .bottom-bar a {
+      min-height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .bottom-bar .call { background: var(--primary); color: #fff; }
+    .bottom-bar .route { background: rgba(217,111,50,0.12); color: var(--primary); }
+
+    .reveal {
+      animation: fadeUp 0.7s ease both;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (min-width: 768px) {
+      .site-header { top: 35px; }
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+      .bento {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .bento .card:nth-child(1) { grid-column: span 7; }
+      .bento .card:nth-child(2) { grid-column: span 5; }
+      .bento .card:nth-child(3) { grid-column: span 4; }
+      .bento .card:nth-child(4) { grid-column: span 4; }
+      .bento .card:nth-child(5) { grid-column: span 4; }
+    }
+
+    @media (min-width: 980px) {
+      .burger { display: none; }
+      .nav-shell {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        display: flex;
+        gap: 4px;
+      }
+      .nav-menu a { padding: 10px 12px; }
+      .bottom-bar { display: none; }
+      footer { padding-bottom: 36px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Kaffa",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Place Voltaire",
+      "postalCode": "69003",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "url": ""
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand" aria-label="Kaffa, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 5c1.5 2.1 1.5 4 0 5.7M12 4c1.8 2.4 1.8 4.8 0 7.1M17 5c1.5 2.1 1.5 4 0 5.7" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M5 12h10a4 4 0 0 1 0 8H9a4 4 0 0 1-4-4v-4Z" fill="white" fill-opacity="0.95"/>
+            <path d="M15 13h2.2a2.3 2.3 0 1 1 0 4.6H15" stroke="#d96f32" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Kaffa</span>
+      </a>
+
+      <div class="nav-shell">
+        <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+        <nav class="nav-menu" aria-label="Navigation principale">
+          <a href="#accueil">Accueil</a>
+          <a href="#carte">Carte</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Restaurant • Lyon 3</div>
+          <div class="hero-card">
+            <h1>Kaffa</h1>
+            <p>Retrouvez-nous Place Voltaire, dans le 3e arrondissement de Lyon, pour une parenthèse gourmande autour d'une cuisine généreuse, conviviale et soignée.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Réserver</a>
+              <a class="btn btn-secondary" href="tel:" aria-label="Appeler Kaffa">Appeler</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-plate reveal delay-1" aria-label="Aperçu de l'univers Kaffa">
+          <div class="mini-card">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="40" height="32" rx="16" fill="#fff1e7"/>
+              <path d="M15 18h18M15 24h14M15 30h10" stroke="#5a2d1f" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="35" cy="30" r="4" fill="#d96f32"/>
+            </svg>
+            <strong>Assiettes à partager</strong>
+            <p>Des saveurs à découvrir ensemble, à table, midi comme soir.</p>
+          </div>
+          <div class="mini-card">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="18" fill="#fff1e7"/>
+              <path d="M24 12v12l8 5" stroke="#5a2d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <strong>Service en continu d'ambiance</strong>
+            <p>Un lieu où l'on s'installe volontiers pour un déjeuner, un dîner ou une pause.</p>
+          </div>
+          <div class="mini-card" style="grid-column: span 2;">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="6" y="10" width="52" height="44" rx="20" fill="#fff1e7"/>
+              <path d="M18 36c4-8 8-12 14-12s10 4 14 12" stroke="#5a2d1f" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="23" cy="26" r="3" fill="#d96f32"/>
+              <circle cx="41" cy="26" r="3" fill="#d96f32"/>
+            </svg>
+            <strong>Une adresse à deux pas de chez vous</strong>
+            <p>Au cœur de la Place Voltaire, Kaffa vous accueille dans une atmosphère chaleureuse, idéale pour se retrouver à Lyon 3.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carte">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Notre carte</h2>
+          <p>Nous proposons une cuisine de restaurant pensée pour tous les moments de la journée, avec des préparations soignées et un accueil attentif.</p>
+        </div>
+        <div class="bento">
+          <article class="card reveal delay-1">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M5 19c1-5 4-8 7-8s6 3 7 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M8 10c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Déjeuners sur place</h3>
+            <p>Pour une pause gourmande en semaine ou un moment plus posé, nous vous recevons dans un cadre confortable au cœur du quartier.</p>
+          </article>
+          <article class="card reveal delay-1">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M6 19h12M8 6h8M9 6c0 6 1 8 3 8s3-2 3-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Dîners conviviaux</h3>
+            <p>Le soir, notre table invite à prolonger la journée autour d'assiettes généreuses et d'une ambiance agréable.</p>
+          </article>
+          <article class="card reveal delay-2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M7 4v8M11 4v8M9 12v8M16 4c0 4 0 6-2 8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Petites faims et assiettes à partager</h3>
+            <p>Des formats parfaits pour se retrouver, goûter plusieurs saveurs et composer un repas à votre rythme.</p>
+          </article>
+          <article class="card reveal delay-2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4c3 3 5 5.5 5 8.3A5 5 0 1 1 7 12.3C7 9.5 9 7 12 4Z" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Boissons chaudes et fraîches</h3>
+            <p>Pour accompagner votre repas ou faire une pause dans la journée, nous préparons une sélection adaptée à chaque envie.</p>
+          </article>
+          <article class="card reveal delay-3">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Accueil de groupe</h3>
+            <p>Pour un repas entre proches, entre collègues ou avant une sortie dans le secteur, nous vous aidons à organiser votre venue.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Horaires</h2>
+          <p>Préparez votre visite en consultant nos horaires d'ouverture.</p>
+        </div>
+        <div class="hours-wrap reveal delay-1">
+          <p class="hours-note">Horaires à compléter</p>
+          <table aria-label="Horaires d'ouverture de Kaffa">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>À compléter</td></tr>
+              <tr><td>Mardi</td><td>À compléter</td></tr>
+              <tr><td>Mercredi</td><td>À compléter</td></tr>
+              <tr><td>Jeudi</td><td>À compléter</td></tr>
+              <tr><td>Vendredi</td><td>À compléter</td></tr>
+              <tr><td>Samedi</td><td>À compléter</td></tr>
+              <tr><td>Dimanche</td><td>À compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Avis clients</h2>
+          <p>Découvrez prochainement les retours laissés par nos clients.</p>
+        </div>
+        <div class="reviews reveal delay-1">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-intro reveal">
+          <h2>Contact</h2>
+          <p>Retrouvez toutes les informations utiles pour nous joindre et venir jusqu'à nous.</p>
+        </div>
+        <div class="contact-wrap reveal delay-1">
+          <div class="contact-grid">
+            <div class="contact-block">
+              <h3>Coordonnées</h3>
+              <ul class="contact-list">
+                <li><strong>Kaffa</strong></li>
+                <li>Place Voltaire, 69003 Lyon</li>
+                <li><a class="contact-link" href="tel:" aria-label="Appeler Kaffa">Téléphone à compléter</a></li>
+                <li><a class="contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=Place+Voltaire,+69003+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></li>
+              </ul>
+            </div>
+            <div class="contact-block">
+              <h3>Plan d'accès</h3>
+              <p>Nous vous accueillons Place Voltaire dans le 3e arrondissement de Lyon. Le secteur est facilement accessible à pied depuis les axes de Saxe-Gambetta et de la Guillotière. Plusieurs arrêts TCL se trouvent à proximité selon votre trajet, avec des correspondances métro, tramway et bus dans le quartier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <strong>Kaffa</strong>
+      <span>Place Voltaire, 69003 Lyon</span>
+      <span>© Kaffa</span>
+    </div>
+  </footer>
+
+  <div class="bottom-bar" aria-label="Actions rapides">
+    <a class="call" href="tel:" aria-label="Appeler Kaffa">Appeler</a>
+    <a class="route" href="https://www.google.com/maps/search/?api=1&amp;query=Place+Voltaire,+69003+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=kaffa-69003" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
