@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIERRES CONSTRUCTION | Maçon à Lyon</title>
+  <meta name="description" content="PIERRES CONSTRUCTION, maçon à Lyon 9e. Travaux de maçonnerie, rénovation, aménagement extérieur et interventions soignées à Lyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f1ea;
+      --surface:#fffaf4;
+      --primary:#5a4436;
+      --secondary:#8c6b52;
+      --accent:#d46a2e;
+      --text:#1f1a17;
+      --muted:#6e625a;
+      --line:rgba(90,68,54,.14);
+      --shadow:0 18px 50px rgba(58,40,27,.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(212,106,46,.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(90,68,54,.08), transparent 30%),
+        linear-gradient(180deg, #fbf8f3 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1180px,calc(100% - 2rem));margin-inline:auto}
+    .demo-bar{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      font-size:.85rem;
+      padding:.45rem .75rem;
+      background:rgba(31,26,23,.88);
+      color:#fff;
+      letter-spacing:.02em;
+      backdrop-filter:blur(10px);
+    }
+
+    .site-header{
+      position:sticky;top:36px;z-index:50;
+      padding:.8rem 0;
+    }
+    .nav-shell{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      padding:.8rem 1rem;
+      background:rgba(255,250,244,.72);
+      border:1px solid rgba(255,255,255,.55);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-radius:999px;
+      box-shadow:var(--shadow);
+    }
+    .brand{
+      display:flex;align-items:center;gap:.8rem;min-width:0;
+      font-weight:800;letter-spacing:.02em;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 42px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;
+      box-shadow:0 10px 24px rgba(90,68,54,.24);
+    }
+    .brand-name{font-family:'Manrope',sans-serif;font-size:1rem}
+
+    nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;align-items:center}
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:.7rem 1rem;border-radius:999px;
+      color:var(--muted);font-weight:600;
+    }
+    nav a:hover, nav a:focus-visible{background:rgba(90,68,54,.08);color:var(--text);outline:none}
+
+    .nav-toggle{display:none}
+    .burger{display:none;cursor:pointer;width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;background:rgba(90,68,54,.08)}
+    .burger span,.burger span::before,.burger span::after{
+      content:'';display:block;width:22px;height:2px;background:var(--text);border-radius:99px;position:relative;transition:.25s ease;
+    }
+    .burger span::before{position:absolute;top:-7px}
+    .burger span::after{position:absolute;top:7px}
+
+    .hero{padding:3.2rem 0 2rem;min-height:calc(100svh - 120px);display:grid;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;align-items:stretch}
+    .hero-copy,.hero-visual,.card,.hours,.reviews,.contact,.footer-box{
+      background:rgba(255,250,244,.75);
+      border:1px solid rgba(255,255,255,.65);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+    .hero-copy{
+      border-radius:36px;
+      padding:clamp(1.4rem,3vw,3rem);
+      position:relative;overflow:hidden;
+      background:
+        linear-gradient(145deg, rgba(255,250,244,.93), rgba(247,240,232,.76)),
+        repeating-linear-gradient(120deg, rgba(140,107,82,.05) 0 12px, rgba(212,106,46,.04) 12px 24px);
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.45rem .8rem;border-radius:999px;
+      background:rgba(212,106,46,.12);color:var(--primary);font-weight:700;font-size:.92rem;
+    }
+    h1{
+      margin:.9rem 0 .8rem;
+      font-family:'Manrope',sans-serif;
+      font-size:clamp(2.5rem,7vw,5.6rem);
+      line-height:.94;letter-spacing:-.04em;
+      max-width:11ch;
+    }
+    .hero p{
+      margin:0;max-width:58ch;color:var(--muted);font-size:1.05rem;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+    .btn{
+      min-height:48px;padding:.95rem 1.2rem;border-radius:16px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 14px 30px rgba(212,106,46,.25)}
+    .btn-secondary{background:rgba(90,68,54,.08);color:var(--text);border:1px solid var(--line)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.7rem}
+    .point{padding:.95rem 1rem;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(90,68,54,.08)}
+    .point strong{display:block;font-size:.98rem}
+    .point span{color:var(--muted);font-size:.92rem}
+
+    .hero-visual{border-radius:36px;padding:1rem;display:grid;place-items:center;overflow:hidden;position:relative}
+    .visual-card{
+      width:100%;height:100%;min-height:420px;border-radius:28px;position:relative;overflow:hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212,106,46,.20), transparent 22%),
+        radial-gradient(circle at 80% 15%, rgba(90,68,54,.20), transparent 24%),
+        linear-gradient(160deg, #fff8f0 0%, #efe4d8 100%);
+      border:1px solid rgba(90,68,54,.08);
+      display:grid;place-items:center;
+    }
+    .visual-badge{
+      position:absolute;left:1rem;right:1rem;bottom:1rem;padding:1rem 1.1rem;border-radius:20px;
+      background:rgba(255,250,244,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);
+      display:flex;justify-content:space-between;gap:1rem;align-items:center;
+    }
+    .visual-badge strong{display:block}
+    .visual-badge span{color:var(--muted);font-size:.92rem}
+
+    main section{padding:1rem 0 0}
+    .section-head{display:flex;justify-content:space-between;gap:1rem;align-items:end;margin:0 0 1rem}
+    .section-head h2{margin:0;font-family:'Manrope',sans-serif;font-size:clamp(1.7rem,4vw,3rem);line-height:1;letter-spacing:-.03em}
+    .section-head p{margin:0;color:var(--muted);max-width:56ch}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;
+    }
+    .card{
+      border-radius:26px;padding:1.2rem;position:relative;overflow:hidden;
+      transition:transform .24s ease, box-shadow .24s ease;
+    }
+    .card:hover,.card:focus-within{transform:translateY(-4px)}
+    .card h3{margin:.9rem 0 .45rem;font-size:1.12rem}
+    .card p{margin:0;color:var(--muted)}
+    .icon{
+      width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(212,106,46,.16), rgba(90,68,54,.12));
+      color:var(--primary)
+    }
+    .span-4{grid-column:span 4}
+    .span-6{grid-column:span 6}
+
+    .hours,.reviews,.contact,.footer-box{border-radius:30px;padding:1.3rem}
+    .hours-grid,.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+    th,td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+    th{font-size:.95rem;color:var(--muted);font-weight:700;background:rgba(90,68,54,.04)}
+    tr:last-child td{border-bottom:none}
+    .note{padding:1rem 1.1rem;border-radius:18px;background:rgba(212,106,46,.08);color:var(--primary);font-weight:600}
+
+    .reviews blockquote,.contact .map-link,.contact .contact-line{
+      background:#fff;border:1px solid var(--line);border-radius:18px;
+    }
+    .reviews blockquote{margin:0;padding:1.2rem;color:var(--muted);font-size:1.02rem}
+
+    .contact-wrap{display:grid;grid-template-columns:1fr .95fr;gap:1rem}
+    .contact-stack{display:grid;gap:.85rem}
+    .contact-line{padding:1rem 1.05rem}
+    .contact-line strong{display:block;margin-bottom:.2rem}
+    .map-link{
+      display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.95rem 1.2rem;font-weight:800
+    }
+    .access-box{
+      height:100%;border-radius:24px;padding:1.2rem;
+      background:linear-gradient(160deg, rgba(90,68,54,.95), rgba(140,107,82,.92));color:#fff;
+      position:relative;overflow:hidden;
+    }
+    .access-box p{margin:.5rem 0 0;color:rgba(255,255,255,.84)}
+    .access-box::after{
+      content:'';position:absolute;inset:auto -30px -30px auto;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)
+    }
+
+    footer{padding:1rem 0 6rem}
+    .footer-box{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+    .footer-box p{margin:0;color:var(--muted)}
+
+    .mobile-bar{
+      position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+      padding:.7rem .8rem calc(.7rem + env(safe-area-inset-bottom));
+      background:rgba(245,241,234,.85);backdrop-filter:blur(14px);border-top:1px solid rgba(90,68,54,.10)
+    }
+    .mobile-bar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+    .mobile-bar a{min-height:50px;border-radius:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .mobile-bar .call{background:var(--accent);color:#fff}
+    .mobile-bar .route{background:#fff;border:1px solid var(--line)}
+
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,.hours-grid,.contact-wrap{grid-template-columns:1fr}
+      .span-4,.span-6{grid-column:span 6}
+      .hero{min-height:auto}
+    }
+
+    @media (max-width: 760px){
+      .site-header{top:36px}
+      .nav-shell{border-radius:24px;padding:.8rem}
+      .burger{display:flex}
+      nav{
+        position:absolute;left:0;right:0;top:calc(100% + .5rem);
+        opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s ease;
+      }
+      nav ul{
+        flex-direction:column;align-items:stretch;padding:.65rem;
+        background:rgba(255,250,244,.96);backdrop-filter:blur(14px);border-radius:24px;box-shadow:var(--shadow)
+      }
+      nav a{justify-content:flex-start;padding:1rem}
+      .nav-toggle:checked ~ nav{opacity:1;pointer-events:auto;transform:translateY(0)}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+      .hero{padding-top:1.4rem}
+      .hero-points{grid-template-columns:1fr}
+      .bento{grid-template-columns:1fr}
+      .span-4,.span-6{grid-column:span 1}
+      .mobile-bar{display:block}
+      footer{padding-bottom:7rem}
+      .brand-name{font-size:.95rem}
+      .section-head{flex-direction:column;align-items:flex-start}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+    }
+
+    .fade-up{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PIERRES CONSTRUCTION",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "53 avenue Sidoine Apollinaire",
+      "postalCode": "69009",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "url": "",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a href="#accueil" class="brand" aria-label="PIERRES CONSTRUCTION - Aller à l'accueil">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 18L12 4L20 18H4Z" fill="currentColor" opacity=".95"/>
+              <path d="M9 18L12 12L15 18H9Z" fill="#F5F1EA"/>
+            </svg>
+          </span>
+          <span class="brand-name">PIERRES CONSTRUCTION</span>
+        </a>
+
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+        <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#horaires">Horaires</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy fade-up">
+          <div class="eyebrow">Maçon à Lyon 9e</div>
+          <h1>Des ouvrages solides, soignés, durables.</h1>
+          <p>Nous réalisons vos travaux de maçonnerie à Lyon 9e et dans les environs, avec une attention particulière aux finitions, à la tenue dans le temps et au respect de votre cadre de vie.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:" aria-label="Appeler PIERRES CONSTRUCTION">Appeler</a>
+          </div>
+          <div class="hero-points">
+            <div class="point">
+              <strong>Maçonnerie générale</strong>
+              <span>Neuf, reprise et rénovation</span>
+            </div>
+            <div class="point">
+              <strong>Interventions locales</strong>
+              <span>Lyon et proximité</span>
+            </div>
+            <div class="point">
+              <strong>Chantiers soignés</strong>
+              <span>Propreté et finitions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up delay-1" aria-hidden="true">
+          <div class="visual-card">
+            <svg viewBox="0 0 640 640" role="img" aria-label="Illustration d'un chantier de maçonnerie" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8c6b52"/>
+                  <stop offset="100%" stop-color="#5a4436"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d46a2e"/>
+                  <stop offset="100%" stop-color="#f2a06d"/>
+                </linearGradient>
+              </defs>
+              <rect x="78" y="344" width="484" height="154" rx="22" fill="#f6ede3" stroke="#d8c5b4"/>
+              <rect x="118" y="307" width="404" height="50" rx="12" fill="url(#g2)" opacity=".9"/>
+              <rect x="138" y="262" width="364" height="50" rx="12" fill="#eadacb"/>
+              <rect x="160" y="217" width="320" height="50" rx="12" fill="#f6ede3" stroke="#d8c5b4"/>
+              <path d="M123 167L320 88L516 167V192H123V167Z" fill="url(#g1)"/>
+              <path d="M183 480H458" stroke="#5a4436" stroke-width="14" stroke-linecap="round"/>
+              <path d="M234 152H406" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="194" cy="125" r="18" fill="#d46a2e" opacity=".2"/>
+              <circle cx="446" cy="118" r="28" fill="#8c6b52" opacity=".12"/>
+              <path d="M92 520C144 471 194 456 242 474C286 490 330 489 378 468C428 446 481 446 548 487" stroke="#d6b699" stroke-width="16" stroke-linecap="round" fill="none" opacity=".9"/>
+            </svg>
+            <div class="visual-badge">
+              <div>
+                <strong>Travaux de maçonnerie</strong>
+                <span>Murs, dalles, ouvertures, extérieurs</span>
+              </div>
+              <div aria-hidden="true">🧱</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <h2>Nos services</h2>
+          </div>
+          <p>Nous vous accompagnons sur les besoins les plus courants en maçonnerie, en construction comme en rénovation.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-6 fade-up delay-1">
+            <div class="icon" aria-hidden="true">🧱</div>
+            <h3>Maçonnerie générale</h3>
+            <p>Réalisation et reprise d'ouvrages maçonnés, élévation de murs, cloisonnements et interventions sur structures existantes.</p>
+          </article>
+
+          <article class="card span-6 fade-up delay-2">
+            <div class="icon" aria-hidden="true">🏠</div>
+            <h3>Rénovation</h3>
+            <p>Travaux d'amélioration, réparation et remise en état pour redonner solidité et cohérence à votre habitat.</p>
+          </article>
+
+          <article class="card span-4 fade-up delay-1">
+            <div class="icon" aria-hidden="true">🚪</div>
+            <h3>Création d'ouvertures</h3>
+            <p>Percements, modifications de passages et adaptation de volumes selon les contraintes du bâtiment.</p>
+          </article>
+
+          <article class="card span-4 fade-up delay-2">
+            <div class="icon" aria-hidden="true">⬛</div>
+            <h3>Dalles et fondations</h3>
+            <p>Préparation des bases, coulages et ouvrages porteurs pensés pour la stabilité et la durabilité.</p>
+          </article>
+
+          <article class="card span-4 fade-up delay-3">
+            <div class="icon" aria-hidden="true">🌿</div>
+            <h3>Aménagements extérieurs</h3>
+            <p>Murets, seuils, petits ouvrages extérieurs et finitions minérales pour structurer vos abords.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <h2>Horaires</h2>
+          </div>
+          <p>Retrouvez ici nos disponibilités. Les horaires précis seront ajoutés prochainement.</p>
+        </div>
+
+        <div class="hours hours-grid fade-up delay-1">
+          <div>
+            <table aria-label="Horaires de PIERRES CONSTRUCTION">
+              <thead>
+                <tr>
+                  <th>Jour</th>
+                  <th>Horaires</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <h2>Avis clients</h2>
+          </div>
+          <p>Les retours de nos clients trouveront naturellement leur place ici.</p>
+        </div>
+        <div class="reviews fade-up delay-1">
+          <blockquote>Vos meilleurs avis Google s'afficheront ici</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <h2>Contact</h2>
+          </div>
+          <p>Nous sommes à votre écoute pour vos besoins en maçonnerie à Lyon et aux alentours.</p>
+        </div>
+
+        <div class="contact contact-wrap fade-up delay-1">
+          <div class="contact-stack">
+            <div class="contact-line">
+              <strong>Adresse</strong>
+              <span>53 avenue Sidoine Apollinaire, 69009 Lyon</span>
+            </div>
+            <a class="contact-line" href="tel:" aria-label="Appeler PIERRES CONSTRUCTION">
+              <strong>Téléphone</strong>
+              <span>À compléter</span>
+            </a>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=53+avenue+Sidoine+Apollinaire%2C+69009+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="access-box">
+            <strong>Plan d'accès</strong>
+            <p>Nous vous accueillons dans le 9e arrondissement de Lyon, secteur avenue Sidoine Apollinaire. Accès pratique depuis les quartiers de La Duchère, Valmy et Gorge de Loup, avec des lignes TCL à proximité selon votre point de départ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box">
+        <strong>PIERRES CONSTRUCTION</strong>
+        <p>53 avenue Sidoine Apollinaire, 69009 Lyon</p>
+        <p>© PIERRES CONSTRUCTION</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <div class="container wrap">
+      <a class="call" href="tel:" aria-label="Appeler PIERRES CONSTRUCTION">Appeler</a>
+      <a class="route" href="https://www.google.com/maps/search/?api=1&amp;query=53+avenue+Sidoine+Apollinaire%2C+69009+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+    </div>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=pierres-construction-69009" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
