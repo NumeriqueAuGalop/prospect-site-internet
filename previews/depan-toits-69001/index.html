@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEPAN'TOITS | Couvreur à Lyon</title>
+  <meta name="description" content="DEPAN'TOITS, couvreur à Lyon 1er, intervient pour vos toitures, réparations, entretien et dépannage à proximité de la Croix-Rousse et des pentes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --surface:#ffffff;
+      --text:#142033;
+      --muted:#5f6b7a;
+      --primary:#203a5a;
+      --secondary:#8a9bb0;
+      --accent:#ff7a1a;
+      --accent-2:#ffd9bf;
+      --line:rgba(20,32,51,.1);
+      --shadow:0 20px 60px rgba(20,32,51,.12);
+      --radius:24px;
+      --radius-sm:18px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,122,26,.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(32,58,90,.12), transparent 26%),
+        linear-gradient(180deg,#f8fbff 0%,#f3f6fa 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+    .demo-banner{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      padding:8px 12px;
+      font-size:.9rem;
+      background:#fff4eb;
+      color:#7a4217;
+      border-bottom:1px solid rgba(255,122,26,.18);
+    }
+
+    .site-header{
+      position:sticky;top:41px;z-index:50;
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      background:rgba(255,255,255,.72);
+      border-bottom:1px solid rgba(255,255,255,.55);
+    }
+    .nav-wrap{
+      display:flex;align-items:center;justify-content:space-between;
+      min-height:var(--header-h);
+      gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;
+      min-height:44px;
+    }
+    .brand-badge{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),#325784);
+      color:#fff;box-shadow:var(--shadow);flex:none;
+    }
+    .brand span{font-family:'Space Grotesk',sans-serif;font-size:1.05rem}
+
+    #nav-toggle{display:none}
+    .burger{
+      width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+      border:1px solid var(--line);background:rgba(255,255,255,.75);cursor:pointer;
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:"";display:block;width:22px;height:2px;background:var(--text);border-radius:99px;position:relative;transition:.3s ease;
+    }
+    .burger span::before{position:absolute;top:-7px}
+    .burger span::after{position:absolute;top:7px}
+    .nav{
+      position:absolute;left:16px;right:16px;top:calc(100% + 10px);
+      background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+      border:1px solid rgba(20,32,51,.08);
+      border-radius:22px;box-shadow:var(--shadow);
+      padding:10px;display:none;
+    }
+    .nav a{
+      display:block;padding:14px 16px;border-radius:14px;font-weight:700;min-height:44px;
+    }
+    .nav a:hover,.nav a:focus-visible{background:var(--bg);outline:none}
+    #nav-toggle:checked ~ .nav{display:block}
+    #nav-toggle:checked + label span{background:transparent}
+    #nav-toggle:checked + label span::before{transform:translateY(7px) rotate(45deg)}
+    #nav-toggle:checked + label span::after{transform:translateY(-7px) rotate(-45deg)}
+
+    .hero{
+      position:relative;
+      padding:48px 0 36px;
+      overflow:hidden;
+      min-height:calc(100svh - 117px);
+      display:flex;align-items:center;
+    }
+    .hero-grid{
+      display:grid;gap:22px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(255,255,255,.7);border:1px solid rgba(20,32,51,.08);
+      color:var(--primary);font-weight:800;font-size:.92rem;
+      backdrop-filter:blur(10px);
+    }
+    h1{
+      margin:16px 0 10px;
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.5rem,9vw,5.8rem);
+      line-height:.95;letter-spacing:-.04em;
+    }
+    .hero p{
+      margin:0 0 24px;
+      font-size:clamp(1rem,2.8vw,1.18rem);
+      color:var(--muted);
+      max-width:42rem;
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      min-height:48px;padding:14px 18px;border-radius:16px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 16px 30px rgba(255,122,26,.28)}
+    .btn-secondary{background:#fff;border-color:var(--line);color:var(--primary)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{
+      background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.95));
+      border:1px solid rgba(255,255,255,.6);
+      box-shadow:var(--shadow);
+      border-radius:32px;padding:18px;
+      backdrop-filter:blur(16px);
+    }
+    .roof-illustration{
+      aspect-ratio:1/1;border-radius:28px;overflow:hidden;
+      background:linear-gradient(180deg,#eef4fb 0%,#dce7f4 100%);
+      position:relative;
+      border:1px solid rgba(20,32,51,.08);
+    }
+    .roof-illustration svg{width:100%;height:100%}
+
+    .quick-points{
+      margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+    }
+    .quick-points div{
+      background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;
+      font-weight:700;color:var(--primary);
+    }
+
+    section{padding:34px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(1.7rem,5vw,3rem);line-height:1;letter-spacing:-.03em;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:42rem}
+
+    .bento{
+      display:grid;gap:16px;
+      grid-template-columns:1fr;
+    }
+    .card{
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(20,32,51,.08);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover{transform:translateY(-4px)}
+    .card-icon{
+      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent-2),#fff);
+      color:var(--accent);margin-bottom:14px;
+    }
+    .card h3{margin:0 0 8px;font-size:1.15rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-table{
+      width:100%;border-collapse:collapse;overflow:hidden;
+      background:#fff;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);
+    }
+    .hours-table th,.hours-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+    .hours-table tr:last-child th,.hours-table tr:last-child td{border-bottom:none}
+    .hours-table th{width:40%;color:var(--primary)}
+    .hours-note{margin-top:12px;color:var(--muted);font-weight:700}
+
+    .review-box,.contact-box{
+      background:rgba(255,255,255,.9);border:1px solid rgba(20,32,51,.08);
+      border-radius:28px;padding:24px;box-shadow:var(--shadow)
+    }
+
+    .contact-grid{display:grid;gap:16px}
+    .contact-item{
+      padding:18px;border-radius:20px;background:var(--bg);border:1px solid rgba(20,32,51,.06)
+    }
+    .contact-item strong{display:block;margin-bottom:6px;color:var(--primary)}
+    .map-link{
+      display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-weight:800;color:var(--primary)
+    }
+
+    .footer{
+      padding:28px 0 96px;color:var(--muted);font-size:.96rem
+    }
+    .footer-inner{
+      border-top:1px solid var(--line);padding-top:20px
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      padding:10px;background:rgba(255,255,255,.76);backdrop-filter:blur(14px);
+      border:1px solid rgba(20,32,51,.08);border-radius:22px;box-shadow:var(--shadow)
+    }
+    .mobile-bar a{
+      min-height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+      font-weight:800
+    }
+    .mobile-bar a:first-child{background:var(--primary);color:#fff}
+    .mobile-bar a:last-child{background:#fff;border:1px solid var(--line);color:var(--primary)}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .reveal.delay-1{animation-delay:.08s}
+    .reveal.delay-2{animation-delay:.16s}
+    .reveal.delay-3{animation-delay:.24s}
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media (min-width: 860px){
+      .site-header{top:41px}
+      .burger{display:none}
+      .nav{
+        position:static;display:flex !important;align-items:center;gap:4px;
+        background:transparent;border:none;box-shadow:none;padding:0
+      }
+      .nav a{padding:10px 14px}
+      .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:28px}
+      .bento{grid-template-columns:repeat(12,1fr)}
+      .bento .card:nth-child(1){grid-column:span 6}
+      .bento .card:nth-child(2){grid-column:span 6}
+      .bento .card:nth-child(3){grid-column:span 4}
+      .bento .card:nth-child(4){grid-column:span 4}
+      .bento .card:nth-child(5){grid-column:span 4}
+      .contact-grid{grid-template-columns:repeat(3,1fr)}
+      .mobile-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":"DEPAN'TOITS",
+    "description":"Couvreur à Lyon",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"35 rue René Leynaud",
+      "postalCode":"69001",
+      "addressLocality":"Lyon",
+      "addressCountry":"FR"
+    },
+    "telephone":""
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand" aria-label="Aller à l'accueil DEPAN'TOITS">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 12.5 12 5l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 11.5V19h11v-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>DEPAN'TOITS</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">🏠 Couvreur à Lyon 1er</div>
+          <h1>Vos toits entre de bonnes mains.</h1>
+          <p>DEPAN'TOITS vous accompagne pour l'entretien, la réparation et le dépannage de toiture à Lyon, autour de la rue René Leynaud, des pentes de la Croix-Rousse et du centre-ville.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-1" aria-label="Illustration d'une toiture">
+          <div class="roof-illustration">
+            <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toiture, cheminée et ciel stylisés">
+              <defs>
+                <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fbff"/>
+                  <stop offset="100%" stop-color="#d9e8f8"/>
+                </linearGradient>
+                <linearGradient id="roof" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#203a5a"/>
+                  <stop offset="100%" stop-color="#40648e"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="600" fill="url(#sky)"/>
+              <circle cx="470" cy="110" r="52" fill="#ffddb7"/>
+              <g opacity="0.65" fill="#ffffff">
+                <circle cx="100" cy="120" r="22"/><circle cx="127" cy="120" r="28"/><circle cx="153" cy="120" r="20"/>
+                <circle cx="360" cy="170" r="18"/><circle cx="381" cy="170" r="24"/><circle cx="405" cy="170" r="16"/>
+              </g>
+              <path d="M70 360 300 180 530 360" fill="url(#roof)"/>
+              <path d="M112 357 300 227 488 357" fill="#ff7a1a" opacity="0.9"/>
+              <path d="M145 357h310v128H145z" fill="#ffffff"/>
+              <path d="M372 230h52v95h-52z" fill="#e8eef6"/>
+              <path d="M385 208h26v22h-26z" fill="#ff7a1a"/>
+              <g stroke="#d4deea" stroke-width="4">
+                <path d="M188 290h223"/><path d="M170 315h258"/><path d="M155 340h290"/>
+              </g>
+              <path d="M242 392h116v93H242z" fill="#e9f1fa"/>
+              <path d="M70 360 300 180 530 360" fill="none" stroke="#203a5a" stroke-width="12" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="quick-points">
+            <div>Réparation de toiture</div>
+            <div>Entretien régulier</div>
+            <div>Dépannage local</div>
+            <div>Intervention à Lyon</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous prenons soin de votre couverture avec des interventions adaptées aux besoins des maisons, immeubles et locaux professionnels.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal delay-1">
+            <div class="card-icon" aria-hidden="true">🔧</div>
+            <h3>Réparation de toiture</h3>
+            <p>Nous intervenons pour les tuiles déplacées, les infiltrations, les points de faiblesse et les désordres visibles après intempéries.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="card-icon" aria-hidden="true">🧽</div>
+            <h3>Entretien et nettoyage</h3>
+            <p>Nous assurons le nettoyage de toiture, l'évacuation des débris et l'entretien pour préserver l'état général de votre couverture.</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="card-icon" aria-hidden="true">🌧️</div>
+            <h3>Recherche de fuites</h3>
+            <p>Nous identifions les zones sensibles et les entrées d'eau afin de cibler rapidement les réparations nécessaires.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="card-icon" aria-hidden="true">🧱</div>
+            <h3>Zinguerie</h3>
+            <p>Nous intervenons sur les éléments de zinguerie pour favoriser une bonne évacuation des eaux de pluie et protéger votre toiture.</p>
+          </article>
+
+          <article class="card reveal delay-3">
+            <div class="card-icon" aria-hidden="true">🚚</div>
+            <h3>Dépannage local</h3>
+            <p>Nous nous déplaçons à Lyon et dans les environs pour les besoins urgents ou les premiers constats sur votre toit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Horaires</h2>
+            <p>Retrouvez ici nos disponibilités d'accueil et de prise de contact.</p>
+          </div>
+        </div>
+        <table class="hours-table reveal delay-1" aria-label="Horaires DEPAN'TOITS">
+          <tbody>
+            <tr><th>Lundi</th><td>Horaires à compléter</td></tr>
+            <tr><th>Mardi</th><td>Horaires à compléter</td></tr>
+            <tr><th>Mercredi</th><td>Horaires à compléter</td></tr>
+            <tr><th>Jeudi</th><td>Horaires à compléter</td></tr>
+            <tr><th>Vendredi</th><td>Horaires à compléter</td></tr>
+            <tr><th>Samedi</th><td>Horaires à compléter</td></tr>
+            <tr><th>Dimanche</th><td>Horaires à compléter</td></tr>
+          </tbody>
+        </table>
+        <p class="hours-note">Horaires à compléter</p>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+            <p>Nous mettrons bientôt en avant les retours de nos clients.</p>
+          </div>
+        </div>
+        <div class="review-box reveal delay-1">Vos meilleurs avis Google s'afficheront ici</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+            <p>Nous sommes à votre disposition pour vos demandes concernant votre toiture à Lyon.</p>
+          </div>
+        </div>
+
+        <div class="contact-box reveal delay-1">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <strong>Adresse</strong>
+              <span>35 rue René Leynaud, 69001 Lyon</span>
+            </div>
+            <div class="contact-item">
+              <strong>Téléphone</strong>
+              <a href="tel:" aria-label="Appeler DEPAN'TOITS">Téléphone à compléter</a>
+            </div>
+            <div class="contact-item">
+              <strong>Accès</strong>
+              <span>Depuis les pentes de la Croix-Rousse, à proximité de l'Hôtel de Ville. Stations TCL proches : Hôtel de Ville Louis Pradel, Croix-Paquet et bus du centre de Lyon.</span>
+            </div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=35+rue+Ren%C3%A9+Leynaud%2C+69001+Lyon" target="_blank" rel="noopener noreferrer">📍 Ouvrir dans Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>DEPAN'TOITS</strong><br />
+      35 rue René Leynaud, 69001 Lyon<br />
+      © DEPAN'TOITS
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=35+rue+Ren%C3%A9+Leynaud%2C+69001+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=depan-toits-69001" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
