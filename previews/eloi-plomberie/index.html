@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELOI PLOMBERIE | Plombier à Lyon</title>
+  <meta name="description" content="ELOI PLOMBERIE, plombier à Lyon : dépannage, réparation de fuites, installation sanitaire, chauffe-eau et entretien. Contactez-nous pour vos besoins en plomberie à Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --surface: #ffffff;
+      --surface-2: rgba(255,255,255,0.72);
+      --text: #10233c;
+      --muted: #5a6b80;
+      --line: rgba(16,35,60,0.1);
+      --primary: #0f4c81;
+      --secondary: #6ec6ff;
+      --accent: #ff7a1a;
+      --shadow: 0 20px 60px rgba(15, 76, 129, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --max: 1200px;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(110,198,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,122,26,0.10), transparent 24%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      line-height: 1.6;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .demo-banner {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 60;
+      background: rgba(16,35,60,0.72);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(245,248,252,0.72);
+      border-bottom: 1px solid rgba(16,35,60,0.08);
+    }
+
+    .header-inner {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #153b5d);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-text small {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    #nav-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .burger {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      cursor: pointer;
+    }
+
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      content: "";
+    }
+    .burger span::before { position: absolute; top: -6px; }
+    .burger span::after { position: absolute; top: 6px; }
+
+    nav {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 12px;
+      display: none;
+    }
+
+    nav a {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: rgba(110,198,255,0.14);
+      outline: none;
+    }
+
+    #nav-toggle:checked ~ nav { display: block; }
+    #nav-toggle:checked + label span { background: transparent; }
+    #nav-toggle:checked + label span::before { transform: translateY(6px) rotate(45deg); }
+    #nav-toggle:checked + label span::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      overflow: clip;
+      padding: 40px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 18px;
+      align-items: center;
+      min-height: calc(100vh - var(--header-h) - 18px);
+    }
+
+    .hero-card,
+    .glass-card,
+    .service-card,
+    .hours-card,
+    .reviews-card,
+    .contact-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.65);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(110,198,255,0.16);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2.5rem, 8vw, 5.6rem);
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 55ch;
+      margin: 0 0 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff9348);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(255,122,26,0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hero-points span {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(16,35,60,0.08);
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .hero-visual {
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .plumbing-illustration {
+      padding: 18px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(110,198,255,0.24), transparent 30%),
+        linear-gradient(160deg, rgba(255,255,255,0.92), rgba(231,241,250,0.86));
+      border: 1px solid rgba(16,35,60,0.08);
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+    }
+
+    .quick-info {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .glass-card {
+      padding: 18px;
+    }
+
+    .glass-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .glass-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 28px 0;
+      scroll-margin-top: calc(var(--header-h) + 24px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .service-card {
+      padding: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(110,198,255,0.20), transparent 70%);
+      pointer-events: none;
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(15, 76, 129, 0.16);
+    }
+
+    .icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(15,76,129,0.12), rgba(110,198,255,0.22));
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card p,
+    .hours-card p,
+    .reviews-card p,
+    .contact-card p,
+    .contact-list li {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hours-card,
+    .reviews-card,
+    .contact-card {
+      padding: 24px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .hours-table th {
+      color: var(--text);
+      width: 42%;
+      font-weight: 700;
+    }
+
+    .hours-table tr:last-child th,
+    .hours-table tr:last-child td { border-bottom: none; }
+
+    .notice {
+      display: inline-flex;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,122,26,0.12);
+      color: #9a4b12;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-list li {
+      min-height: 44px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-list strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      min-height: 44px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .site-footer {
+      padding: 28px 0 100px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-card {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 55;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(16,35,60,0.08);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-bar a {
+      min-height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .mobile-bar a:first-child {
+      background: linear-gradient(135deg, var(--primary), #184f7a);
+      color: #fff;
+    }
+
+    .mobile-bar a:last-child {
+      background: rgba(110,198,255,0.14);
+      color: var(--primary);
+    }
+
+    .reveal {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 760px) {
+      .burger { display: none; }
+      nav {
+        position: static;
+        display: block;
+        background: transparent;
+        backdrop-filter: none;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+      }
+      nav a { padding: 12px 14px; }
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .bento-grid article:nth-child(1) { grid-column: span 5; }
+      .bento-grid article:nth-child(2) { grid-column: span 7; }
+      .bento-grid article:nth-child(3) { grid-column: span 4; }
+      .bento-grid article:nth-child(4) { grid-column: span 4; }
+      .bento-grid article:nth-child(5) { grid-column: span 4; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .mobile-bar { display: none; }
+      .site-footer { padding-bottom: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ELOI PLOMBERIE",
+    "description": "Plombier à Lyon",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "addressLocality": "Lyon",
+      "postalCode": "",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="ELOI PLOMBERIE - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M15.8 3.2a1 1 0 0 0-1.4 0L11 6.6l6.4 6.4 3.4-3.4a1 1 0 0 0 0-1.4l-1.8-1.8 1.1-1.1a1 1 0 1 0-1.4-1.4l-1.1 1.1-1.8-1.8Z" fill="currentColor"/>
+            <path d="M10.3 7.3 2.7 14.9a2.5 2.5 0 0 0 0 3.5l2.9 2.9a2.5 2.5 0 0 0 3.5 0l7.6-7.6-6.4-6.4Z" fill="currentColor" opacity="0.92"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <small>Plombier à Lyon</small>
+          <strong>ELOI PLOMBERIE</strong>
+        </span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-card reveal">
+          <div class="eyebrow">Interventions plomberie • Lyon</div>
+          <h1 id="hero-title">ELOI PLOMBERIE</h1>
+          <p class="lead">Pour vos fuites, installations sanitaires et besoins du quotidien à Lyon, nous vous accompagnons avec sérieux, clarté et efficacité.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="tel:" aria-label="Appeler ELOI PLOMBERIE">Appeler</a>
+          </div>
+          <div class="hero-points" aria-label="Points forts">
+            <span>🔧 Dépannage plomberie</span>
+            <span>💧 Recherche de fuite</span>
+            <span>🚿 Sanitaires & robinetterie</span>
+            <span>🏠 Intervention à Lyon</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1">
+          <div class="plumbing-illustration" aria-hidden="true">
+            <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration de plomberie">
+              <defs>
+                <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f4c81"/>
+                  <stop offset="100%" stop-color="#6ec6ff"/>
+                </linearGradient>
+                <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#dce9f5"/>
+                </linearGradient>
+              </defs>
+              <rect x="30" y="34" width="460" height="312" rx="38" fill="url(#metalGrad)"/>
+              <circle cx="418" cy="92" r="34" fill="#ff7a1a" opacity="0.15"/>
+              <circle cx="102" cy="278" r="46" fill="#6ec6ff" opacity="0.18"/>
+              <rect x="106" y="92" width="220" height="28" rx="14" fill="url(#pipeGrad)"/>
+              <rect x="298" y="92" width="28" height="148" rx="14" fill="url(#pipeGrad)"/>
+              <rect x="204" y="212" width="122" height="28" rx="14" fill="url(#pipeGrad)"/>
+              <rect x="204" y="212" width="28" height="78" rx="14" fill="url(#pipeGrad)"/>
+              <circle cx="120" cy="106" r="36" fill="#153b5d"/>
+              <circle cx="120" cy="106" r="24" fill="#f5f8fc"/>
+              <path d="M120 68v76M82 106h76" stroke="#6ec6ff" stroke-width="10" stroke-linecap="round"/>
+              <path d="M356 214c0-30 24-54 54-54s54 24 54 54" stroke="#153b5d" stroke-width="18" stroke-linecap="round" fill="none"/>
+              <rect x="392" y="210" width="36" height="74" rx="18" fill="#153b5d"/>
+              <path d="M407 300c0 22-18 40-40 40" stroke="#6ec6ff" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <path d="M367 340c-10 0-18-8-18-18 0-14 18-28 18-28s18 14 18 28c0 10-8 18-18 18Z" fill="#6ec6ff"/>
+            </svg>
+          </div>
+          <div class="quick-info">
+            <div class="glass-card reveal delay-2">
+              <strong>Contact</strong>
+              <span>Téléphone à compléter</span>
+            </div>
+            <div class="glass-card reveal delay-3">
+              <strong>Adresse</strong>
+              <span>Adresse à compléter, Lyon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 id="services-title">Nos services</h2>
+            <p>Nous intervenons pour les besoins courants de plomberie, en rénovation comme en entretien, avec des solutions adaptées à votre logement ou à votre local.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="service-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 4a6 6 0 0 0-6 6v2.2L4.6 15.6a1.5 1.5 0 1 0 2.1 2.1L10 14.4h2.2a6 6 0 0 0 0-12H14Z" fill="currentColor"/>
+                <path d="M14 8h.01" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Recherche et réparation de fuite</h3>
+            <p>Nous localisons les fuites visibles ou discrètes et remettons votre installation en état pour retrouver confort et sérénité.</p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3c3.3 4 5 6.6 5 9a5 5 0 1 1-10 0c0-2.4 1.7-5 5-9Z" fill="currentColor"/>
+                <path d="M9.5 13.3c.2 1.2 1.1 2.1 2.3 2.3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Dépannage plomberie</h3>
+            <p>Nous prenons en charge les dysfonctionnements du quotidien : écoulements anormaux, chasse d'eau, robinetterie ou petite plomberie.</p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="4" width="14" height="16" rx="4" fill="currentColor"/>
+                <path d="M9 8h6M9 12h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Installation sanitaire</h3>
+            <p>Nous installons vos équipements de salle de bains et de cuisine avec une attention particulière à la finition et à la durabilité.</p>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="3" width="12" height="18" rx="3" fill="currentColor"/>
+                <path d="M9 7h6M10 17h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Chauffe-eau et ballon d'eau chaude</h3>
+            <p>Nous assurons l'installation, le remplacement et l'entretien de vos équipements pour une eau chaude fiable au quotidien.</p>
+          </article>
+
+          <article class="service-card reveal delay-3">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 7h14v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7Z" fill="currentColor"/>
+                <path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Entretien et remplacement de robinetterie</h3>
+            <p>Nous intervenons sur vos mitigeurs, éviers, lavabos et raccordements pour améliorer usage, confort et étanchéité.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires" aria-labelledby="hours-title">
+      <div class="container">
+        <div class="hours-card reveal">
+          <div class="section-head" style="margin-bottom:0;">
+            <div>
+              <h2 id="hours-title">Horaires</h2>
+              <p>Retrouvez ci-dessous nos horaires d'accueil et de prise de contact.</p>
+            </div>
+          </div>
+          <table class="hours-table" aria-label="Horaires d'ouverture">
+            <tbody>
+              <tr><th>Lundi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mardi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mercredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Jeudi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Vendredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Samedi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Dimanche</th><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="notice">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews-card reveal">
+          <h2 id="reviews-title">Avis clients</h2>
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 id="contact-title">Contact</h2>
+            <p>Nous sommes à votre écoute pour vos besoins en plomberie à Lyon. Contactez-nous pour préparer votre intervention.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal delay-1">
+            <ul class="contact-list">
+              <li>
+                <span aria-hidden="true">📍</span>
+                <div>
+                  <strong>Adresse</strong>
+                  <span>Adresse à compléter, Lyon</span>
+                </div>
+              </li>
+              <li>
+                <span aria-hidden="true">📞</span>
+                <div>
+                  <strong>Téléphone</strong>
+                  <a href="tel:" aria-label="Appeler ELOI PLOMBERIE">Téléphone à compléter</a>
+                </div>
+              </li>
+              <li>
+                <span aria-hidden="true">🕒</span>
+                <div>
+                  <strong>Disponibilités</strong>
+                  <span>Horaires à compléter</span>
+                </div>
+              </li>
+            </ul>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ELOI%20PLOMBERIE%20Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="contact-card reveal delay-2">
+            <p><strong style="color:var(--text); display:block; margin-bottom:10px;">Plan d'accès</strong></p>
+            <p>Nous intervenons à Lyon et dans les environs proches. Les repères et transports en commun à proximité seront ajoutés dès que l'adresse sera complétée, afin de vous guider simplement jusqu'à nous.</p>
+            <p style="margin-top:14px;">Transports en commun lyonnais proches : informations à compléter.</p>
+            <div class="cta-row" style="margin-top:18px; margin-bottom:0;">
+              <a class="btn btn-primary" href="#accueil">Prendre rendez-vous</a>
+              <a class="btn btn-secondary" href="tel:">Appeler</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-card">
+      <strong style="color:var(--text);">ELOI PLOMBERIE</strong>
+      <span>Adresse à compléter, Lyon</span>
+      <span>© ELOI PLOMBERIE</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:" aria-label="Appeler ELOI PLOMBERIE">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=ELOI%20PLOMBERIE%20Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=eloi-plomberie" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
