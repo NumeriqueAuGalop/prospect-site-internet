@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Couvreur | Couvreur à Lyon</title>
+  <meta name="description" content="Le Couvreur, couvreur à Lyon 2, rue Remparts d'Ainay. Couverture, réparation de toiture, zinguerie et entretien à Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#16324f;
+      --primary-2:#6b7c93;
+      --accent:#ff8a3d;
+      --bg:#f4f7fb;
+      --surface:rgba(255,255,255,0.72);
+      --surface-strong:#ffffff;
+      --text:#102033;
+      --muted:#5d6b7b;
+      --border:rgba(22,50,79,0.12);
+      --shadow:0 12px 32px rgba(16,32,51,0.10);
+      --radius:24px;
+      --radius-sm:18px;
+      --container:min(1120px, calc(100% - 32px));
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,138,61,0.18), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(22,50,79,0.16), transparent 22%),
+        linear-gradient(180deg, #eef4fb 0%, #f7f9fc 55%, #eef3f8 100%);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    .demo-banner{
+      position:fixed;
+      top:10px;
+      right:10px;
+      z-index:1000;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(16,32,51,0.82);
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.02em;
+      backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(244,247,251,0.62);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,0.45);
+    }
+
+    .header-inner{
+      width:var(--container);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:76px;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:44px;
+      font-family:'Outfit',system-ui,sans-serif;
+      font-weight:800;
+      letter-spacing:.01em;
+    }
+
+    .brand-mark{
+      width:42px;height:42px;flex:0 0 42px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),#244d78);
+      display:grid;place-items:center;
+      box-shadow:0 10px 20px rgba(22,50,79,0.18);
+      color:#fff;
+    }
+
+    .nav-toggle{display:none}
+    .burger{
+      display:inline-flex;
+      width:48px;height:48px;
+      border-radius:14px;
+      align-items:center;justify-content:center;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.7);
+      cursor:pointer;
+    }
+    .burger span,.burger span::before,.burger span::after{
+      display:block;
+      width:20px;height:2px;
+      background:var(--primary);
+      border-radius:2px;
+      position:relative;
+      transition:.25s ease;
+      content:'';
+    }
+    .burger span::before{position:absolute;top:-6px;content:''}
+    .burger span::after{position:absolute;top:6px;content:''}
+
+    .site-nav{
+      position:absolute;
+      left:16px;right:16px;top:86px;
+      background:rgba(255,255,255,0.88);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(22,50,79,0.1);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:10px;
+      display:none;
+    }
+    .site-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+    .site-nav a{
+      display:flex;align-items:center;
+      min-height:48px;
+      padding:0 14px;
+      border-radius:14px;
+      color:var(--text);
+      font-weight:700;
+    }
+    .site-nav a:hover,.site-nav a:focus-visible{background:#eef4fb;outline:none}
+    .nav-toggle:checked ~ .site-nav{display:block}
+    .nav-toggle:checked + .burger span{background:transparent}
+    .nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+    .nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+
+    main{overflow:hidden}
+
+    .hero{
+      position:relative;
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      padding:48px 0 72px;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='rgba(22,50,79,0.10)' stroke-width='2'%3E%3Cpath d='M0 520 160 400l120 80 160-140 150 120 180-170 180 140 170-120'/%3E%3Cpath d='M0 580 150 470l130 90 150-130 160 110 180-160 170 130 160-110'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:cover;
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hero-inner{
+      width:var(--container);
+      margin:0 auto;
+      position:relative;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:24px;
+      align-items:center;
+    }
+    .hero-copy,
+    .hero-card,
+    .card,
+    .hours,
+    .review-box,
+    .contact-panel{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.5);
+      backdrop-filter:blur(14px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-copy{padding:28px}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.8);
+      color:var(--primary);
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:.02em;
+      margin-bottom:18px;
+    }
+    h1,h2,h3{
+      margin:0 0 12px;
+      font-family:'Outfit',system-ui,sans-serif;
+      line-height:1.05;
+      letter-spacing:-0.03em;
+    }
+    h1{font-size:clamp(2.6rem,8vw,5.6rem)}
+    h2{font-size:clamp(2rem,5vw,3.2rem)}
+    h3{font-size:1.25rem}
+    .lead{
+      font-size:clamp(1.05rem,2.6vw,1.25rem);
+      color:var(--muted);
+      max-width:62ch;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+    .btn{
+      min-height:48px;
+      padding:13px 18px;
+      border-radius:16px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:800;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),#ff6d1f);
+      color:#1e1208;
+      box-shadow:0 12px 22px rgba(255,138,61,0.28);
+    }
+    .btn-secondary{
+      background:#fff;
+      color:var(--primary);
+      border:1px solid var(--border);
+    }
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{padding:22px}
+    .hero-grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      margin-top:8px;
+    }
+    .mini{
+      background:rgba(255,255,255,0.9);
+      border:1px solid rgba(22,50,79,0.08);
+      border-radius:20px;
+      padding:16px;
+    }
+    .mini strong{display:block;font-family:'Outfit',system-ui,sans-serif;font-size:1.05rem}
+    .mini span{color:var(--muted);font-size:.96rem}
+
+    .section{
+      width:var(--container);
+      margin:0 auto;
+      padding:32px 0 12px;
+    }
+    .section-head{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:22px;
+    }
+    .section-kicker{
+      color:var(--accent);
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:.8rem;
+    }
+
+    .bento{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+    .card{
+      padding:22px;
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover,.card:focus-within{
+      transform:translateY(-3px);
+      box-shadow:0 16px 34px rgba(16,32,51,0.12);
+    }
+    .icon-wrap{
+      width:54px;height:54px;
+      border-radius:18px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(22,50,79,0.12), rgba(255,138,61,0.16));
+      margin-bottom:16px;
+      color:var(--primary);
+    }
+    .card p,.hours p,.review-box p,.contact-panel p,.contact-list li{color:var(--muted)}
+
+    .hours{
+      padding:22px;
+      overflow:auto;
+    }
+    table{width:100%;border-collapse:collapse;min-width:280px}
+    th,td{padding:14px 10px;text-align:left;border-bottom:1px solid rgba(22,50,79,0.08)}
+    th{font-family:'Outfit',system-ui,sans-serif;font-size:1rem}
+
+    .review-box,
+    .contact-panel{padding:22px}
+    .contact-grid{display:grid;gap:16px}
+    .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .contact-list a{font-weight:800;color:var(--primary)}
+    .map-link{
+      display:inline-flex;
+      margin-top:8px;
+      font-weight:800;
+      color:var(--primary);
+    }
+
+    footer{
+      width:var(--container);
+      margin:28px auto 96px;
+      padding:20px 0 0;
+      color:var(--muted);
+      border-top:1px solid rgba(22,50,79,0.08);
+    }
+
+    .mobile-bar{
+      position:fixed;
+      left:12px;right:12px;bottom:12px;
+      z-index:120;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      padding:10px;
+      background:rgba(255,255,255,0.82);
+      border:1px solid rgba(255,255,255,0.65);
+      border-radius:22px;
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+    }
+    .mobile-bar a{
+      min-height:52px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+    }
+    .mobile-bar a:first-child{background:var(--primary);color:#fff}
+    .mobile-bar a:last-child{background:#fff;border:1px solid var(--border);color:var(--primary)}
+
+    .reveal{opacity:0;transform:translateY(18px);animation:fadeUp .7s ease forwards}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}.delay-4{animation-delay:.32s}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+    @media (min-width: 760px){
+      .burger{display:none}
+      .site-nav{
+        position:static;
+        display:block;
+        background:transparent;
+        backdrop-filter:none;
+        border:none;
+        box-shadow:none;
+        padding:0;
+      }
+      .site-nav ul{display:flex;align-items:center;gap:6px}
+      .site-nav a{padding:0 14px}
+      .hero-inner{grid-template-columns:1.2fr .8fr;gap:20px}
+      .bento{grid-template-columns:repeat(6,1fr)}
+      .bento .card:nth-child(1){grid-column:span 3}
+      .bento .card:nth-child(2){grid-column:span 3}
+      .bento .card:nth-child(3){grid-column:span 2}
+      .bento .card:nth-child(4){grid-column:span 2}
+      .bento .card:nth-child(5){grid-column:span 2}
+      .contact-grid{grid-template-columns:1fr 1fr}
+      footer{margin-bottom:36px}
+      .mobile-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"RoofingContractor",
+    "name":"Le Couvreur",
+    "telephone":"+33621915215",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"18 rue Remparts d'Ainay",
+      "postalCode":"69002",
+      "addressLocality":"Lyon",
+      "addressCountry":"FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#accueil" class="brand" aria-label="Le Couvreur, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 13.5 12 6l9 7.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 12.5V19h11v-6.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Le Couvreur</span>
+      </a>
+
+      <label for="nav-toggle" class="sr-only">Ouvrir le menu</label>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Couvreur à Lyon 2 • Ainay</div>
+          <h1 id="hero-title">Votre toiture entre de bonnes mains à Lyon.</h1>
+          <p class="lead">Nous intervenons à Ainay, Perrache et dans tout Lyon pour la couverture, l'entretien et les réparations de toiture avec un accompagnement clair et réactif.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:+33621915215">Appeler</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal delay-1" aria-label="Informations principales">
+          <svg viewBox="0 0 560 260" role="img" aria-label="Illustration de toiture" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#16324f"/>
+                <stop offset="100%" stop-color="#2c5b89"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="24" width="520" height="212" rx="28" fill="rgba(255,255,255,0.7)" stroke="rgba(22,50,79,0.08)"/>
+            <path d="M88 152 278 52l194 100" fill="none" stroke="url(#roofGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M146 145h265v44H146z" fill="#dfe9f4"/>
+            <path d="M212 145v44M278 145v44M344 145v44" stroke="#b4c5d8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M312 77v45" stroke="#ff8a3d" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="442" cy="86" r="16" fill="#ff8a3d" opacity="0.9"/>
+          </svg>
+          <div class="hero-grid">
+            <div class="mini">
+              <strong>Couverture</strong>
+              <span>Toits en pente, rénovation et entretien</span>
+            </div>
+            <div class="mini">
+              <strong>Zinguerie</strong>
+              <span>Gouttières, finitions et évacuation des eaux</span>
+            </div>
+            <div class="mini">
+              <strong>Réparation</strong>
+              <span>Fuites, tuiles déplacées, points sensibles</span>
+            </div>
+            <div class="mini">
+              <strong>Lyon centre</strong>
+              <span>Interventions dans le quartier d'Ainay</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="section-head reveal">
+        <span class="section-kicker">Services</span>
+        <h2 id="services-title">Nos interventions</h2>
+      </div>
+      <div class="bento">
+        <article class="card reveal delay-1">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 13.5 12 6l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 12.5V19h11v-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Pose et rénovation de couverture</h3>
+          <p>Nous réalisons vos travaux de toiture sur maison, immeuble et dépendance avec une attention particulière à la durabilité, à l'étanchéité et aux finitions.</p>
+        </article>
+
+        <article class="card reveal delay-2">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 7 12 11l3.5-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14c0-1.1.9-2 2-2h10a2 2 0 1 1 0 4H8a3 3 0 1 0 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Recherche de fuite et réparation</h3>
+          <p>Nous intervenons sur les infiltrations, tuiles cassées, faîtages fragilisés et raccords sensibles afin de sécuriser rapidement votre toiture.</p>
+        </article>
+
+        <article class="card reveal delay-2">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10l-1.5 6H8.5L7 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10 7 20h10l-1.5-10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Zinguerie</h3>
+          <p>Nous assurons la pose et l'entretien des gouttières, descentes, noues et habillages pour une évacuation de l'eau propre et efficace.</p>
+        </article>
+
+        <article class="card reveal delay-3">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12c2.2 0 3.5-1.5 3.5-3.5S7.2 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 12c-2.2 0-3.5-1.5-3.5-3.5S16.8 5 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 18c.8-2.4 3-4 4-4s3.2 1.6 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Entretien de toiture</h3>
+          <p>Nous proposons un entretien régulier pour limiter l'usure, vérifier les points sensibles et préserver les performances de votre couverture au fil des saisons.</p>
+        </article>
+
+        <article class="card reveal delay-4">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 19V9l5-4 5 4v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Interventions à Lyon et alentours</h3>
+          <p>Nous accompagnons les particuliers, copropriétés et petits professionnels dans Lyon centre et les communes proches selon la nature du chantier.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="horaires" aria-labelledby="horaires-title">
+      <div class="section-head reveal">
+        <span class="section-kicker">Horaires</span>
+        <h2 id="horaires-title">Nous contacter</h2>
+      </div>
+      <div class="hours reveal delay-1">
+        <table aria-label="Horaires">
+          <thead>
+            <tr>
+              <th>Jour</th>
+              <th>Horaires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+            <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+            <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+            <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+            <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+            <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+            <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="avis" aria-labelledby="avis-title">
+      <div class="section-head reveal">
+        <span class="section-kicker">Avis clients</span>
+        <h2 id="avis-title">Votre confiance compte</h2>
+      </div>
+      <div class="review-box reveal delay-1">
+        <p>Vos meilleurs avis Google s'afficheront ici</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-head reveal">
+        <span class="section-kicker">Contact</span>
+        <h2 id="contact-title">Retrouvez-nous à Lyon 2</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel reveal delay-1">
+          <ul class="contact-list">
+            <li><strong>Adresse</strong><br>18 rue Remparts d'Ainay, 69002 Lyon</li>
+            <li><strong>Téléphone</strong><br><a href="tel:+33621915215">06 21 91 52 15</a></li>
+            <li><strong>Accès</strong><br>Nous sommes situés dans le quartier d'Ainay, à proximité de la gare de Lyon-Perrache. Accès pratique depuis le métro A à Ampère Victor Hugo, le tram T1/T2 à Perrache et plusieurs lignes de bus du centre de Lyon.</li>
+          </ul>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=18+rue+Remparts+d%27Ainay%2C+69002+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+        <div class="contact-panel reveal delay-2">
+          <h3>Plan d'accès</h3>
+          <p>Depuis Bellecour, rejoignez le sud de la Presqu'île en direction d'Ainay. Depuis Perrache, la rue Remparts d'Ainay se trouve à quelques minutes à pied. Nous vous accueillons dans un secteur facilement accessible à pied, en transports en commun et en voiture selon les conditions de circulation du centre-ville.</p>
+          <div class="hero-grid" aria-label="Repères de quartier">
+            <div class="mini"><strong>Ainay</strong><span>Quartier calme de la Presqu'île</span></div>
+            <div class="mini"><strong>Perrache</strong><span>Gare et tramways à proximité</span></div>
+            <div class="mini"><strong>Metro A</strong><span>Station Ampère Victor Hugo</span></div>
+            <div class="mini"><strong>Lyon 2</strong><span>Accès rapide depuis le centre</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Le Couvreur</strong> — 18 rue Remparts d'Ainay, 69002 Lyon — © 2026 Tous droits réservés.</p>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:+33621915215">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=18+rue+Remparts+d%27Ainay%2C+69002+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=le-couvreur-69002" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
