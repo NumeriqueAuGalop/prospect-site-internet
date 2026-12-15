@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinthya Müller | Coiffeur à Lyon</title>
+  <meta name="description" content="Cinthya Müller, coiffeur à Lyon. Coupe, brushing, couleur et coiffage dans un salon élégant et accueillant. Adresse et téléphone à compléter.">
+  <meta name="theme-color" content="#f6efe8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6efe8;
+      --surface:#fffaf6;
+      --ink:#231815;
+      --muted:#6f625c;
+      --primary:#c89b7b;
+      --primary-2:#8f5f4b;
+      --accent:#1f6d67;
+      --line:rgba(35,24,21,.10);
+      --shadow:0 20px 60px rgba(60,32,18,.12);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(200,155,123,.22), transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(31,109,103,.10), transparent 26%),
+        linear-gradient(180deg, #fcf8f4 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,label{font:inherit}
+    .container{width:min(1180px, calc(100% - 32px)); margin-inline:auto}
+    .demo{
+      position:fixed;
+      inset:12px 12px auto auto;
+      z-index:1000;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(35,24,21,.78);
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.02em;
+      backdrop-filter:blur(8px);
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(16px);
+      background:rgba(255,250,246,.72);
+      border-bottom:1px solid rgba(35,24,21,.08);
+    }
+    .header-wrap{
+      min-height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:44px;
+    }
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:var(--shadow);
+      display:grid;place-items:center;color:#fff;font-weight:800;
+    }
+    .brand-text strong{display:block;font-size:1rem;line-height:1.1}
+    .brand-text span{display:block;font-size:.88rem;color:var(--muted)}
+
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center}
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);
+    }
+    nav a:hover, nav a:focus-visible{background:rgba(143,95,75,.08);outline:none}
+
+    #nav-toggle{display:none}
+    .burger{
+      display:none;
+      width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+      align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.7)
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after{
+      content:'';display:block;width:20px;height:2px;background:var(--ink);border-radius:99px;position:relative;transition:.28s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .hero{
+      position:relative;
+      min-height:calc(100svh - var(--header-h));
+      display:grid;
+      align-items:center;
+      padding:48px 0 36px;
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.6);border:1px solid rgba(35,24,21,.08);
+      color:var(--muted);font-size:.92rem;
+    }
+    h1{
+      margin:16px 0 12px;
+      font-family:'Playfair Display',serif;
+      font-size:clamp(3rem, 8vw, 6.4rem);
+      line-height:.95;
+      letter-spacing:-.03em;
+    }
+    .lead{
+      font-size:clamp(1.05rem, 2vw, 1.22rem);
+      max-width:58ch;color:var(--muted);margin:0 0 24px;
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+    .btn{
+      min-height:50px;padding:0 18px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid transparent;font-weight:700;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:linear-gradient(135deg, var(--accent), #27857d); color:#fff; box-shadow:0 16px 32px rgba(31,109,103,.22)}
+    .btn-secondary{background:rgba(255,255,255,.72); border-color:var(--line)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.58));
+      border:1px solid rgba(255,255,255,.5);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      backdrop-filter:blur(18px);
+      overflow:hidden;
+    }
+    .hero-visual{
+      aspect-ratio:4/5;
+      border-radius:24px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.95), rgba(255,255,255,.1) 24%),
+        linear-gradient(145deg, rgba(200,155,123,.95), rgba(143,95,75,.95));
+      position:relative;
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+    }
+    .hero-visual svg{width:100%;height:100%}
+    .floating-note{
+      position:absolute;
+      right:18px;bottom:18px;
+      background:rgba(255,250,246,.78);
+      border:1px solid rgba(35,24,21,.08);
+      border-radius:18px;
+      padding:12px 14px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 14px 30px rgba(60,32,18,.12);
+      max-width:220px;
+    }
+    .floating-note strong{display:block;font-size:.96rem}
+    .floating-note span{display:block;color:var(--muted);font-size:.88rem}
+
+    main section{padding:34px 0}
+    .section-head{margin-bottom:18px}
+    .section-head h2{
+      margin:0 0 8px;
+      font-size:clamp(1.8rem, 4vw, 2.8rem);
+      line-height:1.05;
+      letter-spacing:-.03em;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:65ch}
+
+    .bento{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .card{
+      background:rgba(255,250,246,.78);
+      border:1px solid rgba(35,24,21,.08);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:22px;
+      backdrop-filter:blur(10px);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover{transform:translateY(-4px)}
+    .service-1{grid-column:span 5}
+    .service-2{grid-column:span 7}
+    .service-3{grid-column:span 7}
+    .service-4{grid-column:span 5}
+    .service-5{grid-column:span 4}
+    .service-6{grid-column:span 8}
+    .icon{
+      width:52px;height:52px;border-radius:16px;
+      display:grid;place-items:center;margin-bottom:14px;
+      background:linear-gradient(135deg, rgba(200,155,123,.22), rgba(31,109,103,.12));
+    }
+    .card h3{margin:0 0 8px;font-size:1.15rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-wrap,
+    .reviews,
+    .contact-grid{
+      background:rgba(255,250,246,.78);
+      border:1px solid rgba(35,24,21,.08);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+    .hours-wrap{padding:14px;overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:280px}
+    th,td{padding:14px 12px;text-align:left;border-bottom:1px solid rgba(35,24,21,.08)}
+    th{font-size:.95rem;color:var(--muted);font-weight:600}
+    tr:last-child td{border-bottom:0}
+
+    .reviews{padding:26px}
+    .reviews p{margin:0;color:var(--muted)}
+
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;
+    }
+    .contact-block{padding:24px}
+    .contact-block + .contact-block{border-left:1px solid rgba(35,24,21,.08)}
+    .contact-list{display:grid;gap:14px;margin-top:10px}
+    .contact-item strong{display:block;margin-bottom:4px}
+    .contact-item span,.contact-item a,.contact-item p{color:var(--muted);margin:0}
+    .map-link{margin-top:16px;display:inline-flex}
+
+    footer{
+      padding:28px 0 110px;
+      color:var(--muted);
+    }
+    .footer-box{
+      border-top:1px solid rgba(35,24,21,.08);
+      padding-top:18px;
+      display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:998;
+      display:none;grid-template-columns:1fr 1fr;gap:10px;
+      padding:10px;border-radius:22px;
+      background:rgba(255,250,246,.84);backdrop-filter:blur(16px);
+      border:1px solid rgba(35,24,21,.08);box-shadow:var(--shadow)
+    }
+    .mobile-bar a{min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .mobile-bar a:first-child{background:var(--ink);color:#fff}
+    .mobile-bar a:last-child{background:rgba(143,95,75,.08)}
+
+    .reveal{opacity:0;transform:translateY(18px);animation:fadeUp .7s ease forwards}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}.delay-4{animation-delay:.32s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    :focus-visible{outline:3px solid rgba(31,109,103,.45);outline-offset:2px}
+
+    @media (max-width: 920px){
+      .hero-grid,
+      .contact-grid{grid-template-columns:1fr}
+      .contact-block + .contact-block{border-left:0;border-top:1px solid rgba(35,24,21,.08)}
+      .service-1,.service-2,.service-3,.service-4,.service-5,.service-6{grid-column:span 6}
+    }
+
+    @media (max-width: 760px){
+      .container{width:min(100% - 20px, 1180px)}
+      .burger{display:flex}
+      .site-nav{
+        position:absolute;left:10px;right:10px;top:calc(100% + 8px);
+        background:rgba(255,250,246,.92);backdrop-filter:blur(18px);
+        border:1px solid rgba(35,24,21,.08);border-radius:24px;box-shadow:var(--shadow);
+        padding:10px;display:none;
+      }
+      .site-nav ul{flex-direction:column;align-items:stretch}
+      .site-nav a{justify-content:flex-start;padding:10px 14px}
+      #nav-toggle:checked ~ .site-nav{display:block}
+      #nav-toggle:checked + .burger span{background:transparent}
+      #nav-toggle:checked + .burger span::before{transform:translateY(6px) rotate(45deg)}
+      #nav-toggle:checked + .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+      .hero{padding-top:24px}
+      .hero-card{padding:14px}
+      .service-1,.service-2,.service-3,.service-4,.service-5,.service-6{grid-column:span 12}
+      .mobile-bar{display:grid}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Cinthya Müller",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": ""
+  }
+  </script>
+</head>
+<body>
+  <div class="demo" aria-label="Maquette de démonstration">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="#accueil" class="brand" aria-label="Cinthya Müller - retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span class="brand-text">
+          <strong>Cinthya Müller</strong>
+          <span>Coiffeur à Lyon</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal">Coiffure femme, homme &amp; entretien</span>
+          <h1 id="hero-title" class="reveal delay-1">Cinthya Müller</h1>
+          <p class="lead reveal delay-2">À Lyon, je vous accueille pour des coupes soignées, des couleurs lumineuses et un coiffage élégant, dans une atmosphère douce et actuelle.</p>
+          <div class="cta-row reveal delay-3">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="tel:">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-4" aria-hidden="true">
+          <div class="hero-visual">
+            <svg viewBox="0 0 800 1000" role="img" aria-label="Illustration abstraite de coiffure élégante">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8e3d2"/>
+                  <stop offset="100%" stop-color="#9f6d57"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff7f0" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="1000" fill="url(#g1)"/>
+              <circle cx="610" cy="185" r="130" fill="#ffffff" opacity="0.18"/>
+              <circle cx="190" cy="780" r="170" fill="#1f6d67" opacity="0.12"/>
+              <path d="M486 228c-58-33-137-28-190 8-47 33-71 84-74 141-6 102 54 159 62 218 8 55-17 112-50 155 58 9 123 0 171-32 42-28 70-71 90-117 19-44 31-92 62-128 27-31 66-57 79-98 16-53-11-117-64-147-25-14-56-22-86-24z" fill="#2a1b17" opacity="0.88"/>
+              <path d="M282 390c31-48 98-76 157-65 39 8 73 36 82 76 10 42-8 88-39 117-31 29-73 45-114 60-41 14-82 30-113 61 5-44 27-84 27-129 1-41-17-80-18-120-1-1 0-1 0 0 4 0 12 1 18 0z" fill="url(#g2)" opacity="0.72"/>
+              <path d="M420 286c28 41 39 89 30 142-8 48-31 93-66 127-17 17-37 32-60 41 20-31 21-69 8-104-12-35-37-64-48-100-17-57 13-132 76-144 21-4 44 5 60 38z" fill="#f9f2ed" opacity="0.82"/>
+              <path d="M188 864c104-24 164-113 190-205 8-27 15-54 30-77 19-31 48-51 79-70 45-27 91-57 116-102-3 45-22 89-50 124-29 36-68 63-99 97-37 39-66 84-109 117-43 33-101 54-157 42z" fill="#ffffff" opacity="0.28"/>
+            </svg>
+            <div class="floating-note">
+              <strong>Coupe, couleur, brushing</strong>
+              <span>Un style net, naturel et soigné au quotidien.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="services-title">Services</h2>
+          <p>Je vous propose des prestations pensées pour entretenir votre coupe, révéler votre couleur et vous accompagner dans vos envies de changement.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card service-1 reveal delay-1">
+            <div class="icon" aria-hidden="true">✂️</div>
+            <h3>Coupe &amp; coiffage</h3>
+            <p>Une coupe adaptée à votre visage, votre matière et votre rythme de vie, avec une finition soignée.</p>
+          </article>
+
+          <article class="card service-2 reveal delay-2">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Coloration</h3>
+            <p>Des nuances lumineuses, naturelles ou plus affirmées, travaillées pour sublimer votre base et votre carnation.</p>
+          </article>
+
+          <article class="card service-3 reveal delay-2">
+            <div class="icon" aria-hidden="true">🌬️</div>
+            <h3>Brushing</h3>
+            <p>Un coiffage souple, lisse ou volumineux, pour une allure impeccable en journée comme en soirée.</p>
+          </article>
+
+          <article class="card service-4 reveal delay-3">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Patine &amp; entretien de la couleur</h3>
+            <p>Pour raviver l'éclat, équilibrer les reflets et prolonger la beauté de votre coloration.</p>
+          </article>
+
+          <article class="card service-5 reveal delay-3">
+            <div class="icon" aria-hidden="true">💇</div>
+            <h3>Frange &amp; contours</h3>
+            <p>Un entretien précis pour garder une ligne nette entre deux rendez-vous.</p>
+          </article>
+
+          <article class="card service-6 reveal delay-4">
+            <div class="icon" aria-hidden="true">🪞</div>
+            <h3>Conseil style</h3>
+            <p>Je vous accompagne pour choisir la coupe, la texture et les gestes d'entretien les plus adaptés à vos cheveux.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires" aria-labelledby="horaires-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="horaires-title">Horaires</h2>
+          <p>Horaires à compléter.</p>
+        </div>
+        <div class="hours-wrap reveal delay-1">
+          <table aria-label="Horaires du salon">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis" aria-labelledby="avis-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="avis-title">Avis clients</h2>
+        </div>
+        <div class="reviews reveal delay-1">
+          <p>Vos meilleurs avis Google s'afficheront ici.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="contact-title">Contact</h2>
+          <p>Je reste à votre disposition pour préparer votre prochaine visite au salon.</p>
+        </div>
+
+        <div class="contact-grid reveal delay-1">
+          <div class="contact-block">
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Adresse</strong>
+                <span>Adresse à compléter, Lyon</span>
+              </div>
+              <div class="contact-item">
+                <strong>Téléphone</strong>
+                <a href="tel:" aria-label="Appeler le salon">Téléphone à compléter</a>
+              </div>
+              <div class="contact-item">
+                <strong>Ouvrir dans Google Maps</strong>
+                <a class="map-link btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <div class="contact-item">
+              <strong>Plan d'accès</strong>
+              <p>Le salon se situe à Lyon. Le plan d'accès détaillé, les stations TCL les plus proches, les repères de quartier et les facilités de stationnement seront précisés ici dès que l'adresse complète sera renseignée.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <div>Cinthya Müller — Adresse à compléter, Lyon</div>
+      <div>© Cinthya Müller</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=cinthya-muller" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
