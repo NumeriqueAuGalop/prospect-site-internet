@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KABA Electricité et services | Électricien à Lyon</title>
+  <meta name="description" content="KABA Electricité et services, électricien à Lyon 8e : dépannage, installation, mise aux normes, éclairage et petits travaux électriques à Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f8fc;
+      --surface:rgba(255,255,255,.72);
+      --surface-strong:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --primary:#103a6f;
+      --secondary:#dfe9f7;
+      --accent:#ffb703;
+      --line:rgba(15,23,42,.08);
+      --shadow:0 10px 30px rgba(16,58,111,.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --max:1200px;
+      --header-h:78px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,183,3,.18), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(16,58,111,.12), transparent 22%),
+        linear-gradient(180deg, #f8fbff 0%, #f4f7fb 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,label{font:inherit}
+    .container{width:min(calc(100% - 32px), var(--max));margin-inline:auto}
+    .section{padding:88px 0}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.68);
+      border:1px solid rgba(255,255,255,.55);
+      box-shadow:var(--shadow);
+      color:var(--primary);
+      font-weight:700;
+      font-size:.92rem;
+      backdrop-filter:blur(14px);
+    }
+    .eyebrow::before{
+      content:'';
+      width:9px;height:9px;border-radius:50%;background:var(--accent);
+      box-shadow:0 0 0 6px rgba(255,183,3,.16);
+    }
+
+    .demo-bar{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:1200;
+      text-align:center;
+      padding:6px 12px;
+      background:rgba(15,23,42,.88);
+      color:#fff;
+      font-size:.82rem;
+      letter-spacing:.02em;
+      backdrop-filter:blur(10px);
+    }
+
+    .site-header{
+      position:fixed;
+      top:32px;
+      left:0;right:0;
+      z-index:1100;
+    }
+    .nav-shell{
+      width:min(calc(100% - 20px), var(--max));
+      margin:0 auto;
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,.55);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      border-radius:22px;
+      min-height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 16px;
+      gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;
+    }
+    .brand-mark{
+      width:46px;height:46px;border-radius:16px;flex:0 0 auto;
+      background:linear-gradient(135deg,var(--primary),#21589a 68%, #4f89d0 100%);
+      display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .brand-text{min-width:0}
+    .brand-text strong{display:block;font-size:1rem;line-height:1.15}
+    .brand-text span{display:block;color:var(--muted);font-size:.88rem}
+
+    .nav-toggle{display:none}
+    .burger{
+      display:none;
+      width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+      background:#fff;align-items:center;justify-content:center;cursor:pointer;
+      box-shadow:var(--shadow);
+    }
+    .burger span,.burger span::before,.burger span::after{
+      display:block;content:'';width:20px;height:2px;background:var(--text);border-radius:99px;position:relative;transition:.25s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    nav ul{
+      list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    }
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:10px 14px;border-radius:14px;
+      color:var(--muted);font-weight:600;
+    }
+    nav a:hover, nav a:focus-visible{background:rgba(16,58,111,.08);color:var(--primary);outline:none}
+
+    main{padding-top:132px}
+
+    .hero{
+      min-height:100svh;
+      display:grid;
+      align-items:center;
+      padding:32px 0 56px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:28px;
+      align-items:stretch;
+    }
+    .hero-copy,.hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.70));
+      border:1px solid rgba(255,255,255,.68);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      border-radius:var(--radius-xl);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-copy{padding:34px}
+    .hero-copy::after{
+      content:'';
+      position:absolute;inset:auto -50px -60px auto;width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,183,3,.28), transparent 70%);
+      pointer-events:none;
+    }
+    .hero h1{
+      font-family:'Space Grotesk', 'Inter', sans-serif;
+      font-size:clamp(2.6rem, 5vw, 5rem);
+      line-height:.95;
+      letter-spacing:-.04em;
+      margin:18px 0 18px;
+    }
+    .hero p.lead{
+      font-size:clamp(1.05rem, 2vw, 1.24rem);
+      color:var(--muted);
+      max-width:62ch;
+      margin:0 0 24px;
+    }
+    .hero-points{
+      display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:12px;margin:26px 0 0;padding:0;list-style:none;
+    }
+    .hero-points li{
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(15,23,42,.06);
+      border-radius:18px;
+      padding:14px;
+      font-weight:600;
+      color:var(--primary);
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{
+      min-height:50px;padding:0 18px;border-radius:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 12px 24px rgba(16,58,111,.22)}
+    .btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);outline:none}
+    .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--text)}
+    .btn-secondary:hover,.btn-secondary:focus-visible{background:#f8fafc;outline:none}
+
+    .hero-card{
+      padding:22px;
+      display:grid;
+      gap:18px;
+      align-content:space-between;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.68)),
+        linear-gradient(135deg, rgba(16,58,111,.14), rgba(255,183,3,.10));
+    }
+    .hero-visual{
+      background:linear-gradient(145deg, #f8fbff, #e7eff9);
+      border-radius:24px;
+      padding:22px;
+      border:1px solid rgba(15,23,42,.06);
+      min-height:320px;
+      display:grid;place-items:center;
+    }
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px}
+    .badge{
+      padding:10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--primary);font-size:.95rem;
+    }
+    .mini-card{
+      display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+      background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;
+    }
+    .mini-card .icon{
+      width:48px;height:48px;border-radius:16px;background:var(--secondary);display:grid;place-items:center;color:var(--primary)
+    }
+    .mini-card strong{display:block;margin-bottom:4px}
+    .mini-card p{margin:0;color:var(--muted)}
+
+    .section-head{margin-bottom:24px}
+    .section-head h2{
+      margin:10px 0 10px;
+      font-family:'Space Grotesk','Inter',sans-serif;
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:70ch}
+
+    .bento{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:18px;
+    }
+    .card{
+      background:rgba(255,255,255,.8);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      padding:24px;
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover{transform:translateY(-3px)}
+    .card h3{margin:14px 0 8px;font-size:1.18rem}
+    .card p{margin:0;color:var(--muted)}
+    .span-4{grid-column:span 4}
+    .span-6{grid-column:span 6}
+    .span-8{grid-column:span 8}
+    .service-icon{
+      width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--secondary),#fff);
+      display:grid;place-items:center;color:var(--primary);border:1px solid rgba(15,23,42,.06)
+    }
+
+    .hours-wrap,.review-box,.contact-box{
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      padding:24px;
+    }
+    table{
+      width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;background:#fff;border:1px solid var(--line)
+    }
+    th,td{padding:15px 16px;text-align:left}
+    thead th{background:#f8fbff;color:var(--primary);font-size:.98rem}
+    tbody tr+tr td{border-top:1px solid var(--line)}
+    .muted{color:var(--muted)}
+
+    .review-box{font-size:1.08rem}
+
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:18px;
+    }
+    .contact-item{
+      background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;
+    }
+    .contact-item h3{margin:0 0 10px}
+    .contact-item p{margin:0;color:var(--muted)}
+    .contact-item a{color:var(--primary);font-weight:700}
+
+    .site-footer{
+      padding:32px 0 110px;
+      color:var(--muted);
+    }
+    .footer-box{
+      display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+      border-top:1px solid rgba(15,23,42,.08);padding-top:22px;
+    }
+
+    .mobile-actions{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:1050;display:none;gap:12px;
+      background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);
+      box-shadow:var(--shadow);padding:10px;border-radius:20px;
+    }
+    .mobile-actions a{
+      flex:1;min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;
+    }
+    .mobile-actions a:first-child{background:var(--primary);color:#fff}
+    .mobile-actions a:last-child{background:#fff;border:1px solid var(--line)}
+
+    .reveal{opacity:0;transform:translateY(18px);animation:fadeUp .7s ease forwards}
+    .reveal.d2{animation-delay:.12s}
+    .reveal.d3{animation-delay:.24s}
+    .reveal.d4{animation-delay:.36s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    @media (max-width: 980px){
+      .hero-grid,.contact-grid{grid-template-columns:1fr}
+      .span-4,.span-6,.span-8{grid-column:span 6}
+      .hero-points{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 760px){
+      :root{--header-h:70px}
+      main{padding-top:118px}
+      .site-header{top:30px}
+      .nav-shell{padding:10px 12px}
+      .burger{display:flex}
+      nav{
+        position:absolute;top:calc(100% + 10px);left:0;right:0;
+        opacity:0;transform:translateY(-8px);pointer-events:none;transition:.22s ease;
+      }
+      nav ul{
+        background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);
+        box-shadow:var(--shadow);border-radius:20px;padding:10px;flex-direction:column;align-items:stretch;
+      }
+      nav a{justify-content:flex-start;padding:12px 14px}
+      .nav-toggle:checked ~ nav{opacity:1;transform:none;pointer-events:auto}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+      .span-4,.span-6,.span-8{grid-column:1 / -1}
+      .section{padding:74px 0}
+      .hero-copy,.hero-card,.hours-wrap,.review-box,.contact-box{padding:20px}
+      .mobile-actions{display:flex}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Electrician",
+    "name":"KABA Electricité et services",
+    "telephone":"+33618604780",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"5 Bis rue Fraternité",
+      "postalCode":"69008",
+      "addressLocality":"Lyon",
+      "addressCountry":"FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13 2L6 13h5l-1 9 8-12h-5l0-8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>KABA Electricité et services</strong>
+          <span>Électricien à Lyon 8e</span>
+        </span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Interventions électriques à Lyon 8e</span>
+          <h1 id="hero-title">Votre électricien de confiance à Lyon.</h1>
+          <p class="lead">Nous réalisons vos dépannages, installations, remises aux normes et solutions d'éclairage avec sérieux, clarté et réactivité dans le secteur Fraternité et plus largement sur Lyon.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:0618604780">Appeler</a>
+          </div>
+          <ul class="hero-points" aria-label="Points forts">
+            <li>Dépannage électrique</li>
+            <li>Mise aux normes</li>
+            <li>Éclairage & prises</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card reveal d2" aria-label="Informations rapides">
+          <div class="hero-visual">
+            <svg viewBox="0 0 520 360" role="img" aria-label="Illustration d'installation électrique">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#103a6f"/>
+                  <stop offset="100%" stop-color="#4f89d0"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffb703"/>
+                  <stop offset="100%" stop-color="#ffd166"/>
+                </linearGradient>
+              </defs>
+              <rect x="30" y="44" width="460" height="270" rx="28" fill="#ffffff" stroke="#d9e2ef"/>
+              <rect x="62" y="78" width="150" height="204" rx="18" fill="#f8fbff" stroke="#d9e2ef"/>
+              <rect x="86" y="104" width="104" height="28" rx="10" fill="url(#g1)" opacity=".95"/>
+              <rect x="86" y="150" width="104" height="16" rx="8" fill="#dfe9f7"/>
+              <rect x="86" y="178" width="104" height="16" rx="8" fill="#dfe9f7"/>
+              <rect x="86" y="206" width="104" height="16" rx="8" fill="#dfe9f7"/>
+              <circle cx="348" cy="142" r="76" fill="url(#g1)"/>
+              <path d="M354 90l-38 62h27l-9 57 52-76h-29l7-43z" fill="#fff"/>
+              <rect x="244" y="240" width="206" height="34" rx="14" fill="#f8fbff" stroke="#d9e2ef"/>
+              <circle cx="270" cy="257" r="8" fill="url(#g2)"/>
+              <rect x="286" y="250" width="136" height="14" rx="7" fill="#dfe9f7"/>
+              <path d="M210 180h58" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/>
+              <path d="M428 180h36" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/>
+              <path d="M348 220v30" stroke="#103a6f" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="badge-row" aria-label="Prestations">
+            <span class="badge">Installation</span>
+            <span class="badge">Rénovation</span>
+            <span class="badge">Sécurisation</span>
+          </div>
+          <div class="mini-card">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M7 4v6M17 4v6M6 12h12v6H6z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Adresse</strong>
+              <p>5 Bis rue Fraternité, 69008 Lyon</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Nos services</span>
+          <h2 id="services-title">Des prestations claires pour vos besoins du quotidien</h2>
+          <p>Nous intervenons sur les installations électriques courantes des logements, locaux et parties communes, avec une attention particulière à la sécurité, au bon fonctionnement et à la finition.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-8 reveal d2">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v7M8.5 7H12M12 7h3.5M8 13l-2 8M16 13l2 8M7 10h10l-1 3H8l-1-3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Dépannage électrique</h3>
+            <p>Nous recherchons l'origine des coupures, dysfonctionnements, prises non alimentées, éclairages défaillants ou protections qui disjonctent, puis nous remettons votre installation en service dans de bonnes conditions de sécurité.</p>
+          </article>
+
+          <article class="card span-4 reveal d3">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="4" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Mise aux normes</h3>
+            <p>Nous vérifions les éléments essentiels de votre tableau et de vos circuits pour améliorer la conformité et la sécurité de votre installation.</p>
+          </article>
+
+          <article class="card span-4 reveal d2">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3a5 5 0 0 1 5 5c0 2.2-1.2 3.5-2.4 4.9-.9 1-1.6 2.1-1.6 3.6h-2c0-1.5-.7-2.6-1.6-3.6C8.2 11.5 7 10.2 7 8a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M9.5 19h5M10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Éclairage intérieur et extérieur</h3>
+            <p>Nous installons et remplaçons vos points lumineux, appliques, plafonniers et éclairages fonctionnels pour un rendu propre et durable.</p>
+          </article>
+
+          <article class="card span-4 reveal d3">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M8 7v10M16 7v10M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="5" y="4" width="14" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Prises, interrupteurs, appareillage</h3>
+            <p>Nous remplaçons ou ajoutons les équipements du quotidien pour plus de confort, de praticité et de fiabilité dans chaque pièce.</p>
+          </article>
+
+          <article class="card span-4 reveal d4">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M5 17l4-4 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 9h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Rénovation électrique</h3>
+            <p>Nous accompagnons vos travaux pièce par pièce ou dans le cadre d'une remise à niveau plus complète des circuits existants.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires" aria-labelledby="horaires-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Horaires</span>
+          <h2 id="horaires-title">Nos disponibilités</h2>
+          <p>Retrouvez ici nos jours et horaires d'accueil. Horaires à compléter.</p>
+        </div>
+        <div class="hours-wrap reveal d2">
+          <table aria-label="Horaires de KABA Electricité et services">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis" aria-labelledby="avis-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Avis clients</span>
+          <h2 id="avis-title">Ce que nos clients verront ici</h2>
+        </div>
+        <div class="review-box reveal d2">
+          Vos meilleurs avis Google s'afficheront ici
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">Nous trouver à Lyon 8e</h2>
+          <p>Pour toute demande, vous pouvez nous appeler directement ou préparer votre venue à notre adresse.</p>
+        </div>
+
+        <div class="contact-box reveal d2">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <h3>Coordonnées</h3>
+              <p><strong>KABA Electricité et services</strong><br>5 Bis rue Fraternité<br>69008 Lyon</p>
+              <p style="margin-top:12px;">
+                Téléphone : <a href="tel:0618604780">06 18 60 47 80</a>
+              </p>
+            </div>
+
+            <div class="contact-item">
+              <h3>Plan d'accès</h3>
+              <p>Nous vous accueillons dans le 8e arrondissement de Lyon, dans le secteur Fraternité. Depuis le centre de Lyon, les lignes TCL desservant le quartier permettent un accès pratique, et l'accès en voiture reste simple depuis les grands axes de l'est lyonnais.</p>
+              <p style="margin-top:12px;"><a href="https://www.google.com/maps/search/?api=1&query=5+Bis+rue+Fraternit%C3%A9+69008+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-box">
+      <div>
+        <strong>KABA Electricité et services</strong><br>
+        5 Bis rue Fraternité, 69008 Lyon
+      </div>
+      <div>© KABA Electricité et services</div>
+    </div>
+  </footer>
+
+  <div class="mobile-actions" aria-label="Actions rapides">
+    <a href="tel:0618604780">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=5+Bis+rue+Fraternit%C3%A9+69008+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=kaba-electricite-et-services-69008" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
