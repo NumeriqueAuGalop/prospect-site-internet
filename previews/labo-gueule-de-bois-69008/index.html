@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labo Gueule de Bois | Menuisier à Lyon</title>
+  <meta name="description" content="Labo Gueule de Bois, menuisier à Lyon 8e : agencement sur mesure, fabrication bois, rénovation et pose pour particuliers et professionnels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f1e8;
+      --surface:#fffaf4;
+      --wood:#6f4a2d;
+      --forest:#1f3b32;
+      --accent:#e27d47;
+      --text:#1f241f;
+      --muted:#5f665f;
+      --line:rgba(31,59,50,.12);
+      --shadow:0 10px 30px rgba(28,33,28,.10);
+      --radius:24px;
+      --radius-sm:18px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(226,125,71,.18), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(111,74,45,.10), transparent 26%),
+        linear-gradient(180deg, #fbf7f1 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px, calc(100% - 32px));margin-inline:auto}
+    .demo-banner{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      padding:8px 12px;
+      background:#201a16;
+      color:#fff;
+      font-size:.9rem;
+      letter-spacing:.02em;
+    }
+
+    header{
+      position:sticky;top:40px;z-index:50;
+      padding:12px 0;
+    }
+    .nav-shell{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      min-height:var(--header-h);
+      background:rgba(255,250,244,.74);
+      border:1px solid rgba(255,255,255,.55);
+      backdrop-filter:blur(16px) saturate(140%);
+      -webkit-backdrop-filter:blur(16px) saturate(140%);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:12px 16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;
+    }
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;flex:0 0 44px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--forest),#2f5649);
+      color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .brand-text{min-width:0}
+    .brand-text strong{
+      display:block;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.1;
+    }
+    .brand-text span{display:block;color:var(--muted);font-size:.88rem}
+
+    nav ul{
+      list-style:none;display:flex;gap:8px;align-items:center;margin:0;padding:0;
+    }
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:0 14px;border-radius:999px;color:var(--text);
+      font-weight:600;font-size:.96rem;
+    }
+    nav a:hover, nav a:focus-visible{background:rgba(31,59,50,.08);outline:none}
+
+    .nav-toggle{display:none}
+    .burger{
+      display:none;width:44px;height:44px;border-radius:14px;cursor:pointer;
+      align-items:center;justify-content:center;background:rgba(31,59,50,.08);
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:'';display:block;width:20px;height:2px;background:var(--forest);border-radius:2px;position:relative;transition:.3s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .hero{
+      min-height:calc(100svh - 120px);
+      display:grid;align-items:center;
+      padding:32px 0 56px;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      min-height:40px;padding:0 14px;border-radius:999px;
+      background:rgba(31,59,50,.08);color:var(--forest);font-weight:700;font-size:.92rem;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0 0 14px;
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.7rem, 7vw, 5.8rem);
+      line-height:.96;letter-spacing:-.04em;
+      max-width:11ch;
+    }
+    .hero p{
+      margin:0 0 28px;
+      max-width:58ch;
+      font-size:clamp(1rem, 2vw, 1.14rem);
+      color:var(--muted);
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 18px;border-radius:16px;font-weight:800;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow:var(--shadow);
+    }
+    .btn-primary{background:var(--forest);color:#fff}
+    .btn-secondary{background:var(--surface);border:1px solid var(--line)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,.86));
+      border:1px solid rgba(255,255,255,.72);
+      backdrop-filter:blur(8px);
+      border-radius:32px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero-card::after{
+      content:'';position:absolute;inset:auto -50px -50px auto;width:180px;height:180px;
+      background:radial-gradient(circle, rgba(226,125,71,.22), transparent 66%);
+      pointer-events:none;
+    }
+    .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .mini-badge{
+      padding:10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.9rem;
+    }
+
+    section{padding:34px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem, 3vw, 3rem);line-height:1.02;letter-spacing:-.03em;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:62ch}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:16px;
+    }
+    .card{
+      background:rgba(255,250,244,.82);
+      border:1px solid rgba(31,59,50,.08);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{transform:translateY(-4px)}
+    .card h3{margin:10px 0 8px;font-size:1.2rem}
+    .card p{margin:0;color:var(--muted)}
+    .span-6{grid-column:span 6}
+    .span-4{grid-column:span 4}
+    .span-8{grid-column:span 8}
+    .icon-wrap{
+      width:52px;height:52px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(31,59,50,.14), rgba(111,74,45,.16));
+      color:var(--forest);
+    }
+
+    .hours-grid,.contact-grid,.review-card{
+      display:grid;grid-template-columns:1fr 1fr;gap:16px;
+    }
+    .table-card,.info-card,.review-box{
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 0;text-align:left;border-bottom:1px solid var(--line)}
+    th{font-size:.95rem;color:var(--muted);font-weight:700}
+    td{font-weight:600}
+    .note{margin-top:14px;color:var(--accent);font-weight:800}
+
+    .contact-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+    .contact-list li{display:flex;gap:12px;align-items:flex-start}
+    .pill-link{
+      display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;
+      border-radius:14px;background:var(--forest);color:#fff;font-weight:800;margin-top:14px;
+    }
+
+    footer{
+      padding:28px 0 110px;
+      color:var(--muted);
+    }
+    .footer-box{
+      display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+      border-top:1px solid var(--line);padding-top:20px;
+    }
+
+    .bottom-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+      display:none;grid-template-columns:1fr 1fr;gap:10px;
+      background:rgba(255,250,244,.84);backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:10px;box-shadow:var(--shadow);
+    }
+    .bottom-bar a{
+      min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;
+    }
+    .bottom-bar a:first-child{background:var(--forest);color:#fff}
+    .bottom-bar a:last-child{background:#fff;border:1px solid var(--line)}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+    @media (max-width: 920px){
+      .hero-grid,.hours-grid,.contact-grid,.review-card{grid-template-columns:1fr}
+      .span-6,.span-4,.span-8{grid-column:span 12}
+      header{top:40px}
+    }
+
+    @media (max-width: 760px){
+      .burger{display:flex}
+      nav{
+        position:absolute;left:0;right:0;top:calc(100% + 10px);
+        opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s ease;
+      }
+      nav ul{
+        flex-direction:column;align-items:stretch;padding:10px;
+        background:rgba(255,250,244,.95);backdrop-filter:blur(16px);
+        border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:var(--shadow);
+      }
+      nav a{justify-content:flex-start;padding:0 16px}
+      .nav-toggle:checked ~ nav{opacity:1;pointer-events:auto;transform:none}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+      .hero{padding-top:18px}
+      h1{max-width:8ch}
+      .bottom-bar{display:grid}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Labo Gueule de Bois",
+    "image": "",
+    "telephone": "+33659782204",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "9 boulevard Edmond Michelet",
+      "postalCode": "69008",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header>
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand" href="#accueil" aria-label="Labo Gueule de Bois - Accueil">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 18L18 4l2 2L6 20H4v-2Z" fill="currentColor"/>
+              <path d="M13 5l6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>Labo Gueule de Bois</strong>
+            <span>Menuiserie à Lyon 8e</span>
+          </div>
+        </a>
+
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+        <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#horaires">Horaires</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Bois massif • Sur mesure • Lyon 8e</div>
+          <h1>Labo Gueule de Bois</h1>
+          <p>Nous réalisons vos projets de menuiserie et d'agencement dans le 8e arrondissement de Lyon : mobilier sur mesure, rangements, habillages bois et finitions pensées pour durer.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:+33659782204">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-1" aria-label="Présentation de l'activité">
+          <svg viewBox="0 0 640 420" role="img" aria-label="Illustration d'atelier de menuiserie" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f4e7d6"/>
+                <stop offset="100%" stop-color="#ead3bb"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1f3b32"/>
+                <stop offset="100%" stop-color="#32574a"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="20" width="600" height="380" rx="30" fill="url(#g1)"/>
+            <rect x="68" y="270" width="504" height="26" rx="13" fill="#6f4a2d" opacity="0.95"/>
+            <rect x="96" y="202" width="160" height="68" rx="16" fill="#b27c52"/>
+            <rect x="274" y="168" width="110" height="102" rx="18" fill="#d39260"/>
+            <rect x="406" y="132" width="136" height="138" rx="20" fill="#8d5e39"/>
+            <path d="M120 112h220" stroke="#1f3b32" stroke-width="16" stroke-linecap="round"/>
+            <path d="M180 86v52" stroke="#1f3b32" stroke-width="16" stroke-linecap="round"/>
+            <path d="M168 128l24 24" stroke="#e27d47" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="470" cy="108" r="42" fill="url(#g2)"/>
+            <path d="M448 108h44" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+            <path d="M470 86v44" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <div class="badge-row">
+            <div class="mini-badge">Mobilier sur mesure</div>
+            <div class="mini-badge">Pose soignée</div>
+            <div class="mini-badge">Particuliers & pros</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous concevons, fabriquons et installons des réalisations en bois adaptées à votre intérieur, à vos usages et à vos contraintes d'espace.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card span-6 reveal delay-1">
+            <div class="icon-wrap" aria-hidden="true">🪵</div>
+            <h3>Agencement sur mesure</h3>
+            <p>Bibliothèques, dressings, meubles d'entrée, niches, rangements et solutions intégrées pour optimiser chaque volume.</p>
+          </article>
+          <article class="card span-6 reveal delay-2">
+            <div class="icon-wrap" aria-hidden="true">🛠️</div>
+            <h3>Fabrication de mobilier</h3>
+            <p>Tables, bureaux, étagères, plans de travail et pièces uniques conçus avec une attention particulière aux matières et aux détails.</p>
+          </article>
+          <article class="card span-4 reveal delay-1">
+            <div class="icon-wrap" aria-hidden="true">🚪</div>
+            <h3>Portes et habillages</h3>
+            <p>Habillage mural, claustras, portes intérieures et finitions bois pour structurer les espaces avec caractère.</p>
+          </article>
+          <article class="card span-4 reveal delay-2">
+            <div class="icon-wrap" aria-hidden="true">🏠</div>
+            <h3>Rénovation intérieure</h3>
+            <p>Remise à niveau d'éléments existants, adaptation de meubles et reprise de finitions pour prolonger la vie de vos aménagements.</p>
+          </article>
+          <article class="card span-4 reveal delay-3">
+            <div class="icon-wrap" aria-hidden="true">📐</div>
+            <h3>Conseil & conception</h3>
+            <p>Étude des besoins, prise de cotes, choix des essences, harmonies de teintes et solutions techniques adaptées à votre projet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Horaires</h2>
+            <p>Retrouvez ici nos jours et plages d'ouverture.</p>
+          </div>
+        </div>
+        <div class="hours-grid">
+          <div class="table-card reveal delay-1">
+            <table aria-label="Horaires d'ouverture">
+              <thead>
+                <tr><th>Jour</th><th>Ouverture</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+                <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+              </tbody>
+            </table>
+            <div class="note">Horaires à compléter</div>
+          </div>
+          <div class="info-card reveal delay-2">
+            <h3>Intervention et accueil</h3>
+            <p>Nous vous recevons pour échanger sur vos besoins et préparer vos réalisations sur mesure. Pour toute demande, vous pouvez aussi nous joindre directement par téléphone.</p>
+            <a class="pill-link" href="tel:+33659782204">Appeler le 06 59 78 22 04</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+            <p>La parole de nos clients trouvera sa place ici.</p>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-box reveal delay-1">
+            <p style="margin:0;font-size:1.08rem;font-weight:700;">Vos meilleurs avis Google s'afficheront ici</p>
+          </div>
+          <div class="review-box reveal delay-2">
+            <p style="margin:0;color:var(--muted);">Vous découvrirez prochainement ici les retours de nos clients sur la qualité de nos réalisations, notre écoute et notre soin du détail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+            <p>Parlons de votre projet de menuiserie à Lyon.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="info-card reveal delay-1">
+            <ul class="contact-list">
+              <li>
+                <span aria-hidden="true">📍</span>
+                <div><strong>Adresse</strong><br>9 boulevard Edmond Michelet, 69008 Lyon</div>
+              </li>
+              <li>
+                <span aria-hidden="true">📞</span>
+                <div><strong>Téléphone</strong><br><a href="tel:+33659782204">06 59 78 22 04</a></div>
+              </li>
+              <li>
+                <span aria-hidden="true">🧭</span>
+                <div><strong>Accès</strong><br>Dans le 8e arrondissement de Lyon, à proximité du secteur Mermoz / Bachut. Accès pratique par les grands axes du quartier, avec tram T6 et lignes de bus à proximité.</div>
+              </li>
+            </ul>
+            <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=9+boulevard+Edmond+Michelet+69008+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+          <div class="info-card reveal delay-2">
+            <h3>Nous écrire ou nous appeler</h3>
+            <p>Vous avez un besoin précis, une idée d'agencement ou un meuble à imaginer ? Contactez-nous pour nous présenter votre projet et son contexte.</p>
+            <div class="cta-row" style="margin-top:18px;">
+              <a class="btn btn-primary" href="tel:+33659782204">Appeler</a>
+              <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=9+boulevard+Edmond+Michelet+69008+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <div>
+        <strong>Labo Gueule de Bois</strong><br>
+        9 boulevard Edmond Michelet, 69008 Lyon
+      </div>
+      <div>© Labo Gueule de Bois</div>
+    </div>
+  </footer>
+
+  <div class="bottom-bar" aria-label="Actions rapides">
+    <a href="tel:+33659782204">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=9+boulevard+Edmond+Michelet+69008+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=labo-gueule-de-bois-69008" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
