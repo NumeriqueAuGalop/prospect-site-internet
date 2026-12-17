@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garage AGL | Garage automobile à Lyon</title>
+  <meta name="description" content="Garage AGL, garage automobile à Lyon 3e, au 15 rue Rize. Entretien, diagnostic, révision et réparations pour vos trajets du quotidien à Lyon.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;
+      --surface:#111a2b;
+      --surface-2:#162238;
+      --text:#eef4ff;
+      --muted:#b7c4d9;
+      --line:rgba(255,255,255,.12);
+      --primary:#1e3a8a;
+      --secondary:#38bdf8;
+      --accent:#f59e0b;
+      --success:#22c55e;
+      --shadow:0 20px 60px rgba(2,8,23,.35);
+      --radius:24px;
+      --radius-sm:18px;
+      --header-h:76px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(56,189,248,.16), transparent 28%),
+        radial-gradient(circle at 90% 10%, rgba(245,158,11,.12), transparent 24%),
+        linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+      line-height:1.6;
+    }
+    img,svg{max-width:100%;display:block}
+    a{color:inherit}
+    .container{width:min(1120px, calc(100% - 32px)); margin-inline:auto}
+    .demo{
+      position:sticky; top:0; z-index:60;
+      text-align:center; font-size:.82rem; letter-spacing:.04em;
+      background:rgba(245,158,11,.12); color:#fde68a; border-bottom:1px solid rgba(245,158,11,.2);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      padding:8px 12px;
+    }
+    .site-header{
+      position:sticky; top:37px; z-index:50;
+      background:rgba(11,18,32,.62);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-wrap{
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px;
+    }
+    .brand-badge{
+      width:42px; height:42px; border-radius:14px;
+      background:linear-gradient(135deg,var(--secondary),var(--primary));
+      display:grid; place-items:center; box-shadow:var(--shadow);
+      flex:0 0 auto;
+    }
+    .brand strong{display:block; font-family:"Space Grotesk",Inter,sans-serif; font-size:1.02rem}
+    .brand span{display:block; color:var(--muted); font-size:.86rem}
+    nav ul{list-style:none; margin:0; padding:0; display:flex; gap:8px; align-items:center}
+    nav a{
+      text-decoration:none; color:var(--muted); min-height:44px; display:inline-flex; align-items:center;
+      padding:0 14px; border-radius:999px; transition:.25s ease;
+    }
+    nav a:hover, nav a:focus-visible{color:var(--text); background:rgba(255,255,255,.06); outline:none}
+    #menu-toggle{display:none}
+    .burger{
+      display:none; width:48px; height:48px; border-radius:14px; border:1px solid var(--line);
+      align-items:center; justify-content:center; cursor:pointer; background:rgba(255,255,255,.04)
+    }
+    .burger span, .burger span::before, .burger span::after{
+      content:""; display:block; width:20px; height:2px; background:#fff; border-radius:2px; position:relative; transition:.25s ease;
+    }
+    .burger span::before{position:absolute; top:-6px}
+    .burger span::after{position:absolute; top:6px}
+
+    .hero{position:relative; overflow:hidden; padding:72px 0 36px; min-height:calc(100svh - 120px); display:grid; align-items:center}
+    .hero-grid{display:grid; grid-template-columns:1fr; gap:28px; align-items:center}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px; min-height:44px;
+      padding:10px 14px; border-radius:999px; color:#dbeafe; background:rgba(30,58,138,.22); border:1px solid rgba(147,197,253,.2)
+    }
+    h1{
+      margin:16px 0 14px; font-family:"Space Grotesk",Inter,sans-serif; font-size:clamp(2.6rem, 8vw, 5.6rem);
+      line-height:.96; letter-spacing:-.04em; max-width:11ch;
+    }
+    .lead{font-size:clamp(1.02rem, 2vw, 1.18rem); color:var(--muted); max-width:58ch; margin:0 0 24px}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px}
+    .btn{
+      min-height:50px; padding:0 20px; border-radius:16px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;
+      font-weight:700; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#fbbf24); color:#1f1300; box-shadow:0 12px 30px rgba(245,158,11,.28)}
+    .btn-secondary{background:rgba(255,255,255,.05); color:var(--text); border-color:var(--line)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px); outline:none}
+    .hero-points{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:560px}
+    .point{
+      background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:18px; padding:14px 16px; color:#d7e3f8
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12); border-radius:32px; padding:22px; box-shadow:var(--shadow);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      position:relative; overflow:hidden;
+    }
+    .hero-visual{position:relative; isolation:isolate}
+    .glow{position:absolute; inset:auto -10% -12% auto; width:180px; height:180px; border-radius:50%; background:rgba(56,189,248,.18); filter:blur(30px); z-index:-1}
+    .section{padding:34px 0}
+    .section h2{
+      font-family:"Space Grotesk",Inter,sans-serif; font-size:clamp(1.8rem, 4vw, 3rem); line-height:1.02; letter-spacing:-.03em; margin:0 0 10px
+    }
+    .section-intro{color:var(--muted); margin:0 0 24px; max-width:62ch}
+    .bento{
+      display:grid; grid-template-columns:1fr; gap:16px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+      transition:transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .card:hover{transform:translateY(-3px); border-color:rgba(56,189,248,.35)}
+    .card h3{margin:14px 0 8px; font-size:1.18rem}
+    .card p{margin:0; color:var(--muted)}
+    .icon{
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(56,189,248,.2), rgba(30,58,138,.24)); border:1px solid rgba(147,197,253,.18)
+    }
+    .hours-wrap,.reviews,.contact-wrap{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)
+    }
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:18px}
+    th,td{padding:14px 12px; text-align:left; border-bottom:1px solid var(--line)}
+    th{color:#dbeafe; font-weight:700}
+    td{color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+    .note{margin-top:14px; color:#fde68a}
+    .contact-grid{display:grid; grid-template-columns:1fr; gap:16px}
+    .contact-item{padding:18px; border-radius:20px; background:rgba(255,255,255,.04); border:1px solid var(--line)}
+    .contact-item strong{display:block; margin-bottom:8px}
+    .map-link{color:#7dd3fc; text-underline-offset:3px}
+    footer{padding:28px 0 100px; color:var(--muted)}
+    .footer-box{border-top:1px solid var(--line); padding-top:18px}
+    .mobile-bar{
+      position:fixed; left:0; right:0; bottom:0; z-index:55; display:flex; gap:10px;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(11,18,32,.88); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid var(--line)
+    }
+    .mobile-bar a{flex:1}
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    .fade-up{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
+
+    @media (min-width: 760px){
+      .site-header{top:37px}
+      .hero-grid{grid-template-columns:1.1fr .9fr; gap:30px}
+      .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .card.span-2{grid-column:span 2}
+      .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      footer{padding-bottom:28px}
+      .mobile-bar{display:none}
+    }
+    @media (min-width: 1024px){
+      .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .card.tall{grid-row:span 2}
+      .card.wide{grid-column:span 2}
+    }
+    @media (max-width: 899px){
+      .burger{display:flex}
+      nav{
+        position:absolute; left:16px; right:16px; top:calc(100% + 10px);
+        background:rgba(11,18,32,.96); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow);
+        padding:10px; opacity:0; pointer-events:none; transform:translateY(-8px); transition:.25s ease;
+      }
+      nav ul{flex-direction:column; align-items:stretch}
+      nav a{width:100%; justify-content:flex-start}
+      #menu-toggle:checked ~ nav{opacity:1; pointer-events:auto; transform:none}
+      #menu-toggle:checked + label span{background:transparent}
+      #menu-toggle:checked + label span::before{top:0; transform:rotate(45deg)}
+      #menu-toggle:checked + label span::after{top:0; transform:rotate(-45deg)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important; transition:none !important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Garage AGL",
+    "telephone": "+33478953930",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "15 rue Rize",
+      "postalCode": "69003",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Garage AGL - Accueil">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 14.5V10l2-4h12l2 4v4.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm16 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" stroke="white" stroke-width="1.8"/>
+            <path d="M6 10h12" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Garage AGL</strong>
+          <span>Garage automobile à Lyon 3e</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" aria-hidden="true">
+      <label class="burger" for="menu-toggle" aria-label="Ouvrir le menu">
+        <span></span>
+      </label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow fade-up">Entretien et réparations auto à deux pas de la rue de la Part-Dieu</div>
+          <h1 id="hero-title" class="fade-up delay-1">Votre garage de confiance à Lyon 3e</h1>
+          <p class="lead fade-up delay-2">Chez Garage AGL, nous prenons soin de votre véhicule avec sérieux, clarté et réactivité, pour vos trajets du quotidien comme pour vos départs plus loin.</p>
+          <div class="hero-actions fade-up delay-3">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:0478953930">Appeler</a>
+          </div>
+          <div class="hero-points">
+            <div class="point">Diagnostic et recherche de panne</div>
+            <div class="point">Révision et entretien courant</div>
+            <div class="point">Réparations mécaniques</div>
+            <div class="point">Accueil proche de chez vous à Lyon</div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up delay-2" aria-hidden="true">
+          <div class="hero-card">
+            <svg viewBox="0 0 640 500" role="img" aria-label="Illustration d'un atelier automobile">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.95"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#fbbf24"/>
+                </linearGradient>
+              </defs>
+              <rect x="20" y="28" width="600" height="444" rx="32" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.10)"/>
+              <rect x="62" y="74" width="516" height="94" rx="22" fill="url(#g1)" opacity="0.16"/>
+              <g transform="translate(90 150)">
+                <rect x="40" y="110" width="380" height="94" rx="24" fill="url(#g1)"/>
+                <path d="M105 110l30-56c8-14 22-22 38-22h110c16 0 30 8 38 22l31 56" fill="#dbeafe" opacity="0.12"/>
+                <path d="M105 110l30-56c8-14 22-22 38-22h110c16 0 30 8 38 22l31 56" stroke="#dbeafe" stroke-width="8" stroke-linejoin="round"/>
+                <circle cx="120" cy="214" r="34" fill="#0b1220" stroke="#94a3b8" stroke-width="8"/>
+                <circle cx="340" cy="214" r="34" fill="#0b1220" stroke="#94a3b8" stroke-width="8"/>
+                <rect x="142" y="128" width="132" height="32" rx="12" fill="#dbeafe" opacity="0.18"/>
+                <rect x="288" y="128" width="70" height="22" rx="10" fill="url(#g2)"/>
+                <circle cx="382" cy="138" r="10" fill="#fef3c7"/>
+              </g>
+              <g transform="translate(72 320)">
+                <rect x="0" y="0" width="160" height="92" rx="22" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)"/>
+                <text x="22" y="34" fill="#eef4ff" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Entretien</text>
+                <text x="22" y="62" fill="#b7c4d9" font-family="Inter, Arial, sans-serif" font-size="14">Révision, vidange, contrôles</text>
+              </g>
+              <g transform="translate(248 320)">
+                <rect x="0" y="0" width="150" height="92" rx="22" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)"/>
+                <text x="22" y="34" fill="#eef4ff" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Diagnostic</text>
+                <text x="22" y="62" fill="#b7c4d9" font-family="Inter, Arial, sans-serif" font-size="14">Lecture défauts et vérifications</text>
+              </g>
+              <g transform="translate(414 320)">
+                <rect x="0" y="0" width="154" height="92" rx="22" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)"/>
+                <text x="22" y="34" fill="#eef4ff" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">Réparation</text>
+                <text x="22" y="62" fill="#b7c4d9" font-family="Inter, Arial, sans-serif" font-size="14">Mécanique et pannes courantes</text>
+              </g>
+            </svg>
+          </div>
+          <div class="glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">Nos services</h2>
+        <p class="section-intro">Nous vous accompagnons pour l'entretien de votre véhicule, les contrôles indispensables et les réparations mécaniques les plus courantes.</p>
+        <div class="bento">
+          <article class="card wide fade-up">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4 12h16M12 4v16" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="9" stroke="#e2e8f0" stroke-width="1.5" opacity="0.55"/>
+              </svg>
+            </div>
+            <h3>Diagnostic automobile</h3>
+            <p>Nous recherchons l'origine d'un voyant, d'un bruit inhabituel ou d'une perte de performance pour vous orienter vers l'intervention adaptée.</p>
+          </article>
+          <article class="card fade-up delay-1">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M8 5h8l1 5-5 9-5-9 1-5Z" stroke="#e2e8f0" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 10h6" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Révision et entretien</h3>
+            <p>Vidange, filtres, contrôles visuels et vérifications essentielles pour rouler plus sereinement à Lyon comme sur route.</p>
+          </article>
+          <article class="card fade-up delay-2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M14 7 7 14m0 0 2.5 2.5M7 14 4.5 11.5M19.5 7.5l-3-3-2 2 4 4 2-2Z" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Réparations mécaniques</h3>
+            <p>Nous intervenons sur les organes mécaniques du quotidien et sur les pannes qui perturbent l'usage normal de votre véhicule.</p>
+          </article>
+          <article class="card fade-up">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="#e2e8f0" stroke-width="1.8"/>
+                <path d="M12 7v5l3 2" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Pré-contrôle et vérifications</h3>
+            <p>Nous contrôlons les points de sécurité et les éléments d'usure pour vous aider à anticiper les besoins d'entretien.</p>
+          </article>
+          <article class="card fade-up delay-1">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13h14l-2 5H7l-2-5Zm2-4h10l1 4H6l1-4Zm3-3h4" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Freinage et liaison au sol</h3>
+            <p>Nous vérifions les éléments qui comptent au quotidien pour le confort de conduite, la tenue de route et la sécurité.</p>
+          </article>
+          <article class="card fade-up delay-2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6h8a4 4 0 1 1 0 8H6V6Zm0 8v4" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 10h4" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Batterie et démarrage</h3>
+            <p>Nous contrôlons la batterie, la charge et les premiers éléments liés aux difficultés de démarrage ou d'alimentation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires" aria-labelledby="horaires-title">
+      <div class="container">
+        <h2 id="horaires-title">Horaires</h2>
+        <div class="hours-wrap fade-up">
+          <table aria-label="Horaires du garage">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Horaires à compléter</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis" aria-labelledby="avis-title">
+      <div class="container">
+        <h2 id="avis-title">Avis clients</h2>
+        <div class="reviews fade-up">
+          <p style="margin:0;color:var(--muted)">Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Contact</h2>
+        <p class="section-intro">Retrouvez-nous au garage pour vos besoins d'entretien et de réparation automobile à Lyon 3e.</p>
+        <div class="contact-wrap fade-up">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <strong>Adresse</strong>
+              <p style="margin:0">Garage AGL<br>15 rue Rize<br>69003 Lyon</p>
+            </div>
+            <div class="contact-item">
+              <strong>Téléphone</strong>
+              <p style="margin:0"><a href="tel:0478953930">04 78 95 39 30</a></p>
+            </div>
+            <div class="contact-item">
+              <strong>Accès</strong>
+              <p style="margin:0">À proximité du secteur Dauphiné / Sans-Souci. Transports lyonnais proches selon votre trajet : métro D Sans-Souci, tram T3 Dauphiné-Lacassagne, ainsi que plusieurs lignes de bus du 3e arrondissement.</p>
+            </div>
+          </div>
+          <div class="contact-item" style="margin-top:16px">
+            <strong>Plan d'accès</strong>
+            <p style="margin:0 0 10px">Depuis Part-Dieu, rejoignez facilement le quartier de la rue Rize. Le garage est situé dans Lyon 3e, à proximité des axes de circulation du secteur et des transports en commun.</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=15+rue+Rize+69003+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <p style="margin:0">Garage AGL — 15 rue Rize, 69003 Lyon — © Garage AGL</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a class="btn btn-primary" href="tel:0478953930">Appeler</a>
+    <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=15+rue+Rize+69003+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=garage-agl-69003" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
