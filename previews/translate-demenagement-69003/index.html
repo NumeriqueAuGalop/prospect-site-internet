@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRANSLATE DEMENAGEMENT | Déménageur à Lyon</title>
+  <meta name="description" content="TRANSLATE DEMENAGEMENT, déménageur à Lyon 3e : déménagement de particuliers et professionnels, manutention, emballage et accompagnement local à Lyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --surface:rgba(255,255,255,0.78);
+      --surface-strong:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --primary:#183a6b;
+      --secondary:#5f7fa8;
+      --accent:#ff7a1a;
+      --line:rgba(24,58,107,0.12);
+      --shadow:0 10px 30px rgba(15,23,42,0.10);
+      --radius:24px;
+      --radius-sm:18px;
+      --max:1200px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,122,26,0.14), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(95,127,168,0.18), transparent 24%),
+        linear-gradient(180deg,#f8fbff 0%, #eef4fb 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(calc(100% - 2rem),var(--max));margin-inline:auto}
+    .demo-banner{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      font-size:.85rem;
+      padding:.45rem 1rem;
+      background:#0f172a;
+      color:#fff;
+      letter-spacing:.02em;
+    }
+
+    header.site-header{
+      position:sticky;top:2.1rem;z-index:50;
+      padding:.75rem 0;
+    }
+    .nav-shell{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      min-height:var(--header-h);
+      padding:0 1rem;
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.5);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border-radius:999px;
+      box-shadow:var(--shadow);
+    }
+    .brand{display:flex;align-items:center;gap:.85rem;min-width:0}
+    .brand-badge{
+      width:46px;height:46px;border-radius:16px;flex:0 0 46px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .brand strong{
+      display:block;
+      font-size:1rem;
+      line-height:1.1;
+      letter-spacing:.01em;
+    }
+    .brand span{display:block;color:var(--muted);font-size:.88rem}
+
+    #nav-toggle{display:none}
+    .burger{
+      display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+      width:48px;height:48px;border-radius:999px;cursor:pointer;
+      border:1px solid var(--line);background:#fff;
+    }
+    .burger span{
+      width:20px;height:2px;background:var(--text);display:block;margin-inline:auto;border-radius:999px;
+      transition:transform .25s ease, opacity .25s ease;
+    }
+    nav.primary-nav{
+      position:absolute;left:1rem;right:1rem;top:calc(100% + .6rem);
+      background:rgba(255,255,255,.95);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:24px;
+      padding:.6rem;
+      display:none;
+    }
+    nav.primary-nav a{
+      display:block;padding:.95rem 1rem;border-radius:16px;font-weight:600;min-height:44px;
+    }
+    nav.primary-nav a:hover, nav.primary-nav a:focus-visible{background:#eef4fb;outline:none}
+    #nav-toggle:checked ~ nav.primary-nav{display:block}
+    #nav-toggle:checked + label.burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    #nav-toggle:checked + label.burger span:nth-child(2){opacity:0}
+    #nav-toggle:checked + label.burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    main{overflow:hidden}
+    .hero{
+      min-height:calc(100svh - 2.1rem);
+      display:grid;align-items:center;
+      padding:2rem 0 3rem;
+    }
+    .hero-grid{
+      display:grid;gap:1.5rem;align-items:center;
+    }
+    .hero-copy,.hero-card,.card,.hours,.review,.contact-box{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.55);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+    }
+    .hero-copy{
+      border-radius:32px;
+      padding:1.4rem;
+      position:relative;
+      isolation:isolate;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.45rem .8rem;border-radius:999px;
+      background:rgba(24,58,107,0.08);color:var(--primary);font-weight:700;font-size:.88rem;
+    }
+    h1,h2,h3{margin:0 0 .5rem}
+    h1{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(2.4rem,7vw,5.6rem);
+      line-height:.95;
+      letter-spacing:-.04em;
+      margin-top:1rem;
+    }
+    .hero p.lead{
+      font-size:1.05rem;
+      color:var(--muted);
+      max-width:58ch;
+      margin:1rem 0 0;
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+    .btn{
+      min-height:48px;
+      padding:.9rem 1.25rem;
+      border-radius:999px;
+      display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+      font-weight:700;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#ff9d57);color:#fff;box-shadow:0 10px 20px rgba(255,122,26,.25)}
+    .btn-secondary{background:#fff;color:var(--primary);border:1px solid var(--line)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{
+      border-radius:32px;
+      padding:1.2rem;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-illustration{
+      aspect-ratio:1/1;
+      border-radius:26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.65)),
+        linear-gradient(135deg, rgba(24,58,107,.12), rgba(255,122,26,.12));
+      display:grid;place-items:center;
+      padding:1rem;
+    }
+    .hero-notes{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem;
+    }
+    .note{
+      border-radius:20px;background:#fff;padding:.9rem;border:1px solid var(--line);
+    }
+    .note strong{display:block;font-size:1rem}
+    .note span{display:block;color:var(--muted);font-size:.92rem}
+
+    section{padding:1.25rem 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .section-head h2{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.03em}
+    .section-head p{margin:0;color:var(--muted);max-width:62ch}
+
+    .bento{
+      display:grid;gap:1rem;
+      grid-template-columns:1fr;
+    }
+    .card{
+      padding:1.2rem;border-radius:28px;
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover,.card:focus-within{transform:translateY(-4px)}
+    .card-icon{
+      width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin-bottom:.9rem;
+      background:linear-gradient(135deg,rgba(24,58,107,.12),rgba(255,122,26,.18));
+      color:var(--primary);
+    }
+    .card p{margin:.4rem 0 0;color:var(--muted)}
+
+    .hours,.review,.contact-box{padding:1.2rem;border-radius:28px}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}
+    th,td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid #e5edf6}
+    th{font-size:.95rem;background:#f7faff}
+    tr:last-child td{border-bottom:none}
+    .small-note{margin-top:.8rem;color:var(--muted);font-size:.95rem}
+
+    .contact-grid{display:grid;gap:1rem}
+    .contact-list{display:grid;gap:.9rem;margin:0;padding:0;list-style:none}
+    .contact-list a{color:var(--primary);font-weight:700}
+    .map-link{display:inline-flex;margin-top:1rem;color:var(--primary);font-weight:700}
+
+    footer{
+      padding:2rem 0 6rem;
+      color:var(--muted);
+    }
+    .footer-shell{
+      border-top:1px solid var(--line);
+      padding-top:1.2rem;
+      display:grid;gap:.4rem;
+    }
+
+    .mobile-bar{
+      position:fixed;left:0;right:0;bottom:0;z-index:55;
+      display:grid;grid-template-columns:1fr 1fr;gap:.75rem;
+      padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));
+      background:rgba(244,247,251,.86);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border-top:1px solid rgba(15,23,42,.08);
+    }
+    .mobile-bar a{
+      min-height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+      font-weight:800;
+    }
+    .mobile-bar a:first-child{background:var(--primary);color:#fff}
+    .mobile-bar a:last-child{background:#fff;color:var(--text);border:1px solid var(--line)}
+
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
+
+    .reveal{animation:fadeUp .7s ease both}
+    .reveal.delay-1{animation-delay:.08s}
+    .reveal.delay-2{animation-delay:.16s}
+    .reveal.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    @media (min-width: 860px){
+      header.site-header{top:2.1rem}
+      .burger{display:none}
+      nav.primary-nav{
+        position:static;display:flex !important;background:transparent;border:0;box-shadow:none;padding:0;gap:.3rem;
+      }
+      nav.primary-nav a{padding:.8rem 1rem}
+      .hero-grid{grid-template-columns:1.1fr .9fr;gap:1.2rem}
+      .bento{grid-template-columns:repeat(12,1fr)}
+      .bento .card:nth-child(1){grid-column:span 5}
+      .bento .card:nth-child(2){grid-column:span 7}
+      .bento .card:nth-child(3){grid-column:span 7}
+      .bento .card:nth-child(4){grid-column:span 5}
+      .bento .card:nth-child(5){grid-column:span 6}
+      .contact-grid{grid-template-columns:1fr 1fr}
+      .mobile-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "TRANSLATE DEMENAGEMENT",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "254 rue Vendôme",
+      "postalCode": "69003",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "url": "",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 13.5L12 5l9 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 12.5V19h12v-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 19v-4h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>
+            <strong>TRANSLATE DEMENAGEMENT</strong>
+            <span>Déménagement à Lyon</span>
+          </span>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+        <label for="nav-toggle" class="burger" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </label>
+
+        <nav class="primary-nav" aria-label="Navigation principale">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Lyon 3e · rue Vendôme</span>
+          <h1>Nous déménageons vos projets en toute sérénité.</h1>
+          <p class="lead">Chez TRANSLATE DEMENAGEMENT, nous accompagnons vos déménagements de particuliers et de professionnels à Lyon, avec une organisation claire, une manutention soignée et un suivi de proximité.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-1">
+          <div class="hero-illustration" role="img" aria-label="Illustration de camion de déménagement et cartons">
+            <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#183a6b"/>
+                  <stop offset="100%" stop-color="#5f7fa8"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ff7a1a"/>
+                  <stop offset="100%" stop-color="#ffb071"/>
+                </linearGradient>
+              </defs>
+              <rect x="55" y="320" width="300" height="120" rx="28" fill="url(#g1)"/>
+              <rect x="325" y="355" width="110" height="85" rx="18" fill="#dfeaf6" stroke="#183a6b" stroke-width="8"/>
+              <rect x="355" y="280" width="120" height="95" rx="18" fill="url(#g2)"/>
+              <rect x="95" y="255" width="92" height="72" rx="16" fill="#ffefe2" stroke="#ff7a1a" stroke-width="8"/>
+              <rect x="196" y="232" width="92" height="95" rx="16" fill="#fff" stroke="#183a6b" stroke-width="8"/>
+              <path d="M238 232v95" stroke="#183a6b" stroke-width="8" stroke-linecap="round"/>
+              <path d="M196 278h92" stroke="#183a6b" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="145" cy="450" r="34" fill="#0f172a"/>
+              <circle cx="145" cy="450" r="15" fill="#fff"/>
+              <circle cx="385" cy="450" r="34" fill="#0f172a"/>
+              <circle cx="385" cy="450" r="15" fill="#fff"/>
+              <path d="M130 140c27-20 71-20 98 0" stroke="#5f7fa8" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M382 153c20 0 37 17 37 37" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M452 190h44" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="hero-notes">
+            <div class="note">
+              <strong>Particuliers</strong>
+              <span>Appartement, maison, changement de quartier ou de ville</span>
+            </div>
+            <div class="note">
+              <strong>Professionnels</strong>
+              <span>Bureaux, archives, matériel et transferts organisés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous adaptons chaque intervention à votre volume, à vos accès et à vos contraintes de timing à Lyon et dans son agglomération.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal delay-1">
+            <div class="card-icon" aria-hidden="true">📦</div>
+            <h3>Déménagement de particuliers</h3>
+            <p>Nous prenons en charge vos cartons, meubles et objets du quotidien avec méthode, du départ jusqu'à l'installation dans votre nouveau logement.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="card-icon" aria-hidden="true">🏢</div>
+            <h3>Transfert d'entreprise</h3>
+            <p>Nous organisons les changements de bureaux, postes de travail, documents et équipements pour limiter l'interruption de votre activité.</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="card-icon" aria-hidden="true">🧰</div>
+            <h3>Emballage et protection</h3>
+            <p>Nous préparons vos biens avec des solutions adaptées aux objets fragiles, à la vaisselle, aux écrans, aux cadres et au mobilier.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="card-icon" aria-hidden="true">🚚</div>
+            <h3>Manutention soignée</h3>
+            <p>Nous gérons le chargement, le transport et le déchargement avec attention, y compris dans les accès complexes ou en centre-ville.</p>
+          </article>
+
+          <article class="card reveal delay-3">
+            <div class="card-icon" aria-hidden="true">🗂️</div>
+            <h3>Accompagnement sur mesure</h3>
+            <p>Nous étudions votre besoin, vos contraintes d'étage, de stationnement et de délais afin de préparer un déménagement fluide.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Horaires</h2>
+            <p>Contactez-nous pour préparer votre déménagement et connaître nos disponibilités.</p>
+          </div>
+        </div>
+        <div class="hours reveal delay-1">
+          <table aria-label="Horaires de TRANSLATE DEMENAGEMENT">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <p class="small-note">Horaires à compléter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+            <p>Retrouvez prochainement les retours de nos clients à Lyon.</p>
+          </div>
+        </div>
+        <div class="review reveal delay-1">
+          <p style="margin:0;font-size:1.05rem;">Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+            <p>Nous sommes situés au 254 rue Vendôme, dans le 3e arrondissement de Lyon.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box reveal delay-1">
+            <ul class="contact-list">
+              <li><strong>Adresse</strong><br>254 rue Vendôme<br>69003 Lyon</li>
+              <li><strong>Téléphone</strong><br><a href="tel:">Téléphone à compléter</a></li>
+              <li><strong>Accès</strong><br>Depuis le secteur Part-Dieu et le cours Lafayette, l'adresse est facilement accessible dans Lyon 3e. Transports TCL à proximité selon votre point de départ, avec repères autour de la rue Vendôme, des axes Saxe et Part-Dieu.</li>
+            </ul>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=254+rue+Vend%C3%B4me+69003+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="contact-box reveal delay-2">
+            <div class="hero-illustration" role="img" aria-label="Plan d'accès stylisé à l'adresse TRANSLATE DEMENAGEMENT à Lyon">
+              <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="420" rx="28" fill="#f8fbff"/>
+                <path d="M80 60H560" stroke="#d6e2f0" stroke-width="20" stroke-linecap="round"/>
+                <path d="M120 130H520" stroke="#d6e2f0" stroke-width="16" stroke-linecap="round"/>
+                <path d="M80 230H560" stroke="#d6e2f0" stroke-width="24" stroke-linecap="round"/>
+                <path d="M140 320H500" stroke="#d6e2f0" stroke-width="18" stroke-linecap="round"/>
+                <path d="M190 40V380" stroke="#d6e2f0" stroke-width="18" stroke-linecap="round"/>
+                <path d="M330 80V380" stroke="#d6e2f0" stroke-width="24" stroke-linecap="round"/>
+                <path d="M460 60V360" stroke="#d6e2f0" stroke-width="16" stroke-linecap="round"/>
+                <circle cx="330" cy="230" r="54" fill="#ff7a1a" opacity="0.18"/>
+                <path d="M330 164c-28 0-50 22-50 50 0 38 50 93 50 93s50-55 50-93c0-28-22-50-50-50Zm0 70a20 20 0 1 1 0-40 20 20 0 0 1 0 40Z" fill="#ff7a1a"/>
+                <rect x="246" y="82" width="168" height="42" rx="21" fill="#183a6b"/>
+                <text x="330" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#fff">254 rue Vendôme</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-shell">
+      <strong>TRANSLATE DEMENAGEMENT</strong>
+      <span>254 rue Vendôme, 69003 Lyon</span>
+      <span>© TRANSLATE DEMENAGEMENT</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides mobiles">
+    <a href="tel:">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=254+rue+Vend%C3%B4me+69003+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=translate-demenagement-69003" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
