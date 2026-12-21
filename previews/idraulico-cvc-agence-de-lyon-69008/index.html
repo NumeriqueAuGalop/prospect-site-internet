@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idraulico CVC (agence de Lyon)</title>
+  <meta name="description" content="Idraulico CVC, chauffagiste à Lyon 8e : installation, entretien et dépannage de chauffage, chaudière, pompe à chaleur et confort thermique à Lyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d1624;
+      --surface:#132033;
+      --surface-2:#1a2b43;
+      --text:#f5f7fb;
+      --muted:#c9d3e3;
+      --line:rgba(255,255,255,.12);
+      --primary:#123a63;
+      --secondary:#e8f1fb;
+      --accent:#ff7a1a;
+      --success:#56d39b;
+      --shadow:0 20px 60px rgba(3,10,18,.22);
+      --radius:24px;
+      --radius-sm:18px;
+      --header-h:76px;
+      --container:min(1180px, calc(100% - 32px));
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 90% -10%, rgba(255,122,26,.16), transparent 50%),
+        radial-gradient(900px 600px at 0% 10%, rgba(86,211,155,.12), transparent 45%),
+        linear-gradient(180deg, #0b1420 0%, #101a2a 100%);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+      clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    }
+    .demo-banner{
+      position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;
+      padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em;
+      color:#082033;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);box-shadow:var(--shadow);
+    }
+    .site-header{
+      position:sticky;top:0;z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(10,18,30,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .header-inner{
+      width:var(--container);margin:0 auto;min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-height:44px;
+      font-weight:800;letter-spacing:-.03em;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(255,122,26,.22), rgba(86,211,155,.18));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .brand-name{display:flex;flex-direction:column;line-height:1.05}
+    .brand-name strong{font-size:1rem}
+    .brand-name span{font-size:.78rem;color:var(--muted);font-weight:600}
+
+    #nav-toggle{display:none}
+    .burger{
+      display:none;cursor:pointer;min-width:44px;min-height:44px;border-radius:14px;
+      align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(255,255,255,.04);
+    }
+    .burger span,.burger span::before,.burger span::after{
+      display:block;position:relative;width:20px;height:2px;background:#fff;border-radius:2px;content:"";
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .nav-menu{display:flex;align-items:center;gap:8px}
+    .nav-menu a{
+      padding:11px 14px;min-height:44px;display:inline-flex;align-items:center;
+      color:var(--muted);font-weight:600;border-radius:999px;
+    }
+    .nav-menu a:hover,.nav-menu a:focus-visible{background:rgba(255,255,255,.06);color:#fff;outline:none}
+
+    main{overflow:hidden}
+    .hero{
+      position:relative;min-height:100svh;display:flex;align-items:center;
+      padding:clamp(96px, 12vh, 130px) 0 56px;
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%23ffffff' stop-opacity='.08'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none'%3E%3Cpath d='M1110 120c-96 40-153 116-172 226-18 111-80 186-186 223-95 34-156 92-182 174' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M1212 196c-72 24-134 78-164 164-31 87-91 152-181 190-91 39-155 104-186 195' stroke='url(%23g)' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:cover;background-position:center;
+    }
+    .container{width:var(--container);margin:0 auto;position:relative}
+    .hero-grid{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--secondary);font-weight:700;font-size:.88rem;
+    }
+    h1{
+      margin:18px 0 16px;font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(2.4rem, 7vw, 5.6rem);line-height:.95;letter-spacing:-.06em;
+    }
+    .hero p{
+      margin:0;max-width:62ch;color:var(--muted);font-size:clamp(1rem, 1.8vw, 1.15rem);
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{
+      min-height:48px;padding:12px 18px;border-radius:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:var(--accent);color:#1d1206;box-shadow:0 16px 34px rgba(255,122,26,.28)}
+    .btn-secondary{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{
+      border-radius:32px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);backdrop-filter:blur(16px);
+    }
+    .hero-panel{
+      display:grid;gap:14px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(120px, auto);
+    }
+    .tile{
+      position:relative;overflow:hidden;border-radius:24px;padding:18px;
+      background:linear-gradient(180deg, rgba(14,29,47,.92), rgba(22,41,65,.84));
+      border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .tile h3,.tile h4{margin:0 0 6px;font-size:1rem}
+    .tile p{margin:0;color:var(--muted);font-size:.95rem}
+    .tile.big{grid-column:span 2;min-height:250px}
+    .heat-svg{position:absolute;right:-12px;bottom:-8px;width:58%;opacity:.9}
+    .badge-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .badge{
+      padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+      color:var(--secondary);font-size:.86rem;font-weight:700;
+    }
+
+    section{padding:28px 0 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(1.8rem, 4vw, 3rem);line-height:1;letter-spacing:-.04em;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:60ch}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12, 1fr);gap:16px;
+    }
+    .service-card{
+      grid-column:span 4;padding:22px;border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);box-shadow:var(--shadow);
+      transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .service-card:hover,.service-card:focus-within{transform:translateY(-4px);border-color:rgba(255,122,26,.45)}
+    .service-card .icon{
+      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;
+      background:linear-gradient(135deg, rgba(255,122,26,.18), rgba(86,211,155,.16));border:1px solid rgba(255,255,255,.1)
+    }
+    .service-card h3{margin:0 0 8px;font-size:1.1rem}
+    .service-card p{margin:0;color:var(--muted)}
+    .service-card.wide{grid-column:span 6}
+
+    .panel{
+      padding:22px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+
+    .hours-table{width:100%;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:18px}
+    .hours-table th,.hours-table td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+    .hours-table th{color:var(--secondary);font-size:.95rem}
+    .hours-table td{color:var(--muted)}
+    .hours-table tr:last-child td{border-bottom:none}
+    .note{margin-top:12px;color:var(--secondary);font-weight:700}
+
+    .review-box{
+      display:grid;place-items:center;text-align:center;min-height:180px;border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px dashed rgba(255,255,255,.18)
+    }
+    .review-box p{margin:0;font-size:1.08rem;color:var(--secondary)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .contact-list{display:grid;gap:12px;margin-top:8px}
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)
+    }
+    .contact-item strong{display:block;margin-bottom:4px}
+    .map-link{
+      display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;min-height:48px;border-radius:16px;
+      background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:800
+    }
+
+    footer{padding:28px 0 100px;color:var(--muted)}
+    .footer-inner{
+      width:var(--container);margin:0 auto;padding-top:18px;border-top:1px solid var(--line);
+      display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:999;display:none;gap:10px;
+      padding:10px;border-radius:22px;background:rgba(10,18,30,.8);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+    .mobile-bar a{
+      flex:1;min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800
+    }
+    .mobile-bar a:first-child{background:var(--accent);color:#1d1206}
+    .mobile-bar a:last-child{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+
+    .reveal{opacity:0;transform:translateY(18px);animation:rise .7s ease forwards}
+    .reveal.d2{animation-delay:.08s}
+    .reveal.d3{animation-delay:.16s}
+    .reveal.d4{animation-delay:.24s}
+    @keyframes rise{to{opacity:1;transform:none}}
+
+    @media (max-width: 980px){
+      .hero-grid,.contact-grid{grid-template-columns:1fr}
+      .service-card,.service-card.wide{grid-column:span 6}
+    }
+    @media (max-width: 760px){
+      .demo-banner{top:auto;bottom:84px}
+      .burger{display:flex}
+      .nav{
+        position:absolute;left:16px;right:16px;top:calc(100% + 10px);opacity:0;pointer-events:none;transform:translateY(-8px);
+        transition:opacity .25s ease, transform .25s ease;
+      }
+      .nav-menu{
+        flex-direction:column;align-items:stretch;padding:12px;border-radius:24px;
+        background:rgba(10,18,30,.92);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow)
+      }
+      .nav-menu a{padding:14px 16px}
+      #nav-toggle:checked ~ .nav{opacity:1;pointer-events:auto;transform:none}
+      #nav-toggle:checked + label.burger span{background:transparent}
+      #nav-toggle:checked + label.burger span::before{top:0;transform:rotate(45deg)}
+      #nav-toggle:checked + label.burger span::after{top:0;transform:rotate(-45deg)}
+      .hero{min-height:auto;padding-top:100px}
+      .hero-panel{grid-template-columns:1fr}
+      .tile.big{grid-column:span 1;min-height:220px}
+      .bento{grid-template-columns:1fr 1fr}
+      .service-card,.service-card.wide{grid-column:span 2}
+      .mobile-bar{display:flex}
+      footer{padding-bottom:110px}
+    }
+    @media (max-width: 520px){
+      .bento{grid-template-columns:1fr}
+      .service-card,.service-card.wide{grid-column:span 1}
+      .header-inner{min-height:72px}
+      .section-head{align-items:flex-start;flex-direction:column}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Idraulico CVC (agence de Lyon)",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "8 avenue des Frères Lumière",
+      "postalCode": "69008",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": ""
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner" aria-label="Bandeau de démonstration">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#accueil" class="brand" aria-label="Aller à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2C8.5 6 6 8.8 6 12a6 6 0 1012 0c0-3.2-2.5-6-6-10z" fill="#FF7A1A"/>
+            <path d="M12 9c-1.7 2-2.6 3.3-2.6 4.7a2.6 2.6 0 005.2 0C14.6 12.3 13.7 11 12 9z" fill="#56D39B"/>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <strong>Idraulico CVC</strong>
+          <span>Agence de Lyon</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-hidden="true" />
+      <label for="nav-toggle" class="burger" aria-label="Ouvrir le menu">
+        <span></span>
+      </label>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Chauffagiste à Lyon 8e • Monplaisir</span>
+          <h1>Votre chauffage entre de bonnes mains.</h1>
+          <p>Nous accompagnons les particuliers et les professionnels du quartier Monplaisir et de Lyon pour l'installation, l'entretien et le dépannage de leurs équipements de chauffage et de confort thermique.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:">Appeler</a>
+          </div>
+          <div class="badge-list" aria-label="Informations rapides">
+            <span class="badge">Chaudière</span>
+            <span class="badge">Pompe à chaleur</span>
+            <span class="badge">Radiateurs</span>
+            <span class="badge">Entretien</span>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal d2" aria-label="Aperçu de nos prestations">
+          <div class="hero-panel">
+            <article class="tile big">
+              <h3>Confort thermique toute l'année</h3>
+              <p>Nous intervenons pour fiabiliser votre installation, améliorer le rendement de vos équipements et vous aider à retrouver une chaleur régulière dans chaque pièce.</p>
+              <svg class="heat-svg" viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration chauffage et circulation de chaleur">
+                <defs>
+                  <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#56D39B"/>
+                    <stop offset="1" stop-color="#FF7A1A"/>
+                  </linearGradient>
+                </defs>
+                <rect x="70" y="60" width="120" height="150" rx="26" fill="#E8F1FB" opacity="0.95"/>
+                <rect x="96" y="85" width="12" height="100" rx="6" fill="#123A63" opacity="0.3"/>
+                <rect x="120" y="85" width="12" height="100" rx="6" fill="#123A63" opacity="0.3"/>
+                <rect x="144" y="85" width="12" height="100" rx="6" fill="#123A63" opacity="0.3"/>
+                <path d="M190 132h80c34 0 50 20 50 48v12" stroke="url(#pipeGrad)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                <circle cx="324" cy="195" r="24" fill="#FF7A1A" opacity="0.9"/>
+                <path d="M315 188c8-18 18-18 18 0-8 5-8 14 0 19-18 0-18-9-18-19z" fill="#fff"/>
+                <path d="M255 66c8 12 8 24 0 36" stroke="#56D39B" stroke-width="8" stroke-linecap="round"/>
+                <path d="M285 50c10 16 10 32 0 48" stroke="#56D39B" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+                <path d="M315 36c12 20 12 40 0 60" stroke="#56D39B" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </article>
+            <article class="tile">
+              <h4>Dépannage</h4>
+              <p>Recherche de panne et remise en service de vos équipements.</p>
+            </article>
+            <article class="tile">
+              <h4>Entretien</h4>
+              <p>Suivi régulier pour préserver performance et sécurité.</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Nos services</h2>
+          <p>Nous prenons en charge les besoins les plus courants en chauffage et en confort thermique, à domicile comme pour les locaux professionnels.</p>
+        </div>
+
+        <div class="bento">
+          <article class="service-card wide reveal d2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 4h12v16H6z" stroke="#E8F1FB" stroke-width="1.7"/>
+                <path d="M9 8h6M9 12h6M9 16h3" stroke="#FF7A1A" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Installation de chaudières</h3>
+            <p>Nous installons des solutions adaptées à votre logement ou à votre activité, avec une attention particulière portée à la régulation, au confort et à la cohérence de l'ensemble de l'installation.</p>
+          </article>
+
+          <article class="service-card reveal d3">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="7" stroke="#E8F1FB" stroke-width="1.7"/>
+                <path d="M12 5v3M12 16v3M5 12h3M16 12h3" stroke="#56D39B" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Entretien annuel</h3>
+            <p>Nous vérifions le bon fonctionnement de vos appareils, leur état général et les réglages essentiels pour un usage serein au quotidien.</p>
+          </article>
+
+          <article class="service-card reveal d4">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3v10" stroke="#FF7A1A" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M12 13a4 4 0 100 8 4 4 0 000-8z" stroke="#E8F1FB" stroke-width="1.7"/>
+              </svg>
+            </div>
+            <h3>Dépannage chauffage</h3>
+            <p>Nous intervenons en cas de panne, de perte de pression, de bruit anormal, de radiateurs froids ou de production de chaleur irrégulière.</p>
+          </article>
+
+          <article class="service-card reveal d2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 10h16v8H4z" stroke="#E8F1FB" stroke-width="1.7"/>
+                <path d="M8 7h8" stroke="#56D39B" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Radiateurs et réseau</h3>
+            <p>Nous contrôlons les émetteurs, l'équilibrage du circuit et les points de diffusion de chaleur pour améliorer le confort dans chaque espace.</p>
+          </article>
+
+          <article class="service-card wide reveal d3">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 16c2.5-3 5-4.5 8-4.5S17.5 13 20 16" stroke="#E8F1FB" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M7 9c1.2-2 2.9-3 5-3s3.8 1 5 3" stroke="#FF7A1A" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Pompes à chaleur et régulation</h3>
+            <p>Nous vous accompagnons sur les équipements de confort thermique et leurs réglages pour un usage plus stable, plus souple et mieux adapté à votre rythme de vie.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Horaires</h2>
+          <p>Retrouvez ici nos heures d'accueil et d'intervention.</p>
+        </div>
+        <div class="panel reveal d2">
+          <table class="hours-table" aria-label="Horaires d'ouverture">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="note">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Avis clients</h2>
+          <p>Les retours de nos clients seront visibles ici.</p>
+        </div>
+        <div class="review-box reveal d2" aria-live="polite">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Contact</h2>
+          <p>Nous vous accueillons à Lyon 8e, à proximité de l'avenue des Frères Lumière et du quartier Monplaisir.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel reveal d2">
+            <div class="contact-list">
+              <div class="contact-item">
+                <span aria-hidden="true">📍</span>
+                <div>
+                  <strong>Adresse</strong>
+                  <span>8 avenue des Frères Lumière, 69008 Lyon</span>
+                </div>
+              </div>
+              <a class="contact-item" href="tel:" aria-label="Appeler Idraulico CVC">
+                <span aria-hidden="true">📞</span>
+                <div>
+                  <strong>Téléphone</strong>
+                  <span>Téléphone à compléter</span>
+                </div>
+              </a>
+              <div class="contact-item">
+                <span aria-hidden="true">🚇</span>
+                <div>
+                  <strong>Plan d'accès</strong>
+                  <span>Accès pratique depuis le secteur Monplaisir. À proximité de l'avenue des Frères Lumière, avec les transports en commun lyonnais du quartier et les repères commerçants de Lyon 8e.</span>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=8+avenue+des+Fr%C3%A8res+Lumi%C3%A8re%2C+69008+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="panel reveal d3" aria-label="Illustration de localisation et d'intervention">
+            <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration d'une carte de quartier avec point de localisation">
+              <defs>
+                <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#132033"/>
+                  <stop offset="1" stop-color="#1A2B43"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="640" height="420" rx="28" fill="url(#mapBg)"/>
+              <path d="M50 95h540M70 195h500M50 305h540" stroke="rgba(255,255,255,.08)" stroke-width="18" stroke-linecap="round"/>
+              <path d="M165 40v340M320 40v340M480 40v340" stroke="rgba(255,255,255,.06)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M120 120c40 30 80 44 120 44 46 0 82-10 118-38 38-29 73-43 118-43 31 0 61 7 94 23" stroke="#56D39B" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/>
+              <path d="M424 182c0 43-54 94-54 94s-54-51-54-94a54 54 0 11108 0z" fill="#FF7A1A"/>
+              <circle cx="370" cy="182" r="20" fill="#fff" opacity=".95"/>
+              <rect x="86" y="332" width="208" height="34" rx="17" fill="rgba(255,255,255,.08)"/>
+              <rect x="304" y="332" width="144" height="34" rx="17" fill="rgba(255,255,255,.08)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>Idraulico CVC (agence de Lyon) • 8 avenue des Frères Lumière, 69008 Lyon</div>
+      <div>© Idraulico CVC</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=8+avenue+des+Fr%C3%A8res+Lumi%C3%A8re%2C+69008+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=idraulico-cvc-agence-de-lyon-69008" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
