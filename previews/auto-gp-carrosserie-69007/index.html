@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO GP CARROSSERIE | Carrosserie automobile à Lyon</title>
+  <meta name="description" content="AUTO GP CARROSSERIE, garage auto et carrosserie à Lyon 7e. Réparation de carrosserie, peinture automobile, remise en état et accompagnement pour vos travaux de carrosserie à Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2b;
+      --surface-2: #18243a;
+      --text: #f5f7fb;
+      --muted: #b8c2d6;
+      --line: rgba(255,255,255,0.10);
+      --primary: #0f2747;
+      --secondary: #d8e1ee;
+      --accent: #ff6a00;
+      --accent-2: #ff8c3a;
+      --success: #93e5ab;
+      --shadow: 0 20px 60px rgba(0,0,0,0.28);
+      --radius: 24px;
+      --radius-lg: 32px;
+      --header-h: 76px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,106,0,0.16), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(76,121,255,0.14), transparent 28%),
+        linear-gradient(180deg, #0a101c 0%, #0d1523 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 88px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--secondary);
+      font-size: 0.92rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,106,0,0.14);
+    }
+    .section-title {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      margin: 18px 0 14px;
+      letter-spacing: -0.03em;
+    }
+    .section-text {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 1.04rem;
+    }
+
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: #1b1409;
+      background: linear-gradient(90deg, #ffd7b8, #ffe8d5);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 41px;
+      z-index: 90;
+      padding: 14px 0;
+      background: rgba(8, 13, 24, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 48px;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 34px rgba(255,106,0,0.28);
+      color: white;
+      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .brand-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .burger {
+      display: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: #fff;
+      position: relative;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      content: "";
+    }
+    .burger span::before { position: absolute; top: -7px; }
+    .burger span::after { position: absolute; top: 7px; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-menu a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+      background: rgba(255,255,255,0.08);
+      outline: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: clip;
+      padding: 72px 0 48px;
+      min-height: calc(100vh - 140px);
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.28'%3E%3Cpath d='M0 680C173 605 324 578 454 596C596 615 690 689 836 692C965 695 1051 634 1175 613C1306 591 1437 611 1600 682' stroke='%23ffffff' stroke-opacity='0.16' stroke-width='2'/%3E%3Cpath d='M0 730C162 655 298 635 424 653C565 673 680 760 834 760C982 760 1071 682 1197 663C1327 644 1453 665 1600 725' stroke='%23ff6a00' stroke-opacity='0.22' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      margin: 18px 0 18px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(3rem, 9vw, 6.3rem);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+      max-width: 10ch;
+    }
+    .hero-copy p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: clamp(1rem, 2vw, 1.14rem);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn {
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 18px 34px rgba(255,106,0,0.26);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .btn:hover,
+    .btn:focus-visible,
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible { box-shadow: 0 24px 40px rgba(255,106,0,0.34); }
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible { background: rgba(255,255,255,0.11); }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .mini-card {
+      border-radius: 22px;
+      background: rgba(10,16,28,0.54);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 18px;
+      min-height: 140px;
+    }
+    .mini-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,106,0,0.18), rgba(255,255,255,0.07));
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover,
+    .card:focus-within {
+      border-color: rgba(255,106,0,0.34);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.34);
+    }
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.2rem;
+    }
+    .card p { margin: 0; color: var(--muted); }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+
+    .hours-wrap,
+    .review-box,
+    .contact-grid > * {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hours-wrap { padding: 18px; overflow: hidden; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 16px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    th { color: var(--secondary); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .hours-note {
+      margin: 14px 4px 4px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .review-box {
+      padding: 28px;
+      text-align: center;
+      color: var(--secondary);
+      font-size: 1.08rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .contact-card,
+    .map-card { padding: 24px; }
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .contact-list li {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .contact-list strong { display: block; margin-bottom: 2px; }
+    .contact-list a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .map-link {
+      display: inline-flex;
+      margin-top: 18px;
+      min-height: 48px;
+      align-items: center;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    footer {
+      padding: 26px 0 100px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 95;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(8,13,24,0.88);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .mobile-bar a {
+      min-height: 52px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .mobile-bar a:first-child {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+    .mobile-bar a:last-child {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--text);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.8s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    .delay-4 { animation-delay: 0.32s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .hero-copy h1 { max-width: none; }
+    }
+
+    @media (max-width: 760px) {
+      .site-header { top: 41px; }
+      .burger { display: inline-flex; }
+      .nav-menu {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: calc(100% + 10px);
+        display: grid;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 24px;
+        background: rgba(8,13,24,0.96);
+        border: 1px solid rgba(255,255,255,0.10);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.25s ease;
+      }
+      .nav-menu a {
+        background: rgba(255,255,255,0.05);
+        min-height: 48px;
+      }
+      .nav-toggle:checked ~ .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .nav-toggle:checked + .burger span { background: transparent; }
+      .nav-toggle:checked + .burger span::before { transform: translateY(7px) rotate(45deg); }
+      .nav-toggle:checked + .burger span::after { transform: translateY(-7px) rotate(-45deg); }
+      .hero { min-height: auto; padding-top: 42px; }
+      .hero-panel { padding: 18px; }
+      .hero-card-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 72px 0; }
+      .mobile-bar { display: grid; }
+      footer { padding-bottom: 112px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(var(--container), calc(100% - 20px)); }
+      .hero-card-grid { grid-template-columns: 1fr; }
+      .brand-text span { display: none; }
+      th, td { padding: 14px 10px; font-size: 0.96rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoBodyShop",
+    "name": "AUTO GP CARROSSERIE",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "90 Rue du Repos",
+      "postalCode": "69007",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="AUTO GP CARROSSERIE - Retour à l'accueil">
+        <div class="brand-mark" aria-hidden="true">GP</div>
+        <div class="brand-text">
+          <strong>AUTO GP CARROSSERIE</strong>
+          <span>Carrosserie automobile · Lyon 7e</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Ouvrir le menu">
+          <span></span>
+        </label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Carrosserie automobile à Lyon 7e</span>
+          <h1>AUTO GP CARROSSERIE</h1>
+          <p>Nous redonnons à votre véhicule une ligne nette, une finition soignée et un résultat propre, à deux pas du 7e arrondissement de Lyon. Pour un choc, une rayure, une peinture ou une remise en état, nous vous accueillons avec sérieux et clarté.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:" aria-label="Appeler AUTO GP CARROSSERIE">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal delay-1" aria-label="Prestations de carrosserie">
+          <div class="hero-card-grid">
+            <div class="mini-card">
+              <div class="icon-wrap" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 15L7 8H17L20 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15H21V18C21 18.5523 20.5523 19 20 19H19C18.4477 19 18 18.5523 18 18V17H6V18C6 18.5523 5.55228 19 5 19H4C3.44772 19 3 18.5523 3 18V15Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="15.5" r="1" fill="white"/><circle cx="16.5" cy="15.5" r="1" fill="white"/></svg>
+              </div>
+              <strong>Carrosserie</strong>
+              <span>Redressage, réparation et finitions propres.</span>
+            </div>
+            <div class="mini-card">
+              <div class="icon-wrap" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 5L19 10L10 19H5V14L14 5Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5L17.5 11.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <strong>Peinture auto</strong>
+              <span>Teintes ajustées et rendu homogène.</span>
+            </div>
+            <div class="mini-card">
+              <div class="icon-wrap" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V12L18 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.8"/></svg>
+              </div>
+              <strong>Intervention soignée</strong>
+              <span>Travaux suivis avec attention du début à la fin.</span>
+            </div>
+            <div class="mini-card">
+              <div class="icon-wrap" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7L9 18L4 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <strong>Accueil direct</strong>
+              <span>Adresse facile d'accès dans Lyon 7e.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <span class="eyebrow reveal">Nos services</span>
+        <h2 class="section-title reveal delay-1">Des prestations de carrosserie pour l'entretien visuel et la remise en état</h2>
+        <p class="section-text reveal delay-2">Nous intervenons sur les éléments de carrosserie et les finitions esthétiques pour vous rendre un véhicule propre, aligné et soigné.</p>
+
+        <div class="bento">
+          <article class="card span-7 reveal delay-1">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 15L7 8H17L20 15" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15H21V18C21 18.5523 20.5523 19 20 19H19C18.4477 19 18 18.5523 18 18V17H6V18C6 18.5523 5.55228 19 5 19H4C3.44772 19 3 18.5523 3 18V15Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Réparation de carrosserie</h3>
+            <p>Nous prenons en charge les éléments abîmés de la carrosserie après choc léger ou impact, avec une remise en forme soignée des surfaces.</p>
+          </article>
+
+          <article class="card span-5 reveal delay-2">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 5L19 10L10 19H5V14L14 5Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5L17.5 11.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Peinture automobile</h3>
+            <p>Nous réalisons les travaux de peinture sur les zones concernées pour retrouver une teinte homogène et une finition nette.</p>
+          </article>
+
+          <article class="card span-4 reveal delay-2">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 14C7 11.2386 9.23858 9 12 9C14.7614 9 17 11.2386 17 14" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M12 9V5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M5 19H19" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Débosselage et correction</h3>
+            <p>Nous corrigeons les déformations et marques visibles pour retrouver des lignes plus nettes.</p>
+          </article>
+
+          <article class="card span-4 reveal delay-3">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5L19 12L12 19" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Remplacement d'éléments</h3>
+            <p>Pare-chocs, aile, porte ou autres pièces de carrosserie selon l'état du véhicule et les besoins de la remise en état.</p>
+          </article>
+
+          <article class="card span-4 reveal delay-4">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M8 7H17V16" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Finitions esthétiques</h3>
+            <p>Nous apportons les ajustements de finition pour un rendu propre et cohérent sur l'ensemble de la zone traitée.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires">
+      <div class="container">
+        <span class="eyebrow reveal">Horaires</span>
+        <h2 class="section-title reveal delay-1">Nous vous accueillons à l'atelier</h2>
+        <div class="hours-wrap reveal delay-2">
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <p class="hours-note">Horaires à compléter</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis">
+      <div class="container">
+        <span class="eyebrow reveal">Avis clients</span>
+        <h2 class="section-title reveal delay-1">Ce que nos clients liront ici</h2>
+        <div class="review-box reveal delay-2">Vos meilleurs avis Google s'afficheront ici</div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <span class="eyebrow reveal">Contact</span>
+        <h2 class="section-title reveal delay-1">Nous trouver à Lyon</h2>
+        <p class="section-text reveal delay-2">Nous vous recevons au 90 Rue du Repos, dans le 7e arrondissement de Lyon. Pour un passage à l'atelier ou une demande d'information, retrouvez ici l'essentiel pour venir facilement.</p>
+
+        <div class="contact-grid">
+          <section class="contact-card reveal delay-2" aria-labelledby="coordonnees-title">
+            <h3 id="coordonnees-title">Coordonnées</h3>
+            <ul class="contact-list">
+              <li>
+                <div class="icon-wrap" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C16 16.8 18 13.5 18 10.5C18 7.18629 15.3137 4.5 12 4.5C8.68629 4.5 6 7.18629 6 10.5C6 13.5 8 16.8 12 21Z" stroke="white" stroke-width="1.8"/><circle cx="12" cy="10.5" r="2.5" stroke="white" stroke-width="1.8"/></svg>
+                </div>
+                <div>
+                  <strong>Adresse</strong>
+                  <span>90 Rue du Repos, 69007 Lyon</span>
+                </div>
+              </li>
+              <li>
+                <div class="icon-wrap" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 6.5C5 14 10 19 17.5 19L19 16C17.8 15.6 16.6 15 15.7 14.2L13.5 15C11.7 14 10 12.3 9 10.5L9.8 8.3C9 7.4 8.4 6.2 8 5L5 6.5Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <strong>Téléphone</strong>
+                  <a href="tel:" aria-label="Appeler AUTO GP CARROSSERIE">Téléphone à compléter</a>
+                </div>
+              </li>
+              <li>
+                <div class="icon-wrap" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7H20" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M7 3V7" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M17 3V7" stroke="white" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="5" width="16" height="15" rx="2" stroke="white" stroke-width="1.8"/></svg>
+                </div>
+                <div>
+                  <strong>Accueil</strong>
+                  <span>Horaires à compléter</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="map-card reveal delay-3" aria-labelledby="acces-title">
+            <h3 id="acces-title">Plan d'accès</h3>
+            <p>Depuis le 7e arrondissement, l'atelier est accessible par les axes de proximité du secteur. En transports en commun lyonnais, les stations de métro et tram du quartier Jean Macé ainsi que les lignes de bus du secteur permettent de rejoindre facilement la zone selon votre point de départ. Repère utile : Rue du Repos, à Lyon 7e.</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=90+Rue+du+Repos%2C+69007+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>AUTO GP CARROSSERIE · 90 Rue du Repos, 69007 Lyon</div>
+      <div>© AUTO GP CARROSSERIE</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:" aria-label="Appeler AUTO GP CARROSSERIE">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=90+Rue+du+Repos%2C+69007+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=auto-gp-carrosserie-69007" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
