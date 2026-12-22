@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONSIEUR IDIR FERDJIOUI | Déménageur à Lyon</title>
+  <meta name="description" content="MONSIEUR IDIR FERDJIOUI, déménageur à Lyon 6e, vous accompagne pour vos déménagements, transports et manutentions à Lyon et ses alentours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f4ef;
+      --surface:rgba(255,255,255,0.72);
+      --surface-solid:#ffffff;
+      --text:#162033;
+      --muted:#5b667a;
+      --primary:#1d3557;
+      --secondary:#d9cbb8;
+      --accent:#ff7a1a;
+      --border:rgba(22,32,51,0.10);
+      --shadow:0 12px 40px rgba(19,33,56,0.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --header-h:78px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,122,26,0.10), transparent 30%),
+        radial-gradient(circle at 90% 10%, rgba(29,53,87,0.08), transparent 28%),
+        linear-gradient(180deg, #fbfaf7 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,label{font:inherit}
+    .container{width:min(1160px,calc(100% - 32px));margin-inline:auto}
+    .demo-bar{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      padding:8px 12px;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      background:#111827;
+      color:#fff;
+    }
+
+    .site-header{
+      position:sticky;top:37px;z-index:50;
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      background:rgba(246,244,239,0.70);
+      border-bottom:1px solid rgba(22,32,51,0.08);
+    }
+    .header-inner{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),#294b7a);
+      display:grid;place-items:center;box-shadow:var(--shadow);color:#fff;font-weight:800;
+      flex:0 0 auto;
+    }
+    .brand-text{min-width:0}
+    .brand-text strong{
+      display:block;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.1;
+    }
+    .brand-text span{display:block;color:var(--muted);font-size:.9rem}
+
+    #nav-toggle{position:absolute;opacity:0;pointer-events:none}
+    .burger{
+      display:none;
+      width:48px;height:48px;border-radius:14px;border:1px solid var(--border);
+      background:rgba(255,255,255,0.7);align-items:center;justify-content:center;cursor:pointer;
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:'';display:block;width:20px;height:2px;background:var(--text);border-radius:2px;position:relative;transition:.3s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .nav-menu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nav-menu a{
+      min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:999px;color:var(--muted);
+    }
+    .nav-menu a:hover,.nav-menu a:focus-visible{background:rgba(29,53,87,0.07);color:var(--primary);outline:none}
+
+    .hero{
+      position:relative;overflow:hidden;
+      padding:56px 0 36px;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:stretch;
+      min-height:calc(100vh - 140px);
+    }
+    .hero-copy,.hero-card,.bento-card,.hours-card,.reviews-card,.contact-card{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.55);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border-radius:var(--radius-xl);
+    }
+    .hero-copy{
+      padding:clamp(28px,5vw,56px);
+      display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+    }
+    .hero-copy::after{
+      content:'';position:absolute;inset:auto -60px -60px auto;width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,122,26,0.20), transparent 70%);
+      pointer-events:none;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+      padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.8);border:1px solid var(--border);
+      color:var(--primary);font-weight:600;font-size:.95rem;
+    }
+    h1{
+      margin:18px 0 14px;
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.5rem,7vw,5.2rem);
+      line-height:.95;letter-spacing:-.04em;
+    }
+    .hero-copy p{
+      margin:0;max-width:58ch;color:var(--muted);font-size:clamp(1rem,1.4vw,1.15rem)
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{
+      min-height:50px;padding:0 18px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
+      font-weight:700;transition:transform .25s ease, box-shadow .25s ease, background .25s ease;border:1px solid transparent;
+    }
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(255,122,26,0.28)}
+    .btn-secondary{background:#fff;color:var(--primary);border-color:var(--border)}
+
+    .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+    .point{
+      background:rgba(255,255,255,0.74);border:1px solid var(--border);border-radius:18px;padding:14px;
+    }
+    .point strong{display:block;font-size:1rem}
+    .point span{display:block;color:var(--muted);font-size:.92rem}
+
+    .hero-card{padding:20px;display:grid;align-items:end;overflow:hidden;position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.78), rgba(217,203,184,0.46));}
+    .hero-visual{
+      aspect-ratio:4/5;border-radius:24px;padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.45));
+      border:1px solid rgba(255,255,255,0.7);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .hero-note{
+      position:absolute;left:22px;right:22px;bottom:22px;
+      background:rgba(255,255,255,0.82);border:1px solid var(--border);border-radius:22px;padding:14px 16px;
+    }
+    .hero-note strong{display:block;font-size:1rem}
+    .hero-note span{display:block;color:var(--muted);font-size:.95rem}
+
+    section{padding:24px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;letter-spacing:-.03em
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:62ch}
+
+    .bento-grid{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:18px;
+    }
+    .bento-card{
+      padding:24px;position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .bento-card:hover,.bento-card:focus-within{transform:translateY(-4px)}
+    .bento-card::before{
+      content:'';position:absolute;inset:auto -30px -30px auto;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle, rgba(29,53,87,0.10), transparent 70%);
+    }
+    .bento-card .icon{
+      width:52px;height:52px;border-radius:16px;background:rgba(29,53,87,0.08);display:grid;place-items:center;color:var(--primary);margin-bottom:16px
+    }
+    .bento-card h3{margin:0 0 8px;font-size:1.15rem}
+    .bento-card p{margin:0;color:var(--muted)}
+    .span-4{grid-column:span 4}
+    .span-6{grid-column:span 6}
+
+    .hours-card,.reviews-card,.contact-card{padding:24px}
+    .hours-table{width:100%;border-collapse:collapse;margin-top:8px;background:rgba(255,255,255,0.55);border-radius:18px;overflow:hidden}
+    .hours-table th,.hours-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border)}
+    .hours-table tr:last-child td{border-bottom:none}
+    .hours-table th{width:40%;color:var(--primary)}
+    .muted{color:var(--muted)}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .review-placeholder{
+      min-height:180px;border-radius:22px;border:1px dashed rgba(29,53,87,0.22);display:grid;place-items:center;text-align:center;padding:22px;background:rgba(255,255,255,0.45);color:var(--muted)
+    }
+
+    .contact-list{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,0.6);border:1px solid var(--border)
+    }
+    .contact-item strong{display:block}
+    .contact-item a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+
+    .footer{
+      padding:28px 0 110px;color:var(--muted)
+    }
+    .footer-inner{
+      border-top:1px solid rgba(22,32,51,0.08);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+      display:none;gap:12px;padding:10px;background:rgba(255,255,255,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,0.7);border-radius:22px;box-shadow:var(--shadow)
+    }
+    .mobile-bar a{
+      flex:1;min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700
+    }
+    .mobile-bar .call{background:var(--primary);color:#fff}
+    .mobile-bar .route{background:var(--accent);color:#fff}
+
+    .reveal{animation:fadeUp .8s ease both}
+    .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+    }
+
+    @media (max-width: 960px){
+      .hero-grid,.two-col{grid-template-columns:1fr}
+      .hero-grid{min-height:auto}
+      .span-4,.span-6{grid-column:span 6}
+    }
+
+    @media (max-width: 760px){
+      .site-header{top:37px}
+      .burger{display:flex}
+      .nav-menu{
+        position:absolute;top:calc(100% + 10px);left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;padding:12px;
+        background:rgba(255,255,255,0.94);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow)
+      }
+      .nav-menu a{border-radius:14px}
+      #nav-toggle:checked ~ .nav-menu{display:flex}
+      #nav-toggle:checked + label.burger span{background:transparent}
+      #nav-toggle:checked + label.burger span::before{transform:translateY(6px) rotate(45deg)}
+      #nav-toggle:checked + label.burger span::after{transform:translateY(-6px) rotate(-45deg)}
+      .hero{padding-top:24px}
+      .hero-points{grid-template-columns:1fr}
+      .bento-grid{grid-template-columns:1fr}
+      .span-4,.span-6{grid-column:auto}
+      .mobile-bar{display:flex}
+      .footer{padding-bottom:108px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "MONSIEUR IDIR FERDJIOUI",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12 Rue Ney",
+      "postalCode": "69006",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": ""
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+        <div class="brand-mark" aria-hidden="true">IF</div>
+        <div class="brand-text">
+          <strong>MONSIEUR IDIR FERDJIOUI</strong>
+          <span>Déménageur à Lyon 6e</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" aria-hidden="true" />
+        <label for="nav-toggle" class="burger" aria-label="Ouvrir le menu">
+          <span></span>
+        </label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">📍 Rue Ney • secteur Brotteaux</div>
+          <h1>Nous déplaçons vos projets en toute sérénité.</h1>
+          <p>Depuis Lyon 6e, nous accompagnons particuliers et professionnels pour leurs déménagements, transports et manutentions avec une organisation claire, une présence attentive et un service adapté à chaque besoin.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:" aria-label="Appeler MONSIEUR IDIR FERDJIOUI">Appeler</a>
+          </div>
+          <div class="hero-points">
+            <div class="point reveal delay-1">
+              <strong>Lyon et alentours</strong>
+              <span>Interventions au départ du 6e arrondissement.</span>
+            </div>
+            <div class="point reveal delay-2">
+              <strong>Particuliers &amp; pros</strong>
+              <span>Logements, bureaux, caves et petits volumes.</span>
+            </div>
+            <div class="point reveal delay-3">
+              <strong>Manutention soignée</strong>
+              <span>Objets encombrants, chargement et déchargement.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-2" aria-hidden="true">
+          <div class="hero-visual">
+            <svg viewBox="0 0 520 640" role="img" aria-label="Illustration d'un camion de déménagement et de cartons" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#1d3557"/>
+                  <stop offset="100%" stop-color="#294b7a"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ff7a1a"/>
+                  <stop offset="100%" stop-color="#ff9b52"/>
+                </linearGradient>
+              </defs>
+              <rect x="40" y="80" width="440" height="480" rx="36" fill="#f6f4ef"/>
+              <circle cx="398" cy="142" r="52" fill="#fff1e6"/>
+              <rect x="86" y="190" width="220" height="138" rx="20" fill="url(#g1)"/>
+              <rect x="304" y="218" width="96" height="110" rx="18" fill="#d9cbb8"/>
+              <rect x="112" y="216" width="90" height="48" rx="12" fill="#ffffff" opacity="0.92"/>
+              <rect x="214" y="216" width="66" height="48" rx="12" fill="#ffffff" opacity="0.22"/>
+              <rect x="312" y="236" width="54" height="42" rx="10" fill="#ffffff" opacity="0.35"/>
+              <circle cx="156" cy="348" r="34" fill="#162033"/>
+              <circle cx="346" cy="348" r="34" fill="#162033"/>
+              <circle cx="156" cy="348" r="15" fill="#d9cbb8"/>
+              <circle cx="346" cy="348" r="15" fill="#d9cbb8"/>
+              <rect x="124" y="392" width="90" height="90" rx="18" fill="#e3d5c3"/>
+              <rect x="228" y="370" width="118" height="118" rx="20" fill="#f0e7da"/>
+              <rect x="190" y="500" width="146" height="18" rx="9" fill="url(#g2)"/>
+              <path d="M167 425h18M158 434h36" stroke="#b3875a" stroke-width="6" stroke-linecap="round"/>
+              <path d="M285 404h24M273 416h48" stroke="#c89b6d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M86 167c41-36 79-53 143-57" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="hero-note">
+            <strong>Un accompagnement simple, du premier carton au dernier trajet</strong>
+            <span>Nous préparons chaque intervention avec méthode pour avancer à votre rythme.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+          </div>
+          <p>Nous prenons en charge les besoins courants d'un déménagement local, d'un transfert professionnel ou d'une manutention ponctuelle.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-6 reveal delay-1">
+            <div class="icon" aria-hidden="true">🚚</div>
+            <h3>Déménagement de particuliers</h3>
+            <p>Nous intervenons pour le transfert d'appartements, maisons, studios et résidences, avec une organisation pensée pour faciliter chaque étape.</p>
+          </article>
+
+          <article class="bento-card span-6 reveal delay-2">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <h3>Transfert de bureaux</h3>
+            <p>Nous accompagnons les professionnels pour déplacer mobilier, archives, postes de travail et équipements dans le respect de votre activité.</p>
+          </article>
+
+          <article class="bento-card span-4 reveal delay-1">
+            <div class="icon" aria-hidden="true">📦</div>
+            <h3>Chargement et déchargement</h3>
+            <p>Nous prenons en charge la manutention de vos cartons, meubles et objets encombrants au départ comme à l'arrivée.</p>
+          </article>
+
+          <article class="bento-card span-4 reveal delay-2">
+            <div class="icon" aria-hidden="true">🪑</div>
+            <h3>Mobilier volumineux</h3>
+            <p>Canapés, armoires, électroménager ou mobilier lourd : nous adaptons la manipulation aux contraintes d'accès et d'étage.</p>
+          </article>
+
+          <article class="bento-card span-4 reveal delay-3">
+            <div class="icon" aria-hidden="true">📍</div>
+            <h3>Interventions à Lyon et alentours</h3>
+            <p>Nous opérons au départ de Lyon 6e vers les autres arrondissements, la métropole lyonnaise et les communes proches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container two-col">
+        <div class="hours-card reveal">
+          <div class="section-head" style="margin-bottom:10px">
+            <div>
+              <h2>Horaires</h2>
+            </div>
+          </div>
+          <table class="hours-table" aria-label="Horaires d'ouverture">
+            <tbody>
+              <tr><th>Lundi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mardi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mercredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Jeudi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Vendredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Samedi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Dimanche</th><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reviews-card reveal delay-1" id="avis">
+          <div class="section-head" style="margin-bottom:10px">
+            <div>
+              <h2>Avis clients</h2>
+            </div>
+          </div>
+          <div class="review-placeholder">Vos meilleurs avis Google s'afficheront ici</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="section-head">
+            <div>
+              <h2>Contact</h2>
+            </div>
+            <p>Nous restons à votre écoute pour préparer votre déménagement et vous orienter selon votre adresse de départ, le volume à transporter et les accès sur place.</p>
+          </div>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <div aria-hidden="true">📍</div>
+              <div>
+                <strong>Adresse</strong>
+                <span>12 Rue Ney, 69006 Lyon</span><br />
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=12+Rue+Ney,+69006+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div aria-hidden="true">📞</div>
+              <div>
+                <strong>Téléphone</strong>
+                <a href="tel:" aria-label="Appeler MONSIEUR IDIR FERDJIOUI">Téléphone à compléter</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div aria-hidden="true">🚇</div>
+              <div>
+                <strong>Accès</strong>
+                <span>Nous sommes situés rue Ney, dans le secteur des Brotteaux à Lyon 6e. À proximité, vous retrouvez notamment la gare Part-Dieu, le quartier des Brotteaux et des lignes TCL accessibles selon votre point de départ, avec les stations Brotteaux et Masséna dans le secteur.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MONSIEUR IDIR FERDJIOUI</strong><br />
+        12 Rue Ney, 69006 Lyon
+      </div>
+      <div>© 2026 MONSIEUR IDIR FERDJIOUI</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a class="call" href="tel:" aria-label="Appeler">Appeler</a>
+    <a class="route" href="https://www.google.com/maps/search/?api=1&amp;query=12+Rue+Ney,+69006+Lyon" target="_blank" rel="noopener" aria-label="Itinéraire">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=monsieur-idir-ferdjioui-69006" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
