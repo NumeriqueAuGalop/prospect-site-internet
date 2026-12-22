@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LGA Minceur et Bien Etre | Institut de beauté à Lyon</title>
+  <meta name="description" content="LGA Minceur et Bien Etre, institut de beauté et bien-être à Lyon 2, rue Ferrandière. Soins minceur, détente et accompagnement beauté au cœur de la Presqu'île.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f4f1;
+      --surface:#fffaf7;
+      --text:#231b1d;
+      --muted:#6c5b60;
+      --primary:#7d5a63;
+      --secondary:#d9c2b2;
+      --accent:#0f766e;
+      --line:rgba(35,27,29,.09);
+      --shadow:0 10px 30px rgba(79,51,59,.10);
+      --radius:24px;
+      --radius-lg:34px;
+      --header-h:78px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(217,194,178,.45), transparent 32%),
+        radial-gradient(circle at top right, rgba(15,118,110,.08), transparent 28%),
+        linear-gradient(180deg, #fcf8f5 0%, #f8f4f1 45%, #f5efeb 100%);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    .container{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+    .demo-banner{
+      position:fixed;top:10px;right:10px;z-index:1000;
+      background:rgba(35,27,29,.78);color:#fff;
+      padding:8px 12px;border-radius:999px;font-size:12px;
+      letter-spacing:.02em;backdrop-filter:blur(10px);
+    }
+
+    .site-header{
+      position:sticky;top:0;z-index:100;
+      backdrop-filter:blur(16px);
+      background:rgba(255,250,247,.72);
+      border-bottom:1px solid rgba(255,255,255,.45);
+    }
+    .header-inner{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-height:44px;
+      font-weight:800;letter-spacing:.01em;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;flex:0 0 auto;
+      background:linear-gradient(135deg,var(--primary),#9d7680 60%,var(--secondary));
+      box-shadow:var(--shadow);
+      display:grid;place-items:center;color:#fff;font-weight:700;
+    }
+    .brand small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+
+    #nav-toggle{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+    .burger{
+      display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+      width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+      background:rgba(255,255,255,.7);padding:0 12px;cursor:pointer;
+    }
+    .burger span{height:2px;background:var(--text);border-radius:999px;transition:.3s ease}
+
+    .nav-menu{
+      position:absolute;left:16px;right:16px;top:calc(var(--header-h) - 2px);
+      display:grid;gap:10px;padding:14px;border-radius:22px;
+      background:rgba(255,250,247,.95);backdrop-filter:blur(16px);
+      border:1px solid var(--line);box-shadow:var(--shadow);
+      transform-origin:top;transform:scaleY(.9);opacity:0;pointer-events:none;
+      transition:.28s ease;
+    }
+    .nav-menu a{
+      min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:14px;
+      font-weight:700;color:var(--text);
+    }
+    .nav-menu a:hover,.nav-menu a:focus-visible{background:#fff}
+    #nav-toggle:checked ~ .nav-menu{opacity:1;pointer-events:auto;transform:scaleY(1)}
+    #nav-toggle:checked + .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    #nav-toggle:checked + .burger span:nth-child(2){opacity:0}
+    #nav-toggle:checked + .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    .hero{padding:34px 0 28px}
+    .hero-wrap{
+      position:relative;overflow:hidden;border-radius:calc(var(--radius-lg) + 6px);
+      min-height:min(92vh,860px);display:grid;align-items:end;
+      background:
+        linear-gradient(135deg, rgba(125,90,99,.92), rgba(125,90,99,.74) 38%, rgba(15,118,110,.60) 100%),
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.22), transparent 22%),
+        linear-gradient(180deg, #b8928e 0%, #8b6570 100%);
+      box-shadow:var(--shadow);
+      isolation:isolate;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1fr;gap:26px;padding:96px 22px 28px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      min-height:38px;padding:8px 14px;border-radius:999px;
+      color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+      font-size:.92rem;font-weight:700;backdrop-filter:blur(10px);
+    }
+    h1{
+      margin:14px 0 12px;font-family:"Cormorant Garamond",serif;font-size:clamp(3rem,10vw,6.2rem);
+      line-height:.92;letter-spacing:-.03em;color:#fff;font-weight:700;max-width:10ch;
+    }
+    .hero p{
+      margin:0;max-width:60ch;color:rgba(255,255,255,.92);font-size:clamp(1.02rem,2.4vw,1.18rem)
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{
+      min-height:52px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+      font-weight:800;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:#fff;color:var(--primary);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+    .btn-secondary{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+
+    .hero-card{
+      margin-top:8px;padding:18px;border-radius:28px;max-width:460px;
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);
+      color:#fff;
+    }
+    .hero-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+    .hero-points div{padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.10)}
+    .hero-art{
+      position:absolute;right:-40px;bottom:-20px;width:min(52vw,460px);opacity:.95;pointer-events:none;
+      filter:drop-shadow(0 16px 30px rgba(56,31,38,.18));
+    }
+
+    main section{padding:26px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,5vw,3.3rem);line-height:1;color:var(--text)
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:62ch}
+
+    .bento{
+      display:grid;grid-template-columns:1fr;gap:14px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,250,247,.92));
+      border:1px solid rgba(35,27,29,.07);
+      border-radius:var(--radius);
+      padding:20px;box-shadow:var(--shadow);
+      transition:transform .24s ease, box-shadow .24s ease;
+    }
+    .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 16px 36px rgba(79,51,59,.12)}
+    .card .icon{
+      width:52px;height:52px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(125,90,99,.12), rgba(15,118,110,.12));
+      color:var(--accent);margin-bottom:14px;
+    }
+    .card h3{margin:0 0 8px;font-size:1.08rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-box,.reviews-box,.contact-box{
+      background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,250,247,.95));
+      border:1px solid rgba(35,27,29,.07);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)
+    }
+    table{width:100%;border-collapse:collapse;font-size:1rem}
+    th,td{padding:14px 4px;text-align:left;border-bottom:1px solid var(--line)}
+    th{font-size:.95rem;color:var(--muted);font-weight:800}
+    tr:last-child td{border-bottom:0}
+    .hours-note{margin-top:14px;color:var(--accent);font-weight:800}
+
+    .reviews-box p,.contact-box p{margin:.2rem 0;color:var(--muted)}
+    .contact-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .contact-line{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+    .contact-line:last-child{border-bottom:0}
+    .contact-line strong{display:block;color:var(--text)}
+    .map-link{
+      display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;
+      border-radius:999px;background:var(--primary);color:#fff;font-weight:800;margin-top:14px
+    }
+
+    .site-footer{
+      padding:34px 0 92px;color:var(--muted);font-size:.95rem
+    }
+    .site-footer .footer-box{
+      display:flex;flex-direction:column;gap:8px;padding:18px 0;border-top:1px solid var(--line)
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:99;
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      padding:10px;border-radius:22px;background:rgba(35,27,29,.86);backdrop-filter:blur(14px);
+      box-shadow:0 18px 40px rgba(0,0,0,.18)
+    }
+    .mobile-bar a{
+      min-height:48px;border-radius:16px;background:#fff;color:var(--text);font-weight:800;
+      display:flex;align-items:center;justify-content:center
+    }
+
+    .reveal{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    @media (min-width: 760px){
+      .header-inner{position:relative}
+      .burger{display:none}
+      .nav-menu{
+        position:static;display:flex;align-items:center;gap:6px;padding:0;background:transparent;border:0;box-shadow:none;
+        transform:none;opacity:1;pointer-events:auto
+      }
+      .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);align-items:end;padding:110px 40px 40px}
+      .bento{grid-template-columns:repeat(12,1fr)}
+      .bento .card:nth-child(1){grid-column:span 5}
+      .bento .card:nth-child(2){grid-column:span 7}
+      .bento .card:nth-child(3){grid-column:span 4}
+      .bento .card:nth-child(4){grid-column:span 4}
+      .bento .card:nth-child(5){grid-column:span 4}
+      .contact-grid{grid-template-columns:1.05fr .95fr}
+      .site-footer{padding-bottom:34px}
+      .mobile-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "LGA Minceur et Bien Etre",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "21 rue Ferrandière",
+      "addressLocality": "Lyon",
+      "postalCode": "69002",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33647502147"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Aller à l'accueil de LGA Minceur et Bien Etre">
+        <span class="brand-mark" aria-hidden="true">LGA</span>
+        <span>
+          LGA Minceur et Bien Etre
+          <small>Institut de beauté à Lyon 2</small>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label class="burger" for="nav-toggle" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="accueil" aria-labelledby="titre-hero">
+      <div class="hero-wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow reveal">🌿 Soins minceur & bien-être en Presqu'île</span>
+            <h1 id="titre-hero" class="reveal delay-1">LGA Minceur et Bien Etre</h1>
+            <p class="reveal delay-2">Retrouvez une parenthèse de douceur au cœur de la rue Ferrandière, entre Cordeliers et Bellecour. Nous vous accueillons pour prendre soin de votre silhouette, de votre peau et de votre équilibre.</p>
+            <div class="hero-actions reveal delay-3">
+              <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+              <a class="btn btn-secondary" href="tel:+33647502147">Appeler</a>
+            </div>
+          </div>
+
+          <div class="hero-card reveal delay-2">
+            <strong>Votre adresse bien-être à Lyon</strong>
+            <p>Des prestations pensées pour vous aider à vous sentir mieux, vous détendre et retrouver une sensation d'harmonie au quotidien.</p>
+            <div class="hero-points">
+              <div>Silhouette</div>
+              <div>Détente</div>
+              <div>Beauté</div>
+              <div>Accompagnement</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Illustration florale abstraite évoquant la détente et le bien-être">
+          <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#fff" stop-opacity=".92"/>
+                <stop offset="100%" stop-color="#f4ddd0" stop-opacity=".65"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="1" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#bce1db" stop-opacity=".9"/>
+                <stop offset="100%" stop-color="#fff" stop-opacity=".28"/>
+              </linearGradient>
+            </defs>
+            <circle cx="255" cy="180" r="120" fill="url(#g1)" opacity=".86"/>
+            <circle cx="170" cy="260" r="88" fill="url(#g2)" opacity=".78"/>
+            <path d="M248 89c31 31 43 73 19 114-15 27-44 47-82 58 6-39 19-69 41-92 19-19 36-29 22-80z" fill="#fff" opacity=".72"/>
+            <path d="M190 146c18 30 18 61-7 92-21 25-50 41-92 47 12-35 30-60 56-80 20-16 41-22 43-59z" fill="#fff" opacity=".66"/>
+            <path d="M286 203c26 12 44 31 51 60 8 29 1 56-20 83-14-27-19-53-14-80 4-22 14-41-17-63z" fill="#fff" opacity=".6"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous vous recevons pour des prestations orientées bien-être, beauté et accompagnement minceur, dans une atmosphère calme et soignée.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C8 7 6 9.5 6 13a6 6 0 1 0 12 0c0-3.5-2-6-6-10Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5c0 1.3.8 2.5 2 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Soins minceur</h3>
+            <p>Des séances dédiées à la silhouette pour vous accompagner avec attention, régularité et confort selon vos besoins.</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4-2.4 7-5.8 7-10a4 4 0 0 0-7-2.5A4 4 0 0 0 5 10c0 4.2 3 7.6 7 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Modelages bien-être</h3>
+            <p>Des instants de détente pour relâcher les tensions, retrouver de la légèreté et profiter d'un vrai moment pour vous.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Rituels visage</h3>
+            <p>Des soins pensés pour apporter fraîcheur, éclat et douceur à votre peau, avec une approche attentive et apaisante.</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 16c2.5-4.8 6-7.2 8-8 2 1 5.5 3.2 8 8-1.8.7-4 .9-6 .9S5.8 16.7 4 16Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8V4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Drainage et légèreté</h3>
+            <p>Des prestations orientées confort et sensation de légèreté, idéales pour prendre soin de vous en douceur.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 20c0-5 2.2-8 5-10 2.8 2 5 5 5 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 10c-1.6-1.2-3-3-3-5a3 3 0 0 1 6 0c0 2-1.4 3.8-3 5Z" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <h3>Accompagnement personnalisé</h3>
+            <p>Un accueil attentif pour vous orienter vers le soin le plus adapté à votre moment, votre envie et votre objectif.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Horaires</h2>
+            <p>Consultez nos jours d'ouverture et contactez-nous pour organiser votre venue.</p>
+          </div>
+        </div>
+        <div class="hours-box reveal">
+          <table aria-label="Horaires de LGA Minceur et Bien Etre">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="hours-note">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Avis clients</h2>
+            <p>Merci pour votre confiance et votre fidélité.</p>
+          </div>
+        </div>
+        <div class="reviews-box reveal">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Nous sommes à votre écoute pour préparer votre venue et répondre à vos questions.</p>
+          </div>
+        </div>
+
+        <div class="contact-box reveal">
+          <div class="contact-grid">
+            <div>
+              <div class="contact-line">
+                <div aria-hidden="true">📍</div>
+                <div>
+                  <strong>Adresse</strong>
+                  <p>21 rue Ferrandière, 69002 Lyon, France</p>
+                </div>
+              </div>
+              <div class="contact-line">
+                <div aria-hidden="true">📞</div>
+                <div>
+                  <strong>Téléphone</strong>
+                  <p><a href="tel:+33647502147">06 47 50 21 47</a></p>
+                </div>
+              </div>
+              <div class="contact-line">
+                <div aria-hidden="true">🗺️</div>
+                <div>
+                  <strong>Plan d'accès</strong>
+                  <p>Nous vous accueillons rue Ferrandière, au cœur de la Presqu'île, à quelques minutes de Cordeliers et de Bellecour.</p>
+                  <p>Métro A et C station Hôtel de Ville à proximité selon votre itinéraire, métro A station Cordeliers, métro D station Bellecour, nombreux bus du centre-ville et parkings aux alentours.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <strong>Venir nous voir</strong>
+              <p>Depuis la place des Cordeliers, rejoignez facilement la rue Ferrandière à pied. Depuis Bellecour, l'accès se fait rapidement par la Presqu'île.</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=21+rue+Ferrandi%C3%A8re%2C+69002+Lyon%2C+France" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-box">
+      <strong>LGA Minceur et Bien Etre</strong>
+      <span>21 rue Ferrandière, 69002 Lyon, France</span>
+      <span>© LGA Minceur et Bien Etre</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:+33647502147">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=21+rue+Ferrandi%C3%A8re%2C+69002+Lyon%2C+France" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=lga-minceur-et-bien-etre-69002" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
