@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB RENOVE | Carreleur &amp; Plaquiste à Lyon</title>
+  <meta name="description" content="FB RENOVE, carreleur et plaquiste à Lyon : pose de carrelage, faïence, plaques de plâtre, rénovation intérieure et finitions soignées." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f4ef;
+      --surface:#fffdf9;
+      --text:#1f2937;
+      --muted:#5b6472;
+      --line:rgba(31,41,55,.1);
+      --primary:#2f5d50;
+      --secondary:#d9d1c3;
+      --accent:#c96f2d;
+      --shadow:0 10px 30px rgba(31,41,55,.08);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --header-h:78px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201,111,45,.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(47,93,80,.12), transparent 28%),
+        linear-gradient(180deg, #fbfaf7 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px, calc(100% - 32px));margin-inline:auto}
+    .band{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      padding:8px 12px;
+      font-size:.86rem;
+      background:#111827;
+      color:#fff;
+      letter-spacing:.02em;
+    }
+
+    .site-header{
+      position:sticky;top:38px;z-index:50;
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      background:rgba(255,253,249,.72);
+      border-bottom:1px solid rgba(255,255,255,.4);
+    }
+    .header-inner{
+      min-height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;
+    }
+    .brand-mark{
+      width:46px;height:46px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),#467968 58%,var(--accent));
+      box-shadow:var(--shadow);
+      display:grid;place-items:center;flex:0 0 auto;
+    }
+    .brand-mark svg{width:24px;height:24px}
+    .brand-text strong{
+      display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:1rem;letter-spacing:.02em;
+    }
+    .brand-text span{display:block;font-size:.86rem;color:var(--muted)}
+
+    .nav-toggle{display:none}
+    .burger{
+      display:inline-grid;place-items:center;
+      width:48px;height:48px;border-radius:14px;
+      border:1px solid var(--line);background:rgba(255,255,255,.7);
+      cursor:pointer;
+    }
+    .burger span,.burger span:before,.burger span:after{
+      content:"";display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:.25s ease;
+      position:relative;
+    }
+    .burger span:before{position:absolute;top:-6px}
+    .burger span:after{position:absolute;top:6px}
+
+    nav{
+      position:absolute;left:16px;right:16px;top:calc(100% + 10px);
+      background:rgba(255,253,249,.96);
+      border:1px solid rgba(31,41,55,.08);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:10px;
+      opacity:0;transform:translateY(-6px);pointer-events:none;
+      transition:.25s ease;
+    }
+    nav ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+    nav a{
+      display:block;padding:14px 16px;border-radius:14px;font-weight:600;color:var(--text);
+      min-height:44px;
+    }
+    nav a:hover,nav a:focus-visible{background:var(--secondary);outline:none}
+    .nav-toggle:checked ~ nav{opacity:1;transform:none;pointer-events:auto}
+    .nav-toggle:checked + .burger span{background:transparent}
+    .nav-toggle:checked + .burger span:before{transform:translateY(6px) rotate(45deg)}
+    .nav-toggle:checked + .burger span:after{transform:translateY(-6px) rotate(-45deg)}
+
+    .hero{
+      position:relative;
+      min-height:calc(100svh - 120px);
+      display:flex;align-items:center;
+      overflow:hidden;
+      padding:56px 0 32px;
+    }
+    .hero-grid{display:grid;gap:28px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(255,255,255,.72);border:1px solid rgba(31,41,55,.08);
+      color:var(--primary);font-weight:700;font-size:.9rem;
+      box-shadow:var(--shadow);
+    }
+    h1{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(2.6rem,8vw,5.4rem);
+      line-height:.95;
+      margin:16px 0 16px;
+      letter-spacing:-.05em;
+      max-width:10ch;
+    }
+    .hero p{
+      margin:0;
+      font-size:clamp(1rem,2.5vw,1.15rem);
+      color:var(--muted);
+      max-width:62ch;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{
+      min-height:48px;padding:14px 20px;border-radius:16px;border:1px solid transparent;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      font-weight:700;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 24px rgba(201,111,45,.25)}
+    .btn-secondary{background:rgba(255,255,255,.72);border-color:var(--line);color:var(--text)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-art{
+      position:relative;
+      min-height:360px;
+      background:linear-gradient(135deg, rgba(47,93,80,.16), rgba(217,209,195,.58));
+      border:1px solid rgba(255,255,255,.5);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero-art:before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.25) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.2));
+      z-index:-1;
+    }
+    .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+    .glass-card{
+      position:absolute;right:16px;bottom:16px;left:16px;
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(255,255,255,.55);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-radius:22px;
+      padding:16px;
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .glass-card div{
+      background:rgba(255,255,255,.5);padding:12px 14px;border-radius:16px
+    }
+    .glass-card strong{display:block;font-size:1.1rem}
+    .glass-card span{font-size:.9rem;color:var(--muted)}
+
+    section{padding:28px 0}
+    .section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.04em;line-height:1;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:60ch}
+
+    .bento{
+      display:grid;gap:16px;
+      grid-template-columns:1fr;
+    }
+    .card{
+      background:rgba(255,253,249,.82);
+      border:1px solid rgba(31,41,55,.08);
+      border-radius:var(--radius-xl);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(47,93,80,.22);box-shadow:0 16px 32px rgba(31,41,55,.1)}
+    .card-icon{
+      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(47,93,80,.12), rgba(201,111,45,.16));
+      margin-bottom:16px;
+    }
+    .card h3{margin:0 0 8px;font-size:1.16rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-wrap,.reviews,.contact-wrap{
+      background:rgba(255,253,249,.82);
+      border:1px solid rgba(31,41,55,.08);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    table{width:100%;border-collapse:collapse;font-size:.98rem}
+    th,td{padding:14px 8px;text-align:left;border-bottom:1px solid var(--line)}
+    th{font-size:.92rem;color:var(--muted);font-weight:600}
+    tbody tr:last-child td{border-bottom:0}
+    .note{margin-top:14px;color:var(--accent);font-weight:700}
+
+    .reviews p,.contact-wrap p{margin:0;color:var(--muted)}
+
+    .contact-grid{display:grid;gap:16px}
+    .contact-item{
+      padding:16px;border-radius:18px;background:#fff;border:1px solid rgba(31,41,55,.06)
+    }
+    .contact-item strong{display:block;margin-bottom:6px}
+    .contact-item a{color:var(--primary);font-weight:700}
+
+    footer{
+      padding:28px 0 110px;color:var(--muted);font-size:.95rem
+    }
+    .footer-box{
+      border-top:1px solid var(--line);padding-top:20px;display:grid;gap:6px
+    }
+
+    .bottom-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+      background:rgba(17,24,39,.92);color:#fff;
+      border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      box-shadow:0 20px 40px rgba(17,24,39,.25);
+      backdrop-filter:blur(10px);
+    }
+    .bottom-bar a{
+      min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+      font-weight:700
+    }
+    .bottom-bar a:first-child{background:var(--accent)}
+    .bottom-bar a:last-child{background:rgba(255,255,255,.12)}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .reveal:nth-child(2){animation-delay:.08s}
+    .reveal:nth-child(3){animation-delay:.16s}
+    .reveal:nth-child(4){animation-delay:.24s}
+    .reveal:nth-child(5){animation-delay:.32s}
+    .reveal:nth-child(6){animation-delay:.4s}
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:none}
+    }
+
+    @media (min-width: 760px){
+      .site-header{top:38px}
+      .burger{display:none}
+      nav{
+        position:static;opacity:1;transform:none;pointer-events:auto;background:none;border:0;box-shadow:none;padding:0
+      }
+      nav ul{display:flex;align-items:center;gap:6px}
+      .hero-grid{grid-template-columns:1.02fr .98fr;gap:36px}
+      .bento{grid-template-columns:repeat(12,1fr)}
+      .bento .card:nth-child(1){grid-column:span 6}
+      .bento .card:nth-child(2){grid-column:span 6}
+      .bento .card:nth-child(3){grid-column:span 4}
+      .bento .card:nth-child(4){grid-column:span 4}
+      .bento .card:nth-child(5){grid-column:span 4}
+      .hours-contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .contact-grid{grid-template-columns:1fr 1fr}
+      .bottom-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "FB RENOVE",
+    "description": "Carreleur et plaquiste à Lyon",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="band">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="FB RENOVE - retour en haut de page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 16.5L15.8 4.7a1.2 1.2 0 0 1 1.7 0l1.8 1.8a1.2 1.2 0 0 1 0 1.7L7.5 20H4v-3.5Z" fill="white"/>
+            <path d="M12 6l6 6" stroke="#D9D1C3" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>FB RENOVE</strong>
+          <span>Carreleur &amp; Plaquiste à Lyon</span>
+        </span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Travaux intérieurs soignés • Lyon</span>
+          <h1>Carrelage, cloisons et finitions nettes.</h1>
+          <p>Chez FB RENOVE, nous réalisons vos travaux de carrelage et de plâtrerie à Lyon avec une attention particulière aux alignements, aux volumes et à la qualité des finitions, pour vos rénovations comme pour vos aménagements neufs.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg" role="img">
+            <title>Motif abstrait évoquant le carrelage et les cloisons</title>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2f5d50" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#c96f2d" stop-opacity="0.92"/>
+              </linearGradient>
+            </defs>
+            <rect x="90" y="110" width="260" height="260" rx="34" fill="url(#g1)" opacity="0.95"/>
+            <rect x="390" y="90" width="180" height="180" rx="28" fill="#ffffff" opacity="0.72"/>
+            <rect x="312" y="300" width="320" height="190" rx="32" fill="#2f5d50" opacity="0.18"/>
+            <rect x="142" y="404" width="140" height="140" rx="24" fill="#ffffff" opacity="0.7"/>
+            <path d="M112 170h216M112 230h216M112 290h216M170 112v216M230 112v216M290 112v216" stroke="rgba(255,255,255,.45)" stroke-width="6"/>
+            <path d="M430 130h100M430 172h100M430 214h100M470 110v140" stroke="#2f5d50" stroke-opacity=".24" stroke-width="8" stroke-linecap="round"/>
+            <path d="M340 336h264M340 384h264M340 432h264M392 318v154M444 318v154M496 318v154M548 318v154" stroke="#ffffff" stroke-opacity=".22" stroke-width="6"/>
+          </svg>
+          <div class="glass-card">
+            <div>
+              <strong>Carrelage</strong>
+              <span>sol, mur, faïence</span>
+            </div>
+            <div>
+              <strong>Plâtrerie</strong>
+              <span>cloisons, doublages, finitions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+          </div>
+          <p>Nous intervenons sur les pièces de vie, cuisines, salles de bains et espaces professionnels avec des solutions adaptées à votre chantier.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">⬛</div>
+            <h3>Pose de carrelage intérieur</h3>
+            <p>Nous posons vos carreaux au sol avec un calepinage précis, des coupes propres et une finition régulière pour une rénovation durable.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🧱</div>
+            <h3>Faïence murale</h3>
+            <p>Nous réalisons vos habillages muraux pour cuisine, salle d’eau et salle de bains, avec des joints harmonieux et des alignements soignés.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">📐</div>
+            <h3>Cloisons en plaques de plâtre</h3>
+            <p>Nous créons ou redistribuons vos espaces avec des cloisons adaptées à votre intérieur, pour structurer chaque pièce avec netteté.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🛠️</div>
+            <h3>Doublage et habillage</h3>
+            <p>Nous assurons la pose de doublages et l’habillage de murs pour préparer des supports propres et homogènes avant finition.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">✨</div>
+            <h3>Rénovation de salle de bains</h3>
+            <p>Nous coordonnons les revêtements muraux et de sol pour donner à votre salle de bains un rendu cohérent, pratique et élégant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container hours-contact">
+        <div class="hours-wrap reveal">
+          <div class="section-head" style="margin-bottom:12px;display:block;">
+            <h2>Horaires</h2>
+          </div>
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="note">Horaires à compléter</div>
+        </div>
+
+        <div class="reviews reveal" id="avis">
+          <div class="section-head" style="margin-bottom:12px;display:block;">
+            <h2>Avis clients</h2>
+          </div>
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+          </div>
+          <p>Nous étudions vos besoins en carrelage et plâtrerie sur Lyon et ses alentours.</p>
+        </div>
+
+        <div class="contact-wrap reveal">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <strong>Adresse</strong>
+              <p>Adresse à compléter, Lyon</p>
+            </div>
+            <div class="contact-item">
+              <strong>Téléphone</strong>
+              <p><a href="tel:">Téléphone à compléter</a></p>
+            </div>
+            <div class="contact-item">
+              <strong>Plan d’accès</strong>
+              <p>Nous intervenons à Lyon. Selon votre secteur, l’accès peut se faire facilement via le réseau TCL, métro, tramway ou bus, avec des repères de quartier à préciser.</p>
+            </div>
+            <div class="contact-item">
+              <strong>Google Maps</strong>
+              <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <strong>FB RENOVE</strong>
+      <span>Adresse à compléter, Lyon</span>
+      <span>© FB RENOVE</span>
+    </div>
+  </footer>
+
+  <div class="bottom-bar" aria-label="Actions rapides">
+    <a href="tel:">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=fb-renove" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
