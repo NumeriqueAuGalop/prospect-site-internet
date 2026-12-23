@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANC Couverture SASU | Couvreur à Lyon</title>
+  <meta name="description" content="ANC Couverture SASU, couvreur à Lyon 8e, vous accompagne pour vos travaux de toiture, zinguerie, entretien et interventions sur couverture à Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --surface:rgba(255,255,255,.72);
+      --surface-strong:#ffffff;
+      --text:#132033;
+      --muted:#586579;
+      --line:rgba(19,32,51,.10);
+      --primary:#1f3b63;
+      --primary-2:#6f7f96;
+      --accent:#ff7a1a;
+      --shadow:0 18px 45px rgba(20,33,58,.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:16px;
+      --max:1200px;
+      --header-h:82px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,122,26,.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(31,59,99,.12), transparent 32%),
+        linear-gradient(180deg,#f7f9fc 0%, #eef3f9 100%);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block;max-width:100%}
+    .container{width:min(var(--max),calc(100% - 32px));margin-inline:auto}
+    .demo-banner{
+      position:fixed;top:10px;right:10px;z-index:1000;
+      background:rgba(19,32,51,.82);color:#fff;
+      padding:8px 12px;border-radius:999px;font-size:12px;
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+    }
+
+    .site-header{
+      position:sticky;top:0;z-index:999;
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      background:rgba(245,247,251,.72);
+      border-bottom:1px solid rgba(255,255,255,.45);
+    }
+    .nav-wrap{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-height:44px;
+      font-weight:800;color:var(--primary);
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),#2a538a);
+      color:#fff;box-shadow:0 10px 25px rgba(31,59,99,.22);
+      flex:none;
+    }
+    .brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+    .nav-toggle{display:none}
+    .burger{
+      display:none;align-items:center;justify-content:center;
+      width:48px;height:48px;border-radius:14px;cursor:pointer;
+      border:1px solid var(--line);background:rgba(255,255,255,.7);
+    }
+    .burger span,.burger span:before,.burger span:after{
+      content:"";display:block;width:20px;height:2px;border-radius:2px;background:var(--text);position:relative;transition:.25s ease;
+    }
+    .burger span:before{position:absolute;top:-6px}
+    .burger span:after{position:absolute;top:6px}
+    .nav{
+      display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    }
+    .nav a{
+      min-height:44px;padding:10px 14px;border-radius:999px;
+      color:var(--muted);font-weight:600;
+    }
+    .nav a:hover,.nav a:focus-visible{background:rgba(31,59,99,.08);color:var(--primary);outline:none}
+
+    .hero{
+      position:relative;isolation:isolate;
+      min-height:calc(100vh - var(--header-h));
+      display:flex;align-items:center;
+      padding:48px 0 28px;
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center;
+    }
+    .hero-card,.hero-visual,.glass-card,.service-card,.hours-card,.review-card,.contact-card{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,.55);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius-xl);
+    }
+    .hero-card{padding:34px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,122,26,.12);color:#8b480f;font-weight:700;font-size:13px;
+      margin-bottom:18px;
+    }
+    h1,h2,h3{margin:0 0 12px}
+    h1{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(2.6rem,7vw,5.4rem);
+      line-height:.95;letter-spacing:-.04em;
+      color:var(--primary);
+      max-width:10ch;
+    }
+    .lead{
+      font-size:clamp(1.02rem,1.6vw,1.18rem);
+      color:var(--muted);max-width:58ch;margin:18px 0 0;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{
+      min-height:48px;padding:13px 18px;border-radius:16px;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      font-weight:700;border:1px solid transparent;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#ff9448);color:#fff;box-shadow:0 14px 30px rgba(255,122,26,.28)}
+    .btn-secondary{background:rgba(255,255,255,.8);border-color:var(--line);color:var(--primary)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-visual{
+      position:relative;padding:22px;min-height:520px;overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.58)),
+        linear-gradient(135deg, rgba(31,59,99,.18), rgba(255,122,26,.10));
+    }
+    .roof-svg{
+      position:absolute;inset:auto -40px -10px -10px;opacity:.95;
+    }
+    .floating-note{
+      position:absolute;top:24px;right:24px;max-width:230px;
+      padding:16px 18px;border-radius:22px;
+      background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.8);
+      box-shadow:var(--shadow);
+    }
+    .floating-note strong{display:block;color:var(--primary);font-size:1rem}
+    .metric-grid{
+      position:absolute;left:22px;right:22px;bottom:22px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    }
+    .metric{
+      padding:16px;border-radius:22px;background:rgba(255,255,255,.78);
+      border:1px solid rgba(255,255,255,.8);
+    }
+    .metric b{display:block;font-size:1.05rem;color:var(--primary)}
+    .metric span{font-size:.94rem;color:var(--muted)}
+
+    main section{padding:34px 0}
+    .section-head{margin-bottom:18px}
+    .section-head p{margin:0;color:var(--muted);max-width:65ch}
+    h2{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(1.8rem,4vw,3rem);
+      line-height:1;letter-spacing:-.03em;color:var(--primary);
+    }
+
+    .services-grid{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:16px;
+    }
+    .service-card{
+      padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .service-card:hover,.service-card:focus-within{transform:translateY(-4px);box-shadow:0 20px 40px rgba(20,33,58,.12)}
+    .service-card:nth-child(1){grid-column:span 5}
+    .service-card:nth-child(2){grid-column:span 7}
+    .service-card:nth-child(3){grid-column:span 4}
+    .service-card:nth-child(4){grid-column:span 4}
+    .service-card:nth-child(5){grid-column:span 4}
+    .service-icon{
+      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(31,59,99,.12),rgba(255,122,26,.14));
+      color:var(--primary);font-size:24px;margin-bottom:14px;
+    }
+    .service-card h3{font-size:1.08rem;color:var(--primary);margin-bottom:8px}
+    .service-card p{margin:0;color:var(--muted)}
+
+    .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .hours-card,.review-card,.contact-card,.glass-card{padding:26px}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--primary);font-size:.95rem}
+    td{color:var(--muted)}
+    .hours-note{margin-top:16px;font-weight:700;color:var(--accent)}
+
+    .review-box{
+      min-height:180px;display:grid;place-items:center;text-align:center;
+      border:1px dashed rgba(31,59,99,.18);border-radius:22px;
+      background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.35));
+      color:var(--muted);font-weight:600;padding:22px;
+    }
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .contact-list{display:grid;gap:14px;margin-top:10px}
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:14px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.7)
+    }
+    .contact-item strong{display:block;color:var(--primary)}
+    .contact-item span,.contact-item a{color:var(--muted)}
+    .map-link{margin-top:18px;display:inline-flex;color:var(--primary);font-weight:700}
+
+    .footer{
+      padding:28px 0 104px;color:var(--muted);
+    }
+    .footer-card{
+      padding:20px 24px;border-radius:22px;background:rgba(255,255,255,.68);
+      border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:990;
+      display:none;grid-template-columns:1fr 1fr;gap:10px;
+      padding:10px;border-radius:22px;background:rgba(19,32,51,.9);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      box-shadow:0 18px 38px rgba(19,32,51,.28);
+    }
+    .mobile-bar a{
+      min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:800;
+    }
+    .mobile-bar a:first-child{background:linear-gradient(135deg,var(--accent),#ff9448)}
+    .mobile-bar a:last-child{background:rgba(255,255,255,.12)}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+    @media (max-width: 920px){
+      .hero-grid,.split-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:420px}
+      .service-card:nth-child(n){grid-column:span 6}
+    }
+
+    @media (max-width: 760px){
+      :root{--header-h:74px}
+      .burger{display:flex}
+      .nav{
+        position:absolute;left:16px;right:16px;top:calc(100% + 10px);
+        display:grid;gap:8px;padding:12px;
+        background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.8);
+        border-radius:22px;box-shadow:var(--shadow);
+        opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s ease;
+      }
+      .nav a{background:rgba(31,59,99,.04)}
+      .nav-toggle:checked ~ .nav{
+        opacity:1;pointer-events:auto;transform:translateY(0)
+      }
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span:before{transform:translateY(6px) rotate(45deg)}
+      .nav-toggle:checked + .burger span:after{transform:translateY(-6px) rotate(-45deg)}
+      .hero{padding-top:26px}
+      .hero-card,.hero-visual,.hours-card,.review-card,.contact-card,.glass-card{border-radius:24px}
+      .hero-card{padding:24px}
+      .metric-grid{grid-template-columns:1fr;position:relative;left:auto;right:auto;bottom:auto;margin-top:170px}
+      .floating-note{left:18px;right:18px;top:18px;max-width:none}
+      .services-grid{grid-template-columns:1fr}
+      .service-card:nth-child(n){grid-column:span 1}
+      .mobile-bar{display:grid}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RoofingContractor",
+    "name": "ANC Couverture SASU",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "320 av Berthelot",
+      "postalCode": "69008",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33472784785",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 13.5 12 5l9 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 12.5V19h11v-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          ANC Couverture SASU
+          <small>Couvreur à Lyon</small>
+        </span>
+      </a>
+
+      <div style="position:relative;display:flex;align-items:center;gap:10px;">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label class="burger" for="nav-toggle" aria-label="Menu">
+          <span></span>
+        </label>
+        <nav class="nav" aria-label="Navigation principale">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-card reveal">
+          <span class="eyebrow">Toiture • Zinguerie • Entretien</span>
+          <h1>Votre toit entre de bonnes mains à Lyon 8e.</h1>
+          <p class="lead">Nous intervenons autour de l’avenue Berthelot pour vos travaux de couverture, réparations, entretien de toiture et finitions de zinguerie, avec une approche claire et soignée.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:0472784785">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1" aria-hidden="true">
+          <div class="floating-note">
+            <strong>Interventions à Lyon</strong>
+            <span>Toitures de maisons, dépendances, extensions et bâtiments de proximité.</span>
+          </div>
+
+          <svg class="roof-svg" viewBox="0 0 800 560" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <title>Illustration de toiture</title>
+            <path d="M84 352L346 122c27-24 67-24 94 0l276 242" stroke="#1F3B63" stroke-width="20" stroke-linecap="round"/>
+            <path d="M162 344v122h478V344" stroke="#6F7F96" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M232 226h332" stroke="#FF7A1A" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+            <path d="M206 278h386" stroke="#1F3B63" stroke-width="12" stroke-linecap="round" opacity=".25"/>
+            <path d="M184 312h434" stroke="#1F3B63" stroke-width="12" stroke-linecap="round" opacity=".18"/>
+            <path d="M364 168v86" stroke="#FF7A1A" stroke-width="16" stroke-linecap="round"/>
+            <rect x="282" y="372" width="82" height="94" rx="18" fill="#1F3B63" opacity=".12"/>
+            <rect x="434" y="372" width="124" height="62" rx="18" fill="#1F3B63" opacity=".08"/>
+            <circle cx="646" cy="122" r="38" fill="#FF7A1A" opacity=".18"/>
+          </svg>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <b>Couverture</b>
+              <span>Pose, remise en état et remplacement</span>
+            </div>
+            <div class="metric">
+              <b>Zinguerie</b>
+              <span>Évacuation des eaux et finitions</span>
+            </div>
+            <div class="metric">
+              <b>Entretien</b>
+              <span>Contrôle visuel et nettoyage de toiture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Nos services</h2>
+          <p>Nous vous accompagnons pour les besoins courants de toiture et les interventions de couverture sur Lyon et ses alentours.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal delay-1">
+            <div>
+              <div class="service-icon" aria-hidden="true">🏠</div>
+              <h3>Travaux de couverture</h3>
+              <p>Nous réalisons vos travaux sur toiture avec une attention particulière à la tenue, à l’étanchéité et à la finition de l’ensemble.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div>
+              <div class="service-icon" aria-hidden="true">🛠️</div>
+              <h3>Réparation de toiture</h3>
+              <p>Nous intervenons pour traiter les tuiles déplacées, les points sensibles et les désordres visibles sur votre couverture.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div>
+              <div class="service-icon" aria-hidden="true">💧</div>
+              <h3>Zinguerie</h3>
+              <p>Nous prenons en charge les éléments de zinguerie pour faciliter l’évacuation des eaux de pluie et protéger durablement la toiture.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div>
+              <div class="service-icon" aria-hidden="true">🧹</div>
+              <h3>Entretien de toit</h3>
+              <p>Nous vous aidons à conserver une toiture propre et suivie grâce à un entretien régulier et à des vérifications ciblées.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-3">
+            <div>
+              <div class="service-icon" aria-hidden="true">🔎</div>
+              <h3>Diagnostic visuel</h3>
+              <p>Nous observons l’état apparent de votre couverture afin de vous orienter vers les solutions les plus adaptées à votre situation.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container split-grid">
+        <div class="hours-card reveal">
+          <div class="section-head">
+            <h2>Horaires</h2>
+            <p>Retrouvez ici nos disponibilités d’accueil et de contact.</p>
+          </div>
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="hours-note">Horaires à compléter</div>
+        </div>
+
+        <div class="review-card reveal delay-1" id="avis">
+          <div class="section-head">
+            <h2>Avis clients</h2>
+            <p>Votre retour compte pour nous et aide les habitants du quartier à nous trouver plus facilement.</p>
+          </div>
+          <div class="review-box">Vos meilleurs avis Google s'afficheront ici</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <div class="section-head">
+            <h2>Contact</h2>
+            <p>Parlons de votre toiture, de votre entretien ou de votre besoin en couverture sur Lyon.</p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div aria-hidden="true">📍</div>
+              <div>
+                <strong>Adresse</strong>
+                <span>320 av Berthelot, 69008 Lyon</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">☎️</div>
+              <div>
+                <strong>Téléphone</strong>
+                <a href="tel:0472784785">04 72 78 47 85</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">🧭</div>
+              <div>
+                <strong>Accès</strong>
+                <span>Nous vous accueillons dans le 8e arrondissement de Lyon, sur l’avenue Berthelot, avec un accès pratique depuis les transports en commun du secteur et les grands axes du quartier.</span>
+              </div>
+            </div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=320+av+Berthelot+69008+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+
+        <div class="glass-card reveal delay-1">
+          <div class="section-head">
+            <h2>Plan d’accès</h2>
+            <p>Pour venir nous voir ou situer notre secteur d’intervention.</p>
+          </div>
+          <div class="contact-item" style="margin-top:10px;align-items:center;">
+            <div aria-hidden="true">🚋</div>
+            <div>
+              <strong>Transports lyonnais</strong>
+              <span>Le secteur est desservi par les lignes de tram et de bus du 8e arrondissement, avec un accès simple depuis Berthelot, Mermoz et les quartiers voisins.</span>
+            </div>
+          </div>
+          <div class="contact-item" style="margin-top:12px;">
+            <div aria-hidden="true">🏙️</div>
+            <div>
+              <strong>Repères</strong>
+              <span>Nous sommes situés sur l’avenue Berthelot, un axe connu de Lyon, pratique pour rejoindre rapidement notre adresse depuis le centre-ville comme depuis les arrondissements de l’est lyonnais.</span>
+            </div>
+          </div>
+          <div style="margin-top:18px;padding:18px;border-radius:22px;background:linear-gradient(135deg, rgba(31,59,99,.08), rgba(255,122,26,.08));border:1px solid rgba(31,59,99,.08)">
+            <strong style="display:block;color:var(--primary);margin-bottom:6px;">Nous contacter</strong>
+            <span style="color:var(--muted);">Pour toute demande, vous pouvez nous appeler directement ou utiliser les informations ci-dessus pour préparer votre visite.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-card">
+      <strong style="color:var(--primary);display:block;">ANC Couverture SASU</strong>
+      <span>320 av Berthelot, 69008 Lyon • 04 72 78 47 85</span><br>
+      <span>© ANC Couverture SASU</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:0472784785">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=320+av+Berthelot+69008+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=anc-couverture-sasu-69008" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
