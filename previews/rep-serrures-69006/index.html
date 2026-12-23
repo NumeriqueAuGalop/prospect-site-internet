@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rep Serrures | Serrurier à Lyon 6</title>
+  <meta name="description" content="Rep Serrures, serrurier à Lyon 6, au 103 Rue Duguesclin 69006 Lyon. Ouverture de porte, remplacement de serrure, sécurisation et dépannage à Lyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --primary: #122033;
+      --secondary: #6f7c8f;
+      --accent: #f0b429;
+      --accent-2: #ffd76a;
+      --text: #152033;
+      --muted: #5f6b7a;
+      --line: rgba(18, 32, 51, 0.12);
+      --shadow: 0 20px 60px rgba(13, 23, 39, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --header-h: 78px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(240,180,41,0.18), transparent 25%),
+        radial-gradient(circle at 90% 20%, rgba(18,32,51,0.08), transparent 25%),
+        linear-gradient(180deg, #f8fbff 0%, #f4f6fa 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+    .demo-bar {
+      background: #0f1726;
+      color: #fff;
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.72);
+      border-bottom: 1px solid rgba(18,32,51,0.08);
+    }
+    .nav-wrap {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 1.05rem;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #243a58);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 10px 20px rgba(18,32,51,0.16);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+    nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    nav a:hover, nav a:focus-visible {
+      background: rgba(18,32,51,0.06);
+      outline: none;
+    }
+
+    #nav-toggle { display: none; }
+    .burger {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      content: "";
+    }
+    .burger span::before { position: absolute; top: -6px; }
+    .burger span::after { position: absolute; top: 6px; }
+
+    .hero {
+      position: relative;
+      overflow: clip;
+      padding: 54px 0 44px;
+    }
+    .hero-grid {
+      min-height: calc(100svh - 118px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-copy,
+    .hero-card,
+    .service-card,
+    .hours-card,
+    .reviews-card,
+    .contact-card,
+    .note-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .hero-copy {
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(240,180,41,0.16);
+      color: #6f4a00;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.05;
+      color: var(--primary);
+      font-family: "Space Grotesk", Inter, sans-serif;
+    }
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 6rem);
+      letter-spacing: -0.05em;
+      max-width: 11ch;
+    }
+    .hero-copy p {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #2c2202;
+      box-shadow: 0 14px 30px rgba(240,180,41,0.28);
+    }
+    .btn-secondary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(18,32,51,0.22);
+    }
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+    .hero-points div {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(18,32,51,0.04);
+      border: 1px solid rgba(18,32,51,0.06);
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      align-content: space-between;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,250,255,0.84)),
+        radial-gradient(circle at 80% 20%, rgba(240,180,41,0.25), transparent 24%);
+    }
+    .hero-visual {
+      border-radius: 24px;
+      background: linear-gradient(135deg, #18283f 0%, #243a58 100%);
+      padding: 18px;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .lock-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .hero-meta div {
+      border-radius: 18px;
+      background: rgba(18,32,51,0.04);
+      padding: 14px;
+      border: 1px solid rgba(18,32,51,0.06);
+    }
+    .hero-meta strong { display: block; color: var(--primary); margin-bottom: 4px; }
+    .hero-meta span { color: var(--muted); font-size: 0.95rem; }
+
+    section {
+      padding: 34px 0;
+      scroll-margin-top: calc(var(--header-h) + 20px);
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -0.04em;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .service-card {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      min-height: 180px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px rgba(13,23,39,0.12);
+    }
+    .service-card:nth-child(1) { grid-column: span 5; }
+    .service-card:nth-child(2) { grid-column: span 4; }
+    .service-card:nth-child(3) { grid-column: span 3; }
+    .service-card:nth-child(4) { grid-column: span 3; }
+    .service-card:nth-child(5) { grid-column: span 4; }
+    .service-card:nth-child(6) { grid-column: span 5; }
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(240,180,41,0.20), rgba(240,180,41,0.08));
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .service-card p { margin: 0; color: var(--muted); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .hours-card,
+    .reviews-card,
+    .contact-card,
+    .note-card {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(18,32,51,0.03);
+    }
+    .hours-table th,
+    .hours-table td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hours-table tr:last-child td { border-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin: 16px 0 0;
+    }
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(18,32,51,0.04);
+      border: 1px solid rgba(18,32,51,0.06);
+    }
+    .contact-item strong { display: block; color: var(--primary); }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      min-height: 44px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    footer {
+      padding: 24px 0 94px;
+      color: var(--muted);
+    }
+    .footer-card {
+      background: rgba(18,32,51,0.04);
+      border: 1px solid rgba(18,32,51,0.06);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 1100;
+      display: none;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(18,32,51,0.08);
+      box-shadow: 0 20px 40px rgba(13,23,39,0.16);
+    }
+    .mobile-bar a {
+      flex: 1;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+    .mobile-bar a:first-child {
+      background: var(--primary);
+      color: #fff;
+    }
+    .mobile-bar a:last-child {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #2c2202;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.8s ease forwards;
+    }
+    .reveal.delay-1 { animation-delay: 0.08s; }
+    .reveal.delay-2 { animation-delay: 0.16s; }
+    .reveal.delay-3 { animation-delay: 0.24s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .info-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: auto; }
+      .service-card:nth-child(n) { grid-column: span 6; }
+    }
+
+    @media (max-width: 760px) {
+      :root { --header-h: 72px; }
+      .container { width: min(var(--container), calc(100% - 20px)); }
+      .burger { display: inline-flex; }
+      nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 10px;
+        right: 10px;
+        background: rgba(255,255,255,0.94);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(18,32,51,0.08);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 10px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      }
+      nav ul { flex-direction: column; align-items: stretch; }
+      nav a { width: 100%; min-height: 48px; }
+      #nav-toggle:checked ~ nav {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      #nav-toggle:checked + label span { background: transparent; }
+      #nav-toggle:checked + label span::before { transform: translateY(6px) rotate(45deg); }
+      #nav-toggle:checked + label span::after { transform: translateY(-6px) rotate(-45deg); }
+      .hero { padding-top: 28px; }
+      .hero-grid { min-height: auto; }
+      .hero-copy, .hero-card, .hours-card, .reviews-card, .contact-card, .note-card, .service-card { padding: 20px; }
+      .hero-points { grid-template-columns: 1fr; }
+      .service-card:nth-child(n) { grid-column: 1 / -1; }
+      .section-head { align-items: start; flex-direction: column; }
+      .mobile-bar { display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Locksmith",
+    "name": "Rep Serrures",
+    "telephone": "+33 4 78 52 07 85",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "103 Rue Duguesclin",
+      "postalCode": "69006",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Aller à l'accueil de Rep Serrures">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 3a5 5 0 0 0-4.9 6H4v3h2v2h2v2h2v-2h2.1A5 5 0 1 0 14 3Zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Rep Serrures</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+      <label class="burger" for="nav-toggle" aria-label="Menu">
+        <span></span>
+      </label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">🔐 Serrurier à Lyon 6</div>
+          <h1>Rep Serrures</h1>
+          <p>Nous intervenons à Lyon 6, autour de la rue Duguesclin, pour vos serrures, cylindres, portes et besoins de sécurisation avec un accompagnement clair et soigné.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:+33478520785">Appeler</a>
+          </div>
+          <div class="hero-points" aria-label="Points forts">
+            <div>Ouverture de porte et dépannage courant</div>
+            <div>Remplacement de serrure et cylindre</div>
+            <div>Sécurisation de porte d'entrée et accès</div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-1" aria-label="Informations principales">
+          <div class="hero-visual" role="img" aria-label="Illustration d'une serrure, d'une clé et d'une porte sécurisée">
+            <span class="lock-badge">Lyon 6</span>
+            <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#ffd76a"/>
+                  <stop offset="100%" stop-color="#f0b429"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#dfe8f5" stop-opacity="0.8"/>
+                </linearGradient>
+              </defs>
+              <circle cx="402" cy="82" r="50" fill="rgba(255,255,255,0.08)"/>
+              <circle cx="96" cy="78" r="28" fill="rgba(255,255,255,0.08)"/>
+              <rect x="72" y="78" width="168" height="220" rx="28" fill="url(#g2)"/>
+              <rect x="92" y="98" width="128" height="180" rx="18" fill="#1b2e48" opacity="0.92"/>
+              <circle cx="156" cy="176" r="28" fill="none" stroke="url(#g1)" stroke-width="14"/>
+              <rect x="149" y="198" width="14" height="34" rx="7" fill="url(#g1)"/>
+              <path d="M296 186c0-30 24-54 54-54s54 24 54 54-24 54-54 54c-8 0-16-2-23-5l-36 30h-24v-18h-18v-18h18v-18h18l22-18c-7-8-11-18-11-29Z" fill="url(#g1)"/>
+              <circle cx="350" cy="186" r="20" fill="#243a58"/>
+              <circle cx="350" cy="186" r="8" fill="#ffd76a"/>
+            </svg>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>Adresse</strong>
+              <span>103 Rue Duguesclin, 69006 Lyon</span>
+            </div>
+            <div>
+              <strong>Téléphone</strong>
+              <span>+33 4 78 52 07 85</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Nos services</h2>
+          </div>
+          <p>Nous prenons en charge les besoins les plus courants en serrurerie pour les particuliers, les immeubles et les locaux professionnels.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal delay-1">
+            <div class="service-icon" aria-hidden="true">🚪</div>
+            <h3>Ouverture de porte</h3>
+            <p>Nous intervenons pour l'ouverture de porte claquée, fermée ou bloquée, avec une approche adaptée à la situation et au type de serrure.</p>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-icon" aria-hidden="true">🗝️</div>
+            <h3>Remplacement de serrure</h3>
+            <p>Nous remplaçons les serrures usées, endommagées ou devenues inadaptées à votre niveau de sécurité souhaité.</p>
+          </article>
+
+          <article class="service-card reveal delay-3">
+            <div class="service-icon" aria-hidden="true">🔩</div>
+            <h3>Changement de cylindre</h3>
+            <p>Nous changeons votre barillet après perte de clés, déménagement ou besoin de remise en sécurité rapide.</p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="service-icon" aria-hidden="true">🛡️</div>
+            <h3>Sécurisation</h3>
+            <p>Nous vous accompagnons pour renforcer l'accès principal avec des solutions de fermeture plus fiables et plus rassurantes.</p>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-icon" aria-hidden="true">🏢</div>
+            <h3>Accès immeuble et local</h3>
+            <p>Nous intervenons sur les portes d'immeuble, bureaux, commerces et accès techniques selon vos besoins du quotidien.</p>
+          </article>
+
+          <article class="service-card reveal delay-3">
+            <div class="service-icon" aria-hidden="true">🔧</div>
+            <h3>Réglage et entretien</h3>
+            <p>Nous réalisons le réglage de porte, la vérification de fermeture et l'entretien de mécanismes pour un usage plus fluide.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container info-grid">
+        <article class="hours-card reveal">
+          <h2 class="section-title">Horaires</h2>
+          <p class="muted">Horaires à compléter</p>
+          <table class="hours-table" aria-label="Horaires d'ouverture">
+            <tbody>
+              <tr><th>Lundi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mardi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mercredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Jeudi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Vendredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Samedi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Dimanche</th><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="reviews-card reveal delay-1" id="avis">
+          <h2 class="section-title">Avis clients</h2>
+          <p class="muted">Vos meilleurs avis Google s'afficheront ici</p>
+          <div class="note-card" style="margin-top:16px; padding:18px;">
+            <p style="margin:0; color:var(--primary); font-weight:600;">Nous remercions nos clients lyonnais pour leur confiance.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Contact</h2>
+          </div>
+          <p>Retrouvez-nous à Lyon 6, à proximité de la rue Duguesclin, entre le secteur Foch, Masséna et les axes menant vers la Part-Dieu.</p>
+        </div>
+
+        <article class="contact-card reveal delay-1">
+          <div class="contact-list">
+            <div class="contact-item">
+              <div aria-hidden="true">📍</div>
+              <div>
+                <strong>Adresse</strong>
+                <span>103 Rue Duguesclin, 69006 Lyon</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">📞</div>
+              <div>
+                <strong>Téléphone</strong>
+                <a href="tel:+33478520785">+33 4 78 52 07 85</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">🚇</div>
+              <div>
+                <strong>Plan d'accès</strong>
+                <span>Accès pratique depuis le métro A par Foch ou Masséna, et depuis le secteur Part-Dieu en quelques minutes. Le quartier est facilement repérable depuis le cours Lafayette et les rues du 6e arrondissement.</span>
+              </div>
+            </div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=103+Rue+Duguesclin+69006+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-card">
+        <strong style="display:block; color:var(--primary); font-family:'Space Grotesk', Inter, sans-serif; margin-bottom:6px;">Rep Serrures</strong>
+        <div>103 Rue Duguesclin, 69006 Lyon</div>
+        <div><a href="tel:+33478520785">+33 4 78 52 07 85</a></div>
+        <div style="margin-top:8px;">© Rep Serrures</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:+33478520785">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=103+Rue+Duguesclin+69006+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=rep-serrures-69006" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
