@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCHL — Traiteur à Lyon</title>
+  <meta name="description" content="MCHL, traiteur à Lyon 4e, rue du Chariot d'Or à la Croix-Rousse. Buffets, cocktails, plateaux et cuisine maison pour vos événements et vos envies du quotidien." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffaf4;
+      --surface: rgba(255,255,255,0.68);
+      --surface-strong: #fffdf9;
+      --text: #1f1a17;
+      --muted: #6c625a;
+      --primary: #7a2e1f;
+      --secondary: #d9a25f;
+      --accent: #0f766e;
+      --border: rgba(122,46,31,0.12);
+      --shadow: 0 12px 40px rgba(58, 28, 18, 0.10);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(217,162,95,0.16), transparent 32%),
+        radial-gradient(circle at right 20% top 10%, rgba(15,118,110,0.08), transparent 24%),
+        linear-gradient(180deg, #fffaf4 0%, #fffdf9 100%);
+      line-height: 1.6;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .demo-banner {
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      background: #2b211c;
+      color: #fff7ef;
+      letter-spacing: 0.02em;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255,250,244,0.72);
+      border-bottom: 1px solid rgba(122,46,31,0.08);
+    }
+    .header-inner {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), #9d4937 65%, var(--secondary));
+      box-shadow: var(--shadow);
+      font-weight: 800;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+
+    .nav-toggle {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .burger {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      cursor: pointer;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 99px;
+      position: relative;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .burger span::before { position: absolute; top: -6px; }
+    .burger span::after { position: absolute; top: 6px; }
+
+    nav {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 16px;
+      right: 16px;
+      background: rgba(255,253,249,0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: none;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      text-decoration: none;
+      border-radius: 14px;
+      color: var(--text);
+    }
+    nav a:hover, nav a:focus-visible {
+      background: rgba(217,162,95,0.16);
+      outline: none;
+    }
+    .nav-toggle:checked ~ nav { display: block; }
+    .nav-toggle:checked + .burger span { background: transparent; }
+    .nav-toggle:checked + .burger span::before { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle:checked + .burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - var(--header-h));
+      display: grid;
+      align-items: center;
+      padding: 36px 0 64px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    h1, h2 {
+      font-family: Fraunces, Georgia, serif;
+      line-height: 0.95;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      font-size: clamp(3rem, 10vw, 6.4rem);
+      max-width: 10ch;
+      margin-top: 14px;
+    }
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2.4vw, 1.28rem);
+      color: var(--muted);
+      max-width: 42ch;
+      margin: 18px 0 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #a34934);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.85);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); outline: none; }
+
+    .hero-card {
+      position: relative;
+      border-radius: 32px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.68), rgba(255,255,255,0.9));
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-card svg {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fff4e7, #fffaf3 58%, #f1fbf8);
+    }
+    .floating-note {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      max-width: 220px;
+      background: rgba(255,253,249,0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .floating-note strong { display: block; margin-bottom: 4px; }
+    .floating-note span { color: var(--muted); font-size: 0.95rem; }
+
+    main section { padding: 64px 0; }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+    h2 { font-size: clamp(2.1rem, 6vw, 4rem); }
+
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover, .card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(122,46,31,0.22);
+      box-shadow: 0 16px 44px rgba(58, 28, 18, 0.12);
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(122,46,31,0.12), rgba(217,162,95,0.24));
+      color: var(--primary);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .schedule-wrap, .review-box, .contact-grid > *, .info-panel {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .schedule-wrap { padding: 20px; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 280px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(122,46,31,0.08);
+    }
+    th { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+    .note { margin-top: 14px; color: var(--primary); font-weight: 700; }
+
+    .review-box {
+      padding: 26px;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .contact-card, .map-card { padding: 22px; }
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .contact-list li strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .contact-list a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .map-card p { margin: 0 0 14px; color: var(--muted); }
+
+    footer {
+      padding: 28px 0 96px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer-box {
+      border-top: 1px solid rgba(122,46,31,0.12);
+      padding-top: 22px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(255,253,249,0.85);
+      border: 1px solid rgba(122,46,31,0.12);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(35,24,19,0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .bottom-bar a {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+    .bottom-bar a:first-child {
+      background: linear-gradient(135deg, var(--primary), #a34934);
+      color: white;
+    }
+    .bottom-bar a:last-child {
+      background: rgba(217,162,95,0.18);
+      color: var(--text);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: rise .7s ease forwards;
+    }
+    .reveal:nth-child(2) { animation-delay: .08s; }
+    .reveal:nth-child(3) { animation-delay: .16s; }
+    .reveal:nth-child(4) { animation-delay: .24s; }
+    .reveal:nth-child(5) { animation-delay: .32s; }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (min-width: 768px) {
+      .burger { display: none; }
+      nav {
+        position: static;
+        display: block;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      nav ul {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      nav a { padding: 10px 14px; }
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 36px; }
+      .bento {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .bento .card:nth-child(1) { grid-column: span 7; }
+      .bento .card:nth-child(2) { grid-column: span 5; }
+      .bento .card:nth-child(3) { grid-column: span 4; }
+      .bento .card:nth-child(4) { grid-column: span 4; }
+      .bento .card:nth-child(5) { grid-column: span 4; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding-bottom: 36px; }
+      .bottom-bar { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "MCHL",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2 rue du Chariot d'Or",
+      "postalCode": "69004",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "url": "",
+    "description": "Traiteur à Lyon 4e, à la Croix-Rousse."
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="MCHL, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">
+          <strong>MCHL</strong>
+          <span>Traiteur à Lyon 4e</span>
+        </span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu" />
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">Carte</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal">Traiteur • Croix-Rousse • Lyon</span>
+          <h1 class="reveal">MCHL, le goût du beau et du bon.</h1>
+          <p class="lead reveal">À deux pas des pentes de la Croix-Rousse, nous préparons des créations salées et sucrées pour vos réceptions, vos pauses gourmandes et vos moments à partager.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#carte">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal" aria-label="Illustration de service traiteur">
+          <svg viewBox="0 0 700 560" role="img" aria-label="Composition culinaire élégante avec plateau, cloche et feuilles décoratives">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#fff0dd"/>
+                <stop offset="60%" stop-color="#fffaf4"/>
+                <stop offset="100%" stop-color="#eef8f6"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0%" stop-color="#7a2e1f"/>
+                <stop offset="100%" stop-color="#d9a25f"/>
+              </linearGradient>
+            </defs>
+            <rect width="700" height="560" rx="32" fill="url(#g1)"/>
+            <circle cx="564" cy="115" r="68" fill="#f4d8b7" opacity="0.55"/>
+            <circle cx="122" cy="436" r="86" fill="#d8efe9" opacity="0.72"/>
+            <g transform="translate(118 144)">
+              <ellipse cx="234" cy="250" rx="196" ry="28" fill="#d9a25f" opacity="0.18"/>
+              <path d="M74 208h320c0 42-36 76-80 76H154c-44 0-80-34-80-76z" fill="#fff" stroke="#e8d8ca" stroke-width="8"/>
+              <path d="M118 138c0-65 52-118 116-118s116 53 116 118" fill="none" stroke="url(#g2)" stroke-width="18" stroke-linecap="round"/>
+              <circle cx="234" cy="20" r="18" fill="#7a2e1f"/>
+              <rect x="164" y="196" width="138" height="24" rx="12" fill="#7a2e1f" opacity="0.10"/>
+              <g fill="#7a2e1f">
+                <circle cx="166" cy="180" r="14"/>
+                <circle cx="234" cy="168" r="14"/>
+                <circle cx="302" cy="180" r="14"/>
+              </g>
+              <g fill="#0f766e" opacity="0.92">
+                <path d="M86 132c-26-12-40-38-36-65 31 11 49 36 47 63-1 2-4 3-11 2z"/>
+                <path d="M386 102c31-8 58 4 74 26-29 17-60 16-82-2-1-3 1-6 8-24z"/>
+              </g>
+            </g>
+          </svg>
+          <div class="floating-note">
+            <strong>Événements & gourmandises</strong>
+            <span>Buffets, cocktails, plateaux et préparations maison selon vos envies.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carte">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Notre carte</h2>
+          <p>Nous accompagnons vos moments du quotidien comme vos plus belles occasions avec une cuisine soignée, généreuse et facile à partager.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 18h16M7 14h10M9 10h6M12 4v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Buffets pour réceptions</h3>
+            <p>Des compositions salées et sucrées prêtes à accueillir vos invités lors d'un anniversaire, d'un événement d'entreprise ou d'un moment en famille.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 18c4-8 10-12 14-12-1 5-5 12-14 12zM7 13c2 0 4 1 5 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Cocktails déjeunatoires</h3>
+            <p>Une sélection de bouchées délicates, faciles à déguster debout, pour vos rencontres conviviales et vos temps forts professionnels.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Plateaux repas</h3>
+            <p>Des plateaux complets et élégants pour vos journées de travail, vos réunions ou vos repas à emporter avec simplicité.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 19c0-4 2-7 6-7s6 3 6 7M8 12c0-3 2-5 4-5s4 2 4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Pièces apéritives</h3>
+            <p>Des bouchées raffinées à partager pour ouvrir l'appétit, varier les saveurs et composer un moment chaleureux autour de la table.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5c3 0 5 2 5 5 0 5-5 9-5 9s-5-4-5-9c0-3 2-5 5-5z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="1.8" fill="currentColor"/></svg>
+            </div>
+            <h3>Commandes pour vos occasions</h3>
+            <p>Une préparation adaptée à votre événement, au nombre de convives et au style recherché, pour un service fluide et gourmand.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Horaires</h2>
+          <p>Retrouvez ici nos jours et heures d'ouverture.</p>
+        </div>
+        <div class="schedule-wrap reveal">
+          <table aria-label="Horaires d'ouverture de MCHL">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="note">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Avis clients</h2>
+          <p>Merci pour votre confiance.</p>
+        </div>
+        <div class="review-box reveal">Vos meilleurs avis Google s'afficheront ici</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Contact</h2>
+          <p>Nous sommes à votre écoute pour vos commandes, vos événements et vos demandes d'information.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <ul class="contact-list">
+              <li>
+                <strong>Adresse</strong>
+                <span>2 rue du Chariot d'Or, 69004 Lyon</span>
+              </li>
+              <li>
+                <strong>Téléphone</strong>
+                <a href="tel:">Téléphone à compléter</a>
+              </li>
+              <li>
+                <strong>Accès</strong>
+                <span>Au cœur de la Croix-Rousse, à proximité du boulevard de la Croix-Rousse et des commerces du quartier. Accès pratique depuis le métro C, station Croix-Rousse, ainsi que par plusieurs lignes de bus TCL à proximité.</span>
+              </li>
+              <li>
+                <strong>Plan</strong>
+                <a href="https://www.google.com/maps/search/?api=1&query=2+rue+du+Chariot+d%27Or%2C+69004+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="map-card reveal">
+            <p>Depuis les pentes ou le plateau de la Croix-Rousse, rejoignez facilement la rue du Chariot d'Or à pied. Le quartier est bien desservi et idéal pour un retrait sur place ou une prise de contact avant votre événement.</p>
+            <div class="info-panel" style="padding:18px; border-radius:20px;">
+              <svg viewBox="0 0 640 340" role="img" aria-label="Illustration de plan d'accès stylisé" style="border-radius:18px; background:linear-gradient(135deg,#fff3e2,#fffdf8);">
+                <rect width="640" height="340" rx="24" fill="transparent"/>
+                <path d="M44 220C164 160 238 182 330 140C411 103 478 86 594 108" stroke="#d9a25f" stroke-width="18" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M86 72C142 126 188 156 248 178" stroke="#0f766e" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.45"/>
+                <path d="M320 40v260" stroke="#7a2e1f" stroke-width="10" stroke-linecap="round" opacity="0.18"/>
+                <path d="M140 40v260" stroke="#7a2e1f" stroke-width="10" stroke-linecap="round" opacity="0.10"/>
+                <path d="M500 40v260" stroke="#7a2e1f" stroke-width="10" stroke-linecap="round" opacity="0.10"/>
+                <circle cx="350" cy="168" r="18" fill="#7a2e1f"/>
+                <circle cx="350" cy="168" r="34" fill="#7a2e1f" opacity="0.16"/>
+                <rect x="378" y="136" width="158" height="58" rx="18" fill="#fff" stroke="#ead9cc"/>
+                <text x="398" y="171" font-family="Inter, sans-serif" font-size="22" fill="#1f1a17">MCHL</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <strong>MCHL</strong>
+      <span>2 rue du Chariot d'Or, 69004 Lyon</span>
+      <span>© MCHL</span>
+    </div>
+  </footer>
+
+  <div class="bottom-bar" aria-label="Actions rapides">
+    <a href="tel:">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=2+rue+du+Chariot+d%27Or%2C+69004+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=mchl-69004" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
