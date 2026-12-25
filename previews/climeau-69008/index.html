@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLIMEAU | Chauffagiste à Lyon</title>
+  <meta name="description" content="CLIMEAU, chauffagiste à Lyon 8e : chauffage, entretien, dépannage et accompagnement pour vos besoins en confort thermique à Lyon.">
+  <meta name="theme-color" content="#0E2A47">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F5F8FC;
+      --surface:rgba(255,255,255,.72);
+      --card:#FFFFFF;
+      --text:#10233A;
+      --muted:#55667A;
+      --primary:#0E2A47;
+      --secondary:#2F6EA5;
+      --accent:#F28C28;
+      --border:rgba(16,35,58,.10);
+      --shadow:0 10px 30px rgba(14,42,71,.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --header-h:76px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(47,110,165,.18), transparent 35%),
+        radial-gradient(circle at 100% 20%, rgba(242,140,40,.14), transparent 30%),
+        linear-gradient(180deg,#F9FBFE 0%, #F2F6FB 100%);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    .container{width:min(1120px, calc(100% - 32px)); margin-inline:auto}
+    .demo-bar{
+      text-align:center;
+      padding:8px 12px;
+      font-size:.85rem;
+      background:#EAF1F8;
+      color:var(--primary);
+      border-bottom:1px solid var(--border);
+    }
+    .site-header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      background:rgba(245,248,252,.78);
+      border-bottom:1px solid rgba(16,35,58,.08);
+    }
+    .header-inner{
+      min-height:var(--header-h);
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width:0;
+      font-weight:800; letter-spacing:.02em;
+    }
+    .brand-mark{
+      width:42px; height:42px; border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      box-shadow:var(--shadow);
+      display:grid; place-items:center; color:#fff; flex:0 0 auto;
+    }
+    .brand-name{font-family:"Space Grotesk",Inter,sans-serif; font-size:1.05rem}
+    .nav-toggle{display:none}
+    .burger{
+      display:none; width:48px; height:48px; border-radius:14px; border:1px solid var(--border);
+      align-items:center; justify-content:center; cursor:pointer; background:rgba(255,255,255,.8);
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:""; display:block; width:20px; height:2px; background:var(--primary); border-radius:2px; position:relative; transition:.25s ease;
+    }
+    .burger span::before{position:absolute; top:-6px}
+    .burger span::after{position:absolute; top:6px}
+    .nav ul{display:flex; align-items:center; gap:8px; list-style:none; padding:0; margin:0}
+    .nav a{
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:44px; padding:10px 14px; border-radius:999px; color:var(--muted); font-weight:600;
+    }
+    .nav a:hover,.nav a:focus-visible{background:#fff; color:var(--primary); outline:none}
+    .hero{
+      position:relative; overflow:hidden;
+      min-height:calc(100svh - var(--header-h));
+      display:flex; align-items:center;
+      padding:56px 0 42px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center;
+    }
+    .hero-copy,.hero-visual,.card,.hours-card,.reviews-card,.contact-card{animation:fadeUp .7s ease both}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px;
+      background:rgba(255,255,255,.8); border:1px solid var(--border); color:var(--secondary); font-weight:700; font-size:.92rem;
+    }
+    h1{
+      font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(2.5rem, 7vw, 5.4rem);
+      line-height:.95; letter-spacing:-.04em; margin:16px 0 18px;
+    }
+    .hero p{
+      font-size:clamp(1rem, 2.3vw, 1.2rem);
+      color:var(--muted); max-width:60ch; margin:0 0 26px;
+    }
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
+    .btn{
+      min-height:50px; padding:14px 18px; border-radius:16px; font-weight:800; border:1px solid transparent;
+      display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#FFAA54); color:#1F1203; box-shadow:0 12px 24px rgba(242,140,40,.25)}
+    .btn-secondary{background:#fff; color:var(--primary); border-color:var(--border)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px); outline:none}
+    .hero-visual{
+      position:relative; padding:20px;
+    }
+    .glass-card{
+      background:var(--surface); border:1px solid rgba(255,255,255,.5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      border-radius:32px; box-shadow:var(--shadow); padding:20px;
+    }
+    .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px}
+    .stat{background:#fff; border:1px solid var(--border); border-radius:18px; padding:14px}
+    .stat strong{display:block; font-size:1.2rem; color:var(--primary)}
+    .stat span{display:block; font-size:.92rem; color:var(--muted)}
+    main section{padding:34px 0}
+    .section-head{display:flex; flex-direction:column; gap:8px; margin-bottom:22px}
+    .section-head h2{
+      margin:0; font-family:"Space Grotesk",Inter,sans-serif; font-size:clamp(1.8rem, 4vw, 3rem); letter-spacing:-.03em;
+    }
+    .section-head p{margin:0; color:var(--muted); max-width:70ch}
+    .bento{
+      display:grid; grid-template-columns:repeat(12,1fr); gap:16px;
+    }
+    .card{
+      background:rgba(255,255,255,.88); border:1px solid var(--border); border-radius:var(--radius-xl); padding:22px;
+      box-shadow:var(--shadow); transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover,.card:focus-within{transform:translateY(-4px); box-shadow:0 16px 36px rgba(14,42,71,.14)}
+    .card .icon{
+      width:52px; height:52px; border-radius:16px; display:grid; place-items:center; margin-bottom:16px;
+      background:linear-gradient(135deg, rgba(47,110,165,.14), rgba(242,140,40,.16));
+    }
+    .card h3{margin:0 0 8px; font-size:1.15rem}
+    .card p{margin:0; color:var(--muted)}
+    .span-4{grid-column:span 4}
+    .span-6{grid-column:span 6}
+    .span-8{grid-column:span 8}
+    .hours-wrap,.contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .hours-card,.reviews-card,.contact-card{
+      background:rgba(255,255,255,.88); border:1px solid var(--border); border-radius:var(--radius-xl); padding:22px; box-shadow:var(--shadow);
+    }
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:18px}
+    th,td{padding:14px 12px; border-bottom:1px solid var(--border); text-align:left}
+    th{color:var(--muted); font-weight:700; font-size:.95rem}
+    td strong{color:var(--primary)}
+    tr:last-child td{border-bottom:none}
+    .note{margin-top:12px; color:var(--muted); font-weight:600}
+    .reviews-card p,.contact-card p{margin:0 0 12px; color:var(--muted)}
+    .contact-list{display:grid; gap:10px; margin-top:14px}
+    .contact-item{
+      display:flex; gap:12px; align-items:flex-start; padding:14px; background:#fff; border:1px solid var(--border); border-radius:18px;
+    }
+    .contact-item strong{display:block; margin-bottom:2px}
+    .map-link{display:inline-flex; margin-top:8px; font-weight:700; color:var(--secondary)}
+    footer{
+      padding:26px 0 100px; color:var(--muted);
+    }
+    .footer-card{
+      background:rgba(255,255,255,.7); border:1px solid var(--border); border-radius:24px; padding:18px 20px; box-shadow:var(--shadow);
+    }
+    .mobile-bar{
+      position:fixed; left:12px; right:12px; bottom:12px; z-index:60;
+      display:none; grid-template-columns:1fr 1fr; gap:10px;
+    }
+    .mobile-bar a{
+      min-height:54px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-weight:800; box-shadow:var(--shadow);
+    }
+    .mobile-bar .call{background:var(--primary); color:#fff}
+    .mobile-bar .route{background:#fff; color:var(--primary); border:1px solid var(--border)}
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    @keyframes fadeUp{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important; transition:none !important}
+    }
+    @media (max-width: 920px){
+      .hero-grid,.hours-wrap,.contact-wrap{grid-template-columns:1fr}
+      .span-4,.span-6,.span-8{grid-column:span 6}
+    }
+    @media (max-width: 720px){
+      :root{--header-h:72px}
+      .burger{display:flex}
+      .nav{
+        position:absolute; top:calc(100% + 8px); left:16px; right:16px;
+        background:rgba(255,255,255,.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+        border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow);
+        padding:10px; opacity:0; pointer-events:none; transform:translateY(-8px); transition:.25s ease;
+      }
+      .nav ul{flex-direction:column; align-items:stretch}
+      .nav a{justify-content:flex-start}
+      .nav-toggle:checked ~ .nav{opacity:1; pointer-events:auto; transform:none}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{top:0; transform:rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{top:0; transform:rotate(-45deg)}
+      .span-4,.span-6,.span-8{grid-column:1 / -1}
+      .stat-row{grid-template-columns:1fr}
+      .mobile-bar{display:grid}
+      footer{padding-bottom:110px}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "CLIMEAU",
+    "description": "Chauffagiste à Lyon",
+    "telephone": "+33659602882",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "13 RUE BERTHE MORISOT",
+      "postalCode": "69008",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="CLIMEAU, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C9.5 5.2 8.3 7.7 8.3 10.2A3.7 3.7 0 0 0 12 14a3.7 3.7 0 0 0 3.7-3.8C15.7 7.7 14.5 5.2 12 2Z" fill="currentColor"/>
+            <path d="M6 16.5C7.8 18.2 9.8 19 12 19s4.2-.8 6-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 13c.7.8 1.5 1.4 2.4 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M20 13c-.7.8-1.5 1.4-2.4 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">CLIMEAU</span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Chauffagiste à Lyon 8e</span>
+          <h1 id="hero-title">Votre confort thermique, toute l'année.</h1>
+          <p>Chez CLIMEAU, nous accompagnons les particuliers et professionnels du 8e arrondissement de Lyon pour leurs besoins en chauffage, entretien et dépannage, avec un service clair, réactif et soigné.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:+33659602882">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-card" aria-label="Illustration chauffage et confort thermique">
+            <svg viewBox="0 0 640 520" role="img" aria-label="Illustration d'une installation de chauffage avec ambiance chaleureuse">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0E2A47"/>
+                  <stop offset="100%" stop-color="#2F6EA5"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F28C28"/>
+                  <stop offset="100%" stop-color="#FFD3A0"/>
+                </linearGradient>
+              </defs>
+              <rect x="32" y="42" width="576" height="408" rx="36" fill="url(#g1)" opacity="0.08"/>
+              <rect x="74" y="110" width="190" height="238" rx="28" fill="#ffffff" stroke="rgba(16,35,58,0.08)"/>
+              <rect x="286" y="86" width="280" height="292" rx="32" fill="#ffffff" stroke="rgba(16,35,58,0.08)"/>
+              <rect x="318" y="126" width="216" height="20" rx="10" fill="#EAF1F8"/>
+              <rect x="318" y="162" width="178" height="14" rx="7" fill="#D9E6F2"/>
+              <rect x="318" y="196" width="190" height="14" rx="7" fill="#D9E6F2"/>
+              <rect x="318" y="230" width="150" height="14" rx="7" fill="#D9E6F2"/>
+              <rect x="318" y="276" width="164" height="62" rx="22" fill="url(#g2)"/>
+              <g transform="translate(106 144)">
+                <rect x="0" y="0" width="126" height="170" rx="22" fill="#F7FAFE" stroke="#DCE7F1"/>
+                <rect x="22" y="28" width="82" height="82" rx="18" fill="url(#g1)" opacity="0.95"/>
+                <path d="M63 42C49 60 45 73 45 85a18 18 0 0 0 36 0c0-12-4-25-18-43Z" fill="#fff"/>
+                <path d="M30 136h66" stroke="#C8D8E7" stroke-width="8" stroke-linecap="round"/>
+              </g>
+              <circle cx="520" cy="104" r="30" fill="url(#g2)" opacity="0.9"/>
+              <path d="M520 60v18M520 130v18M476 104h18M546 104h18M490 74l12 12M538 122l12 12M550 74l-12 12M502 122l-12 12" stroke="#F28C28" stroke-width="6" stroke-linecap="round"/>
+              <rect x="146" y="366" width="348" height="28" rx="14" fill="#E6EFF7"/>
+            </svg>
+            <div class="stat-row" aria-label="Points forts">
+              <div class="stat"><strong>Chauffage</strong><span>Installation et remplacement</span></div>
+              <div class="stat"><strong>Entretien</strong><span>Suivi de vos équipements</span></div>
+              <div class="stat"><strong>Dépannage</strong><span>Intervention selon vos besoins</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">Nos services</h2>
+          <p>Nous intervenons sur les prestations les plus demandées pour améliorer votre confort thermique et le bon fonctionnement de votre installation.</p>
+        </div>
+        <div class="bento">
+          <article class="card span-4">
+            <div class="icon" aria-hidden="true">🔥</div>
+            <h3>Installation de chauffage</h3>
+            <p>Nous étudions votre besoin pour une installation adaptée à votre logement ou à votre local, avec une mise en service soignée.</p>
+          </article>
+          <article class="card span-4">
+            <div class="icon" aria-hidden="true">🛠️</div>
+            <h3>Entretien d'équipements</h3>
+            <p>Nous réalisons l'entretien de vos installations pour préserver leurs performances, leur sécurité et leur durée de vie.</p>
+          </article>
+          <article class="card span-4">
+            <div class="icon" aria-hidden="true">⚙️</div>
+            <h3>Dépannage chauffage</h3>
+            <p>En cas de panne, de baisse de rendement ou de fonctionnement irrégulier, nous recherchons l'origine du problème et intervenons avec méthode.</p>
+          </article>
+          <article class="card span-6">
+            <div class="icon" aria-hidden="true">🌡️</div>
+            <h3>Réglage et optimisation</h3>
+            <p>Nous ajustons votre installation pour améliorer le confort, équilibrer la diffusion de chaleur et accompagner une consommation plus maîtrisée.</p>
+          </article>
+          <article class="card span-6">
+            <div class="icon" aria-hidden="true">🏠</div>
+            <h3>Conseil pour particuliers et professionnels</h3>
+            <p>Nous vous orientons vers les solutions les plus cohérentes selon vos usages, votre surface et les contraintes de votre bâtiment à Lyon.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires" aria-labelledby="hours-title">
+      <div class="container hours-wrap">
+        <div class="hours-card">
+          <div class="section-head">
+            <h2 id="hours-title">Horaires</h2>
+            <p>Retrouvez nos jours d'ouverture ci-dessous.</p>
+          </div>
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr><th>Jour</th><th>Horaires</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lundi</strong></td><td>Horaires à compléter</td></tr>
+              <tr><td><strong>Mardi</strong></td><td>Horaires à compléter</td></tr>
+              <tr><td><strong>Mercredi</strong></td><td>Horaires à compléter</td></tr>
+              <tr><td><strong>Jeudi</strong></td><td>Horaires à compléter</td></tr>
+              <tr><td><strong>Vendredi</strong></td><td>Horaires à compléter</td></tr>
+              <tr><td><strong>Samedi</strong></td><td>Horaires à compléter</td></tr>
+              <tr><td><strong>Dimanche</strong></td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Horaires à compléter</p>
+        </div>
+
+        <div class="reviews-card" id="avis" aria-labelledby="reviews-title">
+          <div class="section-head">
+            <h2 id="reviews-title">Avis clients</h2>
+            <p>Vos meilleurs avis Google s'afficheront ici</p>
+          </div>
+          <div class="glass-card">
+            <svg viewBox="0 0 420 180" role="img" aria-label="Illustration d'avis clients">
+              <rect x="18" y="22" width="154" height="108" rx="22" fill="#FFFFFF" stroke="#DCE7F1"/>
+              <rect x="188" y="40" width="214" height="96" rx="22" fill="#FFFFFF" stroke="#DCE7F1"/>
+              <circle cx="58" cy="58" r="16" fill="#F28C28" opacity="0.22"/>
+              <rect x="82" y="48" width="62" height="10" rx="5" fill="#C9D8E7"/>
+              <rect x="38" y="90" width="102" height="10" rx="5" fill="#D9E6F2"/>
+              <rect x="214" y="68" width="102" height="10" rx="5" fill="#C9D8E7"/>
+              <rect x="214" y="92" width="148" height="10" rx="5" fill="#D9E6F2"/>
+              <g fill="#F28C28">
+                <path d="M47 78l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1 4-8Z"/>
+                <path d="M77 78l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1 4-8Z" opacity="0.85"/>
+                <path d="M107 78l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1 4-8Z" opacity="0.7"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container contact-wrap">
+        <div class="contact-card">
+          <div class="section-head">
+            <h2 id="contact-title">Contact</h2>
+            <p>Nous sommes à votre écoute pour vos besoins en chauffage à Lyon.</p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div aria-hidden="true">📍</div>
+              <div>
+                <strong>Adresse</strong>
+                <span>13 RUE BERTHE MORISOT<br>69008 LYON</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">📞</div>
+              <div>
+                <strong>Téléphone</strong>
+                <a href="tel:+33659602882">06 59 60 28 82</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">🧭</div>
+              <div>
+                <strong>Plan d'accès</strong>
+                <span>Nous vous accueillons dans le 8e arrondissement de Lyon. Accès pratique depuis les secteurs Mermoz, Bachut et Grange Blanche, avec les transports en commun lyonnais à proximité selon votre trajet.</span><br>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=13+RUE+BERTHE+MORISOT+69008+LYON" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card" aria-label="Zone d'information complémentaire">
+          <div class="glass-card">
+            <svg viewBox="0 0 520 340" role="img" aria-label="Illustration de localisation à Lyon">
+              <rect x="18" y="18" width="484" height="304" rx="28" fill="#FFFFFF" stroke="#DCE7F1"/>
+              <path d="M72 244c62-78 110-80 170-48 56 30 94 30 154-20 24-20 44-44 54-60" fill="none" stroke="#BDD1E3" stroke-width="18" stroke-linecap="round"/>
+              <path d="M76 124c44 8 70 4 102-18 36-24 72-34 112-22 24 8 46 22 70 48" fill="none" stroke="#DCE7F1" stroke-width="14" stroke-linecap="round"/>
+              <circle cx="286" cy="160" r="34" fill="#F28C28" opacity="0.22"/>
+              <path d="M286 112c-26 0-46 20-46 46 0 31 46 78 46 78s46-47 46-78c0-26-20-46-46-46Zm0 63a17 17 0 1 1 0-34 17 17 0 0 1 0 34Z" fill="#F28C28"/>
+              <rect x="54" y="40" width="136" height="30" rx="15" fill="#0E2A47" opacity="0.08"/>
+              <rect x="330" y="252" width="126" height="24" rx="12" fill="#2F6EA5" opacity="0.12"/>
+            </svg>
+            <p>Adresse de référence : 13 RUE BERTHE MORISOT, 69008 LYON.</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=13+RUE+BERTHE+MORISOT+69008+LYON" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-card">
+        <strong>CLIMEAU</strong><br>
+        13 RUE BERTHE MORISOT, 69008 LYON<br>
+        © CLIMEAU
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a class="call" href="tel:+33659602882">Appeler</a>
+    <a class="route" href="https://www.google.com/maps/search/?api=1&amp;query=13+RUE+BERTHE+MORISOT+69008+LYON" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=climeau-69008" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
