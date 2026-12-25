@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garage Auto Services JURCO | Lyon 5</title>
+  <meta name="description" content="Garage Auto Services JURCO, garage automobile à Lyon 5. Entretien, révision, diagnostic, freinage et accompagnement pour vos besoins auto à Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;
+      --surface:#111a2b;
+      --surface-2:#16233a;
+      --text:#eef4ff;
+      --muted:#a8b6cf;
+      --line:rgba(255,255,255,.1);
+      --primary:#1f6feb;
+      --primary-2:#56b6ff;
+      --accent:#ffb84d;
+      --success:#7ee0b5;
+      --shadow:0 12px 40px rgba(0,0,0,.24);
+      --radius:24px;
+      --radius-sm:18px;
+      --max:1200px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(86,182,255,.18), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(255,184,77,.14), transparent 22%),
+        linear-gradient(180deg, #09101b 0%, #0b1220 45%, #0d1728 100%);
+      line-height:1.55;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block;max-width:100%}
+    .container{width:min(calc(100% - 32px), var(--max));margin-inline:auto}
+    .demo-bar{
+      position:sticky;top:0;z-index:60;
+      text-align:center;
+      font-size:.85rem;
+      padding:8px 12px;
+      color:#10203b;
+      background:linear-gradient(90deg, #ffe5b8, #ffd28a);
+      border-bottom:1px solid rgba(16,32,59,.12);
+    }
+
+    .site-header{
+      position:sticky;top:37px;z-index:50;
+      backdrop-filter:blur(16px) saturate(160%);
+      -webkit-backdrop-filter:blur(16px) saturate(160%);
+      background:rgba(11,18,32,.62);
+      border-bottom:1px solid var(--line);
+    }
+    .header-row{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;flex:0 0 44px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 8px 20px rgba(31,111,235,.3);
+      display:grid;place-items:center;
+    }
+    .brand-mark svg{width:24px;height:24px}
+    .brand-name{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:.01em;font-size:1rem}
+    .brand-sub{font-size:.8rem;color:var(--muted)}
+
+    .nav-toggle{position:absolute;opacity:0;pointer-events:none}
+    .burger{
+      width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+      display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.04);
+    }
+    .burger span,.burger span:before,.burger span:after{
+      content:"";display:block;width:20px;height:2px;background:#fff;border-radius:999px;transition:.28s ease;
+      position:relative;
+    }
+    .burger span:before{position:absolute;top:-6px}
+    .burger span:after{position:absolute;top:6px}
+
+    .nav-panel{
+      position:absolute;left:16px;right:16px;top:calc(100% + 10px);
+      display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:20px;
+      background:rgba(17,26,43,.96);box-shadow:var(--shadow);
+      opacity:0;transform:translateY(-8px);pointer-events:none;transition:.28s ease;
+    }
+    .nav-panel a,.nav-desktop a{
+      min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:14px;color:var(--text)
+    }
+    .nav-panel a:hover,.nav-desktop a:hover{background:rgba(255,255,255,.06)}
+    .nav-toggle:checked ~ .nav-panel{opacity:1;transform:translateY(0);pointer-events:auto}
+    .nav-toggle:checked + .burger span{background:transparent}
+    .nav-toggle:checked + .burger span:before{transform:translateY(6px) rotate(45deg)}
+    .nav-toggle:checked + .burger span:after{transform:translateY(-6px) rotate(-45deg)}
+    .nav-desktop{display:none}
+
+    main{overflow:hidden}
+    .hero{padding:48px 0 28px}
+    .hero-grid{display:grid;gap:24px;align-items:center;min-height:calc(100svh - 160px)}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      color:#dbe8ff;background:rgba(86,182,255,.12);border:1px solid rgba(86,182,255,.24);font-size:.92rem
+    }
+    .hero h1{
+      margin:16px 0 12px;font-family:"Space Grotesk",Inter,sans-serif;
+      font-size:clamp(2.4rem, 8vw, 5.6rem);line-height:.95;letter-spacing:-.04em;
+    }
+    .hero p{
+      margin:0 0 22px;color:var(--muted);font-size:clamp(1rem, 2.6vw, 1.2rem);max-width:62ch
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      min-height:52px;padding:0 18px;border-radius:16px;border:1px solid transparent;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#ffcf76);color:#19253d;box-shadow:0 10px 22px rgba(255,184,77,.25)}
+    .btn-secondary{background:rgba(255,255,255,.05);border-color:var(--line)}
+    .hero-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+    .pill{
+      min-height:54px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);
+      background:rgba(255,255,255,.04);color:#d7e4fb
+    }
+
+    .hero-card{
+      position:relative;border-radius:32px;padding:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid var(--line);box-shadow:var(--shadow);isolation:isolate;overflow:hidden
+    }
+    .hero-card:before{
+      content:"";position:absolute;inset:auto -10% -20% auto;width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,184,77,.22), transparent 60%);z-index:-1
+    }
+    .dashboard{
+      display:grid;grid-template-columns:1.15fr .85fr;gap:14px
+    }
+    .panel{
+      background:rgba(9,16,27,.55);border:1px solid var(--line);border-radius:24px;padding:18px
+    }
+    .panel h3{margin:0 0 8px;font-size:1rem}
+    .panel p{margin:0;color:var(--muted);font-size:.95rem}
+    .gauge{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0}
+    .gauge span{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--primary-2),var(--accent));border-radius:inherit}
+    .mini-list{display:grid;gap:10px;margin-top:14px}
+    .mini-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04)}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(126,224,181,.12);color:var(--success);font-size:.82rem;border:1px solid rgba(126,224,181,.2)}
+
+    section{padding:28px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+    .section-head h2{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(1.7rem,4vw,3rem);letter-spacing:-.03em}
+    .section-head p{margin:0;color:var(--muted);max-width:60ch}
+
+    .bento{
+      display:grid;grid-template-columns:1fr;gap:16px
+    }
+    .card{
+      position:relative;padding:20px;border-radius:var(--radius);border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);overflow:hidden
+    }
+    .card::after{
+      content:"";position:absolute;inset:auto -40px -40px auto;width:120px;height:120px;border-radius:50%;
+      background:radial-gradient(circle, rgba(86,182,255,.12), transparent 66%);
+    }
+    .icon-box{
+      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;
+      background:linear-gradient(135deg, rgba(31,111,235,.22), rgba(86,182,255,.16));border:1px solid rgba(86,182,255,.18)
+    }
+    .icon-box svg{width:28px;height:28px}
+    .card h3{margin:0 0 8px;font-size:1.1rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-wrap,.contact-grid,.review-card{display:grid;gap:16px}
+    .hours-card,.contact-card,.review-card,.notice{
+      padding:20px;border-radius:var(--radius);border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));box-shadow:var(--shadow)
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:14px 8px;text-align:left;border-bottom:1px solid var(--line)}
+    th{color:#dce7fb;font-weight:700}
+    td{color:var(--muted)}
+    .hours-note{margin-top:14px;color:var(--accent);font-weight:600}
+
+    .review-card p,.contact-card p,.notice p{margin:0;color:var(--muted)}
+    .contact-list{display:grid;gap:12px;margin-top:14px}
+    .contact-item{display:flex;gap:12px;align-items:flex-start}
+    .contact-item strong{display:block;color:var(--text)}
+    .map-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#dff0ff}
+
+    .notice{background:linear-gradient(180deg, rgba(255,184,77,.1), rgba(255,184,77,.04));border-color:rgba(255,184,77,.2)}
+
+    .footer{padding:28px 0 100px;border-top:1px solid var(--line);color:var(--muted)}
+    .footer strong{color:var(--text)}
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      padding:10px;border-radius:22px;background:rgba(10,16,29,.88);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+    .mobile-bar a{min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .mobile-bar .call{background:linear-gradient(135deg,var(--primary),var(--primary-2))}
+    .mobile-bar .route{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+
+    .reveal{opacity:0;transform:translateY(14px);animation:fadeUp .7s ease forwards}
+    .reveal.delay-1{animation-delay:.08s}.reveal.delay-2{animation-delay:.16s}.reveal.delay-3{animation-delay:.24s}
+    .btn:hover,.card:hover,.mobile-bar a:hover,.panel:hover,.hours-card:hover,.contact-card:hover,.review-card:hover,.notice:hover{transform:translateY(-2px)}
+    .btn,.card,.mobile-bar a,.panel,.hours-card,.contact-card,.review-card,.notice{transition:transform .24s ease, background .24s ease, border-color .24s ease, box-shadow .24s ease}
+
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+    @media (min-width: 760px){
+      .site-header{top:37px}
+      .burger,.nav-panel{display:none}
+      .nav-desktop{display:flex;align-items:center;gap:4px}
+      .hero{padding:58px 0 40px}
+      .hero-grid{grid-template-columns:1.05fr .95fr;gap:32px}
+      .bento{grid-template-columns:repeat(6,1fr)}
+      .bento .card:nth-child(1){grid-column:span 3}
+      .bento .card:nth-child(2){grid-column:span 3}
+      .bento .card:nth-child(3){grid-column:span 2}
+      .bento .card:nth-child(4){grid-column:span 2}
+      .bento .card:nth-child(5){grid-column:span 2}
+      .bento .card:nth-child(6){grid-column:span 6}
+      .hours-wrap{grid-template-columns:1.1fr .9fr}
+      .contact-grid{grid-template-columns:1fr 1fr}
+      .footer{padding-bottom:32px}
+      .mobile-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Garage Auto Services JURCO",
+    "telephone": "+33478251885",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "131 rue Joliot Curie",
+      "postalCode": "69005",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#accueil" aria-label="Garage Auto Services JURCO - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 14.5L6.8 9.8C7.1 9.1 7.8 8.6 8.6 8.6H15.4C16.2 8.6 16.9 9.1 17.2 9.8L19 14.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.8 15.2H19.2V17.1C19.2 17.9 18.6 18.5 17.8 18.5H17.1C16.5 18.5 16 18 16 17.4V17H8V17.4C8 18 7.5 18.5 6.9 18.5H6.2C5.4 18.5 4.8 17.9 4.8 17.1V15.2Z" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="7.5" cy="14.8" r="1" fill="white"/>
+            <circle cx="16.5" cy="14.8" r="1" fill="white"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Garage Auto Services JURCO</span>
+          <span class="brand-sub">Garage automobile à Lyon 5</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <nav aria-label="Navigation mobile" style="position:relative;">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Ouvrir le menu"><span></span></label>
+        <div class="nav-panel">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal">Entretien et réparation automobile • Lyon 5e</span>
+          <h1 class="reveal delay-1">Votre garage de proximité pour rouler sereinement.</h1>
+          <p class="reveal delay-2">Nous vous accueillons à Lyon 5, rue Joliot Curie, pour l'entretien courant, le diagnostic et les réparations mécaniques de votre véhicule avec un accompagnement clair et attentif.</p>
+          <div class="hero-actions reveal delay-3">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="tel:0478251885">Appeler</a>
+          </div>
+          <div class="hero-points reveal delay-3" aria-label="Points forts du garage">
+            <div class="pill">Entretien courant et révision</div>
+            <div class="pill">Diagnostic et contrôle visuel</div>
+            <div class="pill">Freinage, batterie, pneus</div>
+            <div class="pill">Accueil de proximité à Lyon 5</div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-2" aria-label="Illustration automobile">
+          <div class="dashboard">
+            <div class="panel">
+              <svg viewBox="0 0 320 160" role="img" aria-label="Illustration stylisée d'une voiture" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="carGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#56b6ff"/>
+                    <stop offset="100%" stop-color="#1f6feb"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="320" height="160" rx="24" fill="rgba(255,255,255,0.02)"/>
+                <path d="M62 103C68 82 79 67 101 67H191C210 67 224 78 233 95L251 98C260 100 266 107 266 116V118H54V113C54 108 57 105 62 103Z" fill="url(#carGrad)"/>
+                <path d="M105 69L90 96H229L214 79C208 72 199 69 190 69H105Z" fill="#b9e6ff" opacity=".2"/>
+                <circle cx="98" cy="119" r="19" fill="#0b1220" stroke="#d8e6ff" stroke-width="4"/>
+                <circle cx="225" cy="119" r="19" fill="#0b1220" stroke="#d8e6ff" stroke-width="4"/>
+                <path d="M87 95H232" stroke="#dff2ff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+                <path d="M125 77H185" stroke="#dff2ff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+              </svg>
+              <div class="gauge" aria-hidden="true"><span></span></div>
+              <p>Accompagnement pour vos besoins d'entretien et de réparation automobile.</p>
+            </div>
+            <div class="panel">
+              <h3>Prestations courantes</h3>
+              <div class="mini-list">
+                <div class="mini-item"><span>Révision</span><span class="tag">atelier</span></div>
+                <div class="mini-item"><span>Freinage</span><span class="tag">contrôle</span></div>
+                <div class="mini-item"><span>Batterie</span><span class="tag">service</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous prenons en charge les besoins les plus fréquents pour vous aider à entretenir votre véhicule au quotidien.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17V21" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12H7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M17 12H21" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="1.8"/></svg>
+            </div>
+            <h3>Entretien courant</h3>
+            <p>Vidange, filtres, niveaux et vérifications essentielles pour garder votre véhicule dans de bonnes conditions d'usage.</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 18L18 7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M14 6H19V11" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14L10 19" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 8.5L8.5 4.5L11.5 7.5L7.5 11.5L4.5 8.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Révision et contrôle</h3>
+            <p>Nous vous aidons à anticiper l'usure des pièces et à suivre l'entretien régulier de votre voiture avec un regard professionnel.</p>
+          </article>
+
+          <article class="card reveal delay-1">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="7" stroke="#fff" stroke-width="1.8"/><path d="M12 12L16.5 9.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5V6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Diagnostic</h3>
+            <p>Recherche de panne, voyants, comportement anormal du véhicule ou besoin de contrôle avant intervention.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 15H18" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8 15V10.8C8 8.7 9.8 7 12 7C14.2 7 16 8.7 16 10.8V15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 17.5H15.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Freinage</h3>
+            <p>Contrôle des éléments de freinage et remplacement des pièces d'usure selon l'état de votre véhicule.</p>
+          </article>
+
+          <article class="card reveal delay-2">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="6" width="9" height="12" rx="2" stroke="#fff" stroke-width="1.8"/><path d="M16 10H18.5C19.3 10 20 10.7 20 11.5V12.5C20 13.3 19.3 14 18.5 14H16" stroke="#fff" stroke-width="1.8"/><path d="M10 9H13" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Batterie et démarrage</h3>
+            <p>Vérification de la batterie et accompagnement en cas de difficulté de démarrage ou de faiblesse électrique.</p>
+          </article>
+
+          <article class="card reveal delay-3">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="6.2" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="#fff"/><path d="M12 5V3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="12 20.5V19" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="5 12H3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="20.5 12H19" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Pneus et contrôles visuels</h3>
+            <p>État général, usure, pression et vérifications utiles avant un départ, un trajet régulier ou un simple contrôle de routine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container hours-wrap">
+        <div class="hours-card reveal">
+          <div class="section-head" style="margin-bottom:10px;display:block;">
+            <h2>Horaires</h2>
+          </div>
+          <table aria-label="Horaires du garage">
+            <thead>
+              <tr><th>Jour</th><th>Ouverture</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="hours-note">Horaires à compléter</div>
+        </div>
+
+        <aside class="notice reveal delay-1">
+          <h3 style="margin:0 0 8px;">Avant votre venue</h3>
+          <p>Pour préparer votre passage au garage, vous pouvez nous appeler et nous préciser le motif de votre visite, le modèle de votre véhicule et le symptôme observé.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+          </div>
+        </div>
+        <div class="review-card reveal delay-1">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <div class="section-head" style="margin-bottom:10px;display:block;">
+            <h2>Contact</h2>
+          </div>
+          <p>Nous vous accueillons à notre garage à Lyon 5 pour vos demandes d'entretien et de réparation automobile.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span aria-hidden="true">📍</span>
+              <div><strong>Adresse</strong>131 rue Joliot Curie, 69005 Lyon</div>
+            </div>
+            <div class="contact-item">
+              <span aria-hidden="true">📞</span>
+              <div><strong>Téléphone</strong><a href="tel:0478251885">04 78 25 18 85</a></div>
+            </div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=131+rue+Joliot+Curie+69005+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+
+        <div class="contact-card reveal delay-1">
+          <h3 style="margin:0 0 10px;">Plan d'accès</h3>
+          <p>Notre garage se situe dans le 5e arrondissement de Lyon, rue Joliot Curie. Le secteur est accessible depuis les quartiers Point du Jour et Ménival. Selon votre trajet, vous pouvez utiliser les transports en commun lyonnais à proximité puis terminer à pied.</p>
+          <p style="margin-top:12px;">Si vous venez en voiture, préparez votre itinéraire avant le départ pour rejoindre plus facilement l'atelier.</p>
+          <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="tel:0478251885">Appeler</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>Garage Auto Services JURCO</strong><br>
+      131 rue Joliot Curie, 69005 Lyon<br>
+      © Garage Auto Services JURCO
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a class="call" href="tel:0478251885">Appeler</a>
+    <a class="route" href="https://www.google.com/maps/search/?api=1&query=131+rue+Joliot+Curie+69005+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=garage-auto-services-jurco-69005" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
