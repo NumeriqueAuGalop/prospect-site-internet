@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menuiserie Mt Rhône | Menuisier à Lyon</title>
+  <meta name="description" content="Menuiserie Mt Rhône, menuisier à Lyon 7e, quartier Gerland : agencement, fabrication sur mesure, pose et rénovation en bois, alu et PVC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f1e9;
+      --surface:#fffaf5;
+      --wood:#6b4a32;
+      --forest:#213a32;
+      --accent:#d9902b;
+      --text:#1b1a18;
+      --muted:#625b54;
+      --line:rgba(33,58,50,.12);
+      --shadow:0 12px 40px rgba(33,58,50,.10);
+      --radius:24px;
+      --radius-lg:32px;
+      --header-h:76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(217,144,43,.12), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(107,74,50,.10), transparent 28%),
+        linear-gradient(180deg, #fbf7f2 0%, var(--bg) 100%);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    .container{width:min(1120px, calc(100% - 32px));margin-inline:auto}
+    .demo{
+      position:sticky;top:0;z-index:60;
+      text-align:center;font-size:.85rem;
+      padding:8px 12px;
+      color:#fff;background:#3f342b;
+      letter-spacing:.02em;
+    }
+
+    header.site-header{
+      position:sticky;top:36px;z-index:50;
+      padding:10px 0;
+    }
+    .nav-wrap{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:12px 16px;
+      border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,250,245,.68);
+      backdrop-filter:blur(16px) saturate(140%);
+      -webkit-backdrop-filter:blur(16px) saturate(140%);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;
+    }
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;flex:none;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--forest),var(--wood));
+      color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .brand-text{min-width:0}
+    .brand-text strong{
+      display:block;font-family:Manrope,Inter,sans-serif;font-size:1rem;line-height:1.1;
+    }
+    .brand-text span{display:block;font-size:.85rem;color:var(--muted)}
+
+    .nav-toggle{display:none}
+    .burger{
+      display:none;align-items:center;justify-content:center;
+      width:48px;height:48px;border-radius:14px;cursor:pointer;
+      border:1px solid var(--line);background:rgba(255,255,255,.7);
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:"";display:block;width:20px;height:2px;background:var(--forest);border-radius:2px;position:relative;
+      transition:.25s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    nav ul{display:flex;gap:10px;list-style:none;padding:0;margin:0;align-items:center}
+    nav a{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:0 14px;border-radius:14px;color:var(--forest);font-weight:600;
+    }
+    nav a:hover, nav a:focus-visible{background:rgba(33,58,50,.08);outline:none}
+
+    .hero{
+      padding:42px 0 28px;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch;
+      min-height:calc(100svh - 180px);
+    }
+    .hero-copy, .hero-visual{
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      overflow:hidden;position:relative;
+    }
+    .hero-copy{
+      padding:clamp(28px,4vw,48px);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.88)),
+        linear-gradient(135deg, rgba(217,144,43,.12), rgba(33,58,50,.08));
+      border:1px solid rgba(255,255,255,.6);
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      width:max-content;max-width:100%;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(255,255,255,.85);border:1px solid var(--line);
+      color:var(--forest);font-weight:700;font-size:.92rem;
+    }
+    h1{
+      margin:18px 0 14px;
+      font-family:Manrope,Inter,sans-serif;
+      font-size:clamp(2.7rem,7vw,5.5rem);
+      line-height:.94;letter-spacing:-.04em;
+    }
+    .hero-copy p{
+      font-size:clamp(1rem,2vw,1.2rem);
+      color:var(--muted);max-width:56ch;margin:0 0 22px;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+    .btn{
+      min-height:50px;padding:0 18px;border-radius:16px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:1px solid transparent;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary{background:var(--forest);color:#fff;box-shadow:0 10px 24px rgba(33,58,50,.18)}
+    .btn-secondary{background:rgba(255,255,255,.9);color:var(--forest);border-color:var(--line)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-points{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;
+    }
+    .point{
+      padding:14px;border-radius:18px;background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+    }
+    .point strong{display:block;font-size:1rem;color:var(--forest)}
+    .point span{display:block;font-size:.92rem;color:var(--muted)}
+
+    .hero-visual{
+      background:
+        linear-gradient(145deg, rgba(33,58,50,.96), rgba(107,74,50,.92));
+      padding:18px;
+      display:grid;place-items:center;
+      min-height:420px;
+    }
+    .glass-card{
+      width:100%;height:100%;border-radius:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(6px);
+      display:grid;place-items:center;padding:24px;position:relative;overflow:hidden;
+    }
+    .grain{
+      position:absolute;inset:0;opacity:.18;pointer-events:none;
+      background-image:radial-gradient(rgba(255,255,255,.4) .8px, transparent .8px);
+      background-size:14px 14px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.3));
+    }
+
+    main section{padding:28px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-head h2{
+      margin:0;font-family:Manrope,Inter,sans-serif;
+      font-size:clamp(1.8rem,3.2vw,3rem);line-height:1;letter-spacing:-.03em;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:52ch}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:18px;
+    }
+    .card{
+      grid-column:span 4;
+      background:rgba(255,250,245,.88);
+      border:1px solid var(--line);
+      border-radius:26px;padding:22px;box-shadow:var(--shadow);
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .card.large{grid-column:span 6}
+    .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 16px 36px rgba(33,58,50,.14);border-color:rgba(217,144,43,.35)}
+    .icon{
+      width:52px;height:52px;border-radius:16px;margin-bottom:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(217,144,43,.18), rgba(255,255,255,.7));
+      color:var(--forest);
+    }
+    .card h3{margin:0 0 8px;font-size:1.15rem;color:var(--forest)}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours, .reviews, .contact-panel{
+      background:rgba(255,250,245,.88);
+      border:1px solid var(--line);
+      border-radius:28px;padding:24px;box-shadow:var(--shadow);
+    }
+    table{width:100%;border-collapse:collapse;font-size:1rem}
+    th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--forest)}
+    tr:last-child td{border-bottom:0}
+    .note{margin-top:14px;color:var(--muted);font-weight:600}
+
+    .reviews p{margin:0;font-size:1.1rem;color:var(--muted)}
+
+    .contact-grid{
+      display:grid;grid-template-columns:1fr .95fr;gap:18px;
+    }
+    .contact-list{display:grid;gap:14px}
+    .contact-item{
+      padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line);
+    }
+    .contact-item strong{display:block;color:var(--forest);margin-bottom:4px}
+    .map-link{
+      display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+      padding:0 16px;border-radius:14px;background:var(--accent);color:#24190d;font-weight:800;
+      margin-top:8px;
+    }
+    .mini-map{
+      border-radius:24px;overflow:hidden;min-height:100%;background:
+      linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.7)),
+      linear-gradient(135deg, rgba(217,144,43,.2), rgba(33,58,50,.12));
+      border:1px solid var(--line);padding:22px;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    footer{
+      padding:26px 0 100px;color:var(--muted);
+    }
+    .footer-box{
+      border-top:1px solid var(--line);padding-top:18px;
+      display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:55;
+      display:none;grid-template-columns:1fr 1fr;gap:10px;
+      padding:10px;border-radius:22px;
+      background:rgba(255,250,245,.82);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.5);
+      box-shadow:var(--shadow);
+    }
+    .mobile-bar a{
+      min-height:52px;border-radius:16px;font-weight:800;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .mobile-bar a:first-child{background:var(--forest);color:#fff}
+    .mobile-bar a:last-child{background:#fff;border:1px solid var(--line);color:var(--forest)}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    @media (max-width: 900px){
+      .hero-grid, .contact-grid{grid-template-columns:1fr}
+      .card,.card.large{grid-column:span 6}
+      .hero-points{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      header.site-header{top:36px}
+      .burger{display:flex}
+      nav{
+        position:absolute;top:calc(100% + 10px);left:0;right:0;
+        opacity:0;transform:translateY(-8px);pointer-events:none;
+        transition:.22s ease;
+      }
+      nav ul{
+        flex-direction:column;align-items:stretch;padding:10px;
+        background:rgba(255,250,245,.96);backdrop-filter:blur(12px);
+        border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+      }
+      nav a{justify-content:flex-start;padding:12px 14px}
+      .nav-toggle:checked ~ nav{opacity:1;transform:none;pointer-events:auto}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+      .card,.card.large{grid-column:span 12}
+      .mobile-bar{display:grid}
+      h1{max-width:10ch}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Menuiserie Mt Rhône",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "105 rue de Gerland",
+      "postalCode": "69007",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "+33983220017",
+    "url": "https://example.com"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18L12 4l8 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Menuiserie Mt Rhône</strong>
+          <span>Menuisier à Lyon 7e</span>
+        </div>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Bois, alu, PVC • Gerland, Lyon 7e</div>
+          <h1>Vos projets sur mesure, posés avec précision.</h1>
+          <p>À deux pas de Gerland, nous réalisons vos menuiseries intérieures et extérieures avec un travail soigné, des finitions nettes et des solutions adaptées à votre habitat comme à vos locaux professionnels.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:0983220017">Appeler</a>
+          </div>
+          <div class="hero-points" aria-label="Points forts">
+            <div class="point reveal delay-1"><strong>Sur mesure</strong><span>Créations adaptées à vos contraintes et à vos usages.</span></div>
+            <div class="point reveal delay-2"><strong>Pose soignée</strong><span>Interventions propres et finitions attentives.</span></div>
+            <div class="point reveal delay-3"><strong>Proximité</strong><span>Présents à Lyon pour vous accompagner localement.</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1" aria-label="Illustration de menuiserie">
+          <div class="glass-card">
+            <div class="grain"></div>
+            <svg viewBox="0 0 560 520" role="img" aria-label="Illustration d'un atelier de menuiserie et d'une fenêtre sur mesure">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7dfbf"/>
+                  <stop offset="100%" stop-color="#d9902b"/>
+                </linearGradient>
+              </defs>
+              <rect x="60" y="70" width="440" height="300" rx="28" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.24)"/>
+              <rect x="105" y="110" width="220" height="210" rx="20" fill="#f8f2ea"/>
+              <rect x="125" y="130" width="180" height="170" rx="16" fill="#e8ded0" stroke="#6b4a32" stroke-width="10"/>
+              <path d="M215 130v170M125 215h180" stroke="#6b4a32" stroke-width="8"/>
+              <rect x="350" y="140" width="90" height="16" rx="8" fill="url(#g1)"/>
+              <rect x="350" y="178" width="130" height="16" rx="8" fill="rgba(255,255,255,0.55)"/>
+              <rect x="350" y="216" width="110" height="16" rx="8" fill="rgba(255,255,255,0.35)"/>
+              <rect x="95" y="392" width="370" height="28" rx="14" fill="rgba(255,255,255,0.16)"/>
+              <rect x="130" y="360" width="70" height="26" rx="13" fill="#d9902b"/>
+              <rect x="210" y="348" width="118" height="38" rx="18" fill="#f0e3d4"/>
+              <rect x="340" y="360" width="92" height="26" rx="13" fill="#8f6747"/>
+              <circle cx="420" cy="104" r="32" fill="rgba(255,255,255,0.12)"/>
+              <path d="M409 104h22M420 93v22" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nos services</h2>
+          <p>Nous accompagnons vos projets de fabrication, rénovation et pose avec des solutions durables, fonctionnelles et harmonieuses.</p>
+        </div>
+        <div class="bento">
+          <article class="card large reveal">
+            <div class="icon" aria-hidden="true">🪟</div>
+            <h3>Fenêtres et portes-fenêtres</h3>
+            <p>Remplacement et installation de menuiseries en bois, alu ou PVC pour améliorer l’isolation, la lumière et le confort au quotidien.</p>
+          </article>
+          <article class="card reveal delay-1">
+            <div class="icon" aria-hidden="true">🚪</div>
+            <h3>Portes d’entrée et portes intérieures</h3>
+            <p>Des ouvertures adaptées à votre style, à votre niveau de sécurité recherché et à la circulation de vos espaces.</p>
+          </article>
+          <article class="card reveal delay-2">
+            <div class="icon" aria-hidden="true">🧰</div>
+            <h3>Agencement sur mesure</h3>
+            <p>Placards, rangements, habillages, claustras ou aménagements bois pensés pour exploiter chaque volume avec précision.</p>
+          </article>
+          <article class="card reveal delay-1">
+            <div class="icon" aria-hidden="true">🏠</div>
+            <h3>Volets, baies et fermetures</h3>
+            <p>Solutions pratiques et esthétiques pour protéger votre habitat tout en conservant une façade soignée.</p>
+          </article>
+          <article class="card large reveal delay-2">
+            <div class="icon" aria-hidden="true">🪚</div>
+            <h3>Rénovation et ajustements</h3>
+            <p>Reprise de menuiseries existantes, réglages, finitions et améliorations pour prolonger la qualité d’usage de vos installations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head">
+          <h2>Horaires</h2>
+          <p>Retrouvez ici nos disponibilités d’accueil et d’intervention.</p>
+        </div>
+        <div class="hours reveal">
+          <table aria-label="Horaires de Menuiserie Mt Rhône">
+            <thead>
+              <tr><th>Jour</th><th>Horaires</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="note">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head">
+          <h2>Avis clients</h2>
+          <p>Nous partageons ici les retours laissés par nos clients.</p>
+        </div>
+        <div class="reviews reveal">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>Parlez-nous de votre besoin en rénovation, remplacement ou création sur mesure.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-panel reveal">
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Adresse</strong>
+                <span>105 rue de Gerland, 69007 Lyon</span>
+              </div>
+              <div class="contact-item">
+                <strong>Téléphone</strong>
+                <a href="tel:0983220017">09 83 22 00 17</a>
+              </div>
+              <div class="contact-item">
+                <strong>Plan d’accès</strong>
+                <span>Nous vous accueillons dans le quartier de Gerland, au sud de Lyon 7e. Accès pratique depuis les environs de Jean Jaurès et de la Halle Tony Garnier, avec les transports en commun lyonnais à proximité selon votre point de départ.</span>
+              </div>
+            </div>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=105%20rue%20de%20Gerland%2069007%20Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="mini-map reveal delay-1" aria-hidden="true">
+            <svg viewBox="0 0 520 340" role="img" aria-label="Plan stylisé de localisation à Gerland">
+              <rect x="0" y="0" width="520" height="340" rx="28" fill="#f8f2ea"/>
+              <path d="M40 90C150 70 180 150 300 130C390 115 420 50 480 62" stroke="#d8c6b2" stroke-width="22" fill="none" stroke-linecap="round"/>
+              <path d="M60 270C160 230 190 170 280 200C350 223 390 276 470 250" stroke="#c8d8d0" stroke-width="28" fill="none" stroke-linecap="round"/>
+              <path d="M120 40v260M240 30v280M360 50v230" stroke="#e7ddd1" stroke-width="12" stroke-linecap="round"/>
+              <path d="M40 160h430M70 230h360" stroke="#e7ddd1" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="300" cy="165" r="26" fill="#d9902b"/>
+              <circle cx="300" cy="165" r="11" fill="#fff7ec"/>
+              <rect x="208" y="270" width="184" height="34" rx="17" fill="#213a32"/>
+              <text x="300" y="292" text-anchor="middle" fill="#ffffff" font-size="18" font-family="Inter, Arial, sans-serif">105 rue de Gerland</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <div>Menuiserie Mt Rhône — 105 rue de Gerland, 69007 Lyon</div>
+      <div><a href="tel:0983220017">09 83 22 00 17</a></div>
+      <div>© Menuiserie Mt Rhône</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:0983220017">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=105%20rue%20de%20Gerland%2069007%20Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=menuiserie-mt-rhone-69007" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
