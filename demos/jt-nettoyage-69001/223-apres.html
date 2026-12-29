@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numogalo | Nettoyage à Lyon</title>
+  <meta name="description" content="Numogalo, service de nettoyage à Lyon 1er. Entretien de locaux, vitres, remise en état et nettoyage régulier à proximité des Terreaux.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4fbff;
+      --surface:#ffffff;
+      --primary:#0f3d56;
+      --secondary:#4fb3bf;
+      --accent:#00d084;
+      --text:#10212b;
+      --muted:#5d6c76;
+      --line:rgba(15,61,86,.12);
+      --shadow:0 20px 50px rgba(16,33,43,.10);
+      --radius:24px;
+      --radius-sm:18px;
+      --header-h:78px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(79,179,191,.18), transparent 30%),
+        radial-gradient(circle at 80% 0%, rgba(0,208,132,.14), transparent 28%),
+        linear-gradient(180deg, #eefaff 0%, #f9fdff 42%, #ffffff 100%);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    .container{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+    .demo-bar{
+      text-align:center;
+      padding:8px 12px;
+      font-size:.9rem;
+      background:#0f3d56;
+      color:#fff;
+      letter-spacing:.02em;
+    }
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(255,255,255,.7);
+      border-bottom:1px solid rgba(255,255,255,.55);
+    }
+    .nav-wrap{
+      min-height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      font-family:Manrope,Inter,sans-serif;
+      font-weight:800;
+      font-size:1.1rem;
+      letter-spacing:.02em;
+      color:var(--primary);
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand-badge{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;box-shadow:var(--shadow);
+      flex:none;
+    }
+    .nav-toggle{display:none}
+    .burger{
+      display:none;
+      width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+      background:rgba(255,255,255,.7);
+      align-items:center;justify-content:center;cursor:pointer;
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:"";display:block;width:22px;height:2px;background:var(--primary);border-radius:2px;position:relative;transition:.25s ease;
+    }
+    .burger span::before{position:absolute;top:-7px}
+    .burger span::after{position:absolute;top:7px}
+    nav ul{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+    nav a{
+      min-height:44px;padding:10px 14px;border-radius:999px;
+      display:flex;align-items:center;color:var(--primary);font-weight:600;
+    }
+    nav a:hover,nav a:focus-visible{background:rgba(79,179,191,.12);outline:none}
+
+    .hero{position:relative;overflow:hidden;padding:48px 0 22px}
+    .hero-grid{
+      min-height:calc(100vh - var(--header-h) - 40px);
+      display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.7);border:1px solid rgba(15,61,86,.08);color:var(--primary);font-weight:700;font-size:.95rem;
+    }
+    h1{
+      font-family:Manrope,Inter,sans-serif;
+      font-size:clamp(2.6rem,6vw,5.5rem);
+      line-height:.95;
+      letter-spacing:-.04em;
+      margin:18px 0 18px;
+      color:var(--primary);
+    }
+    .hero p{
+      font-size:clamp(1rem,1.8vw,1.22rem);
+      color:var(--muted);
+      max-width:62ch;
+      margin:0 0 24px;
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      min-height:52px;padding:0 20px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
+      font-weight:800;letter-spacing:.01em;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--primary),#195f86);color:#fff;box-shadow:0 14px 30px rgba(15,61,86,.22)}
+    .btn-secondary{background:rgba(255,255,255,.85);border-color:var(--line);color:var(--primary)}
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+    .hero-card{
+      position:relative;background:rgba(255,255,255,.68);backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:22px;box-shadow:var(--shadow);
+    }
+    .hero-card .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.62));
+      border:1px solid rgba(15,61,86,.08);border-radius:24px;padding:18px;
+    }
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .stat{padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}
+    .stat strong{display:block;color:var(--primary);font-size:1.1rem}
+    .section{padding:28px 0 16px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .section h2{
+      margin:0;font-family:Manrope,Inter,sans-serif;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;color:var(--primary);
+    }
+    .section-sub{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:16px;
+    }
+    .card{
+      background:rgba(255,255,255,.9);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 24px 44px rgba(16,33,43,.12);border-color:rgba(79,179,191,.35)}
+    .service-1{grid-column:span 7}
+    .service-2{grid-column:span 5}
+    .service-3,.service-4,.service-5,.service-6{grid-column:span 6}
+    .icon{
+      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;
+      background:linear-gradient(135deg,rgba(79,179,191,.18),rgba(0,208,132,.18));color:var(--primary)
+    }
+    .card h3{margin:0 0 8px;font-size:1.12rem;color:var(--primary)}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-wrap,.review-box,.contact-grid{
+      display:grid;gap:16px;
+    }
+    .hours-card,.review-card,.contact-card,.map-card{
+      background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--line)}
+    th{color:var(--primary);font-size:.98rem}
+    td{color:var(--muted)}
+    .note{margin-top:14px;color:var(--primary);font-weight:700}
+    .review-card p,.contact-card p,.map-card p{margin:0;color:var(--muted)}
+    .contact-grid{grid-template-columns:1fr 1fr}
+    .contact-list{display:grid;gap:12px;margin-top:10px}
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:#f8fcff;border:1px solid var(--line)
+    }
+    .contact-item strong{display:block;color:var(--primary)}
+    .contact-link{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+    .site-footer{
+      padding:32px 0 100px;margin-top:22px;color:var(--muted)
+    }
+    .footer-box{
+      border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
+    }
+
+    .mobile-bar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
+      display:none;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-radius:22px;
+      background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border:1px solid rgba(15,61,86,.08);box-shadow:var(--shadow)
+    }
+    .mobile-bar a{min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800}
+    .mobile-bar .call{background:var(--primary);color:#fff}
+    .mobile-bar .route{background:#ecfbf4;color:var(--primary);border:1px solid rgba(0,208,132,.28)}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}.delay-4{animation-delay:.32s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+    .visually-hidden{
+      position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+    }
+
+    @media (max-width: 920px){
+      .hero-grid,.contact-grid{grid-template-columns:1fr}
+      .service-1,.service-2,.service-3,.service-4,.service-5,.service-6{grid-column:span 12}
+    }
+    @media (max-width: 760px){
+      :root{--header-h:72px}
+      .container{width:min(1120px,calc(100% - 20px))}
+      .burger{display:flex}
+      nav{
+        position:absolute;left:12px;right:12px;top:calc(100% + 8px);
+        background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid var(--line);
+        border-radius:24px;box-shadow:var(--shadow);padding:10px;display:none
+      }
+      nav ul{flex-direction:column}
+      nav a{padding:12px 14px}
+      .nav-toggle:checked ~ nav{display:block}
+      .nav-toggle:checked + label span{background:transparent}
+      .nav-toggle:checked + label span::before{top:0;transform:rotate(45deg)}
+      .nav-toggle:checked + label span::after{top:0;transform:rotate(-45deg)}
+      .hero{padding-top:22px}
+      .hero-grid{min-height:auto}
+      .hero-stats{grid-template-columns:1fr}
+      .mobile-bar{display:grid}
+      .site-footer{padding-bottom:110px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Numogalo",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "postalCode": "69001",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "telephone": "",
+    "url": "",
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Numogalo - Accueil">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3l1.4 4.2L18 8.6l-3.6 2.6 1.4 4.2L12 12.8 8.2 15.4l1.4-4.2L6 8.6l4.6-1.4L12 3z" fill="currentColor"/>
+          </svg>
+        </span>
+        Numogalo
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Nettoyage à Lyon 1er • secteur Terreaux / Hôtel de Ville</span>
+          <h1>Des espaces nets, sains et impeccables.</h1>
+          <p>Chez Numogalo, nous prenons soin de vos locaux, parties communes, vitrines et remises en état avec une attention constante aux finitions. À deux pas de la rue Paul Chenavard, nous intervenons à Lyon avec sérieux et régularité.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="#">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-1" aria-label="Présentation des interventions de nettoyage">
+          <div class="panel">
+            <svg viewBox="0 0 560 340" role="img" aria-label="Illustration de matériel de nettoyage" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f3d56"/>
+                  <stop offset="100%" stop-color="#4fb3bf"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00d084"/>
+                  <stop offset="100%" stop-color="#4fb3bf"/>
+                </linearGradient>
+              </defs>
+              <rect x="20" y="24" width="520" height="292" rx="28" fill="#effaff"/>
+              <circle cx="430" cy="88" r="48" fill="#dff7fb"/>
+              <circle cx="128" cy="78" r="28" fill="#e7fbf2"/>
+              <rect x="120" y="110" width="210" height="140" rx="24" fill="url(#g1)" opacity="0.14"/>
+              <rect x="160" y="95" width="28" height="160" rx="14" fill="url(#g1)"/>
+              <rect x="146" y="90" width="58" height="24" rx="12" fill="#0f3d56"/>
+              <rect x="132" y="244" width="88" height="18" rx="9" fill="#4fb3bf"/>
+              <rect x="258" y="110" width="100" height="126" rx="20" fill="#ffffff" stroke="#d8eef5"/>
+              <rect x="280" y="84" width="56" height="34" rx="12" fill="#0f3d56"/>
+              <path d="M290 150c18-18 58-18 76 0" stroke="#4fb3bf" stroke-width="10" stroke-linecap="round"/>
+              <path d="M302 177c10-10 40-10 50 0" stroke="#00d084" stroke-width="10" stroke-linecap="round"/>
+              <rect x="390" y="144" width="70" height="96" rx="18" fill="url(#g2)" opacity="0.95"/>
+              <rect x="406" y="124" width="38" height="28" rx="10" fill="#0f3d56"/>
+              <circle cx="424" cy="196" r="16" fill="#ffffff" opacity="0.9"/>
+              <path d="M419 196l4 4 7-8" stroke="#0f3d56" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M82 266h394" stroke="#cfe6ee" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+            <div class="hero-stats">
+              <div class="stat"><strong>Locaux</strong><span>entretien régulier</span></div>
+              <div class="stat"><strong>Vitres</strong><span>traces et finitions soignées</span></div>
+              <div class="stat"><strong>Remise en état</strong><span>après travaux ou déménagement</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p class="section-sub">Nous adaptons nos interventions à vos besoins, à la fréquence souhaitée et au niveau d'exigence de vos espaces professionnels ou résidentiels.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card service-1 reveal delay-1">
+            <div class="icon" aria-hidden="true">🧼</div>
+            <h3>Entretien de bureaux et locaux</h3>
+            <p>Nous assurons le nettoyage des sols, surfaces, points de contact, sanitaires et espaces d'accueil pour garder des lieux propres et agréables au quotidien.</p>
+          </article>
+
+          <article class="card service-2 reveal delay-2">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Nettoyage de vitrines et surfaces vitrées</h3>
+            <p>Nous redonnons éclat et transparence à vos vitrines, baies et cloisons vitrées avec un rendu net, sans traces.</p>
+          </article>
+
+          <article class="card service-3 reveal delay-1">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <h3>Parties communes d'immeubles</h3>
+            <p>Nous entretenons halls, escaliers, paliers, ascenseurs et accès pour des espaces communs toujours soignés.</p>
+          </article>
+
+          <article class="card service-4 reveal delay-2">
+            <div class="icon" aria-hidden="true">🛠️</div>
+            <h3>Remise en état</h3>
+            <p>Nous intervenons après travaux, déménagement ou chantier léger pour remettre les lieux en ordre avant réouverture ou réinstallation.</p>
+          </article>
+
+          <article class="card service-5 reveal delay-3">
+            <div class="icon" aria-hidden="true">🧽</div>
+            <h3>Nettoyage ponctuel</h3>
+            <p>Nous proposons des passages ciblés pour un besoin précis, un événement, une période de forte activité ou un grand ménage de saison.</p>
+          </article>
+
+          <article class="card service-6 reveal delay-4">
+            <div class="icon" aria-hidden="true">♻️</div>
+            <h3>Interventions soignées et organisées</h3>
+            <p>Nous privilégions une méthode de travail claire, des gestes précis et une présence discrète pour limiter la gêne pendant nos interventions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires">
+      <div class="container hours-wrap">
+        <div class="section-head reveal">
+          <div>
+            <h2>Horaires</h2>
+            <p class="section-sub">Nous convenons avec vous des créneaux d'intervention selon vos contraintes d'ouverture, d'accueil ou d'activité.</p>
+          </div>
+        </div>
+        <div class="hours-card reveal delay-1">
+          <table aria-label="Horaires de Numogalo">
+            <thead>
+              <tr><th>Jour</th><th>Horaires</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <div class="note">Horaires à compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis">
+      <div class="container review-box">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+            <p class="section-sub">Vos retours comptent pour nous et reflètent la qualité de notre travail au quotidien.</p>
+          </div>
+        </div>
+        <div class="review-card reveal delay-1">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+            <p class="section-sub">Parlez-nous de vos besoins en nettoyage à Lyon : fréquence, type de locaux et zone d'intervention.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal delay-1">
+            <div class="contact-list">
+              <div class="contact-item">
+                <div aria-hidden="true">📍</div>
+                <div>
+                  <strong>Adresse</strong>
+                  <span></span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div aria-hidden="true">📞</div>
+                <div>
+                  <strong>Téléphone</strong>
+                  <a class="contact-link" href="#">Téléphone à compléter</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div aria-hidden="true">🗺️</div>
+                <div>
+                  <strong>Accès</strong>
+                  <span>Nous sommes situés dans le centre de Lyon, à proximité de l'Hôtel de Ville et de la place des Terreaux. Métro A et C : Hôtel de Ville - Louis Pradel. Plusieurs lignes de bus desservent également le secteur. Accès rapide depuis Presqu'île et Croix-Rousse.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="map-card reveal delay-2">
+            <h3 style="margin:0 0 10px;color:var(--primary)">Plan d'accès</h3>
+            <p>Depuis la place des Terreaux, rejoignez la rue Paul Chenavard en quelques minutes à pied. Le secteur est facilement accessible en transports en commun lyonnais et à proximité immédiate du centre-ville.</p>
+            <p style="margin-top:16px;"><a class="contact-link" href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-box">
+      <div>Numogalo — </div>
+      <div>© Numogalo</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a class="call" href="#">Appeler</a>
+    <a class="route" href="#" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+</body>
+</html>
