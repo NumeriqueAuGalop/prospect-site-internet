@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrosserie Fernandes | Lyon 6</title>
+  <meta name="description" content="Carrosserie Fernandes, garage auto à Lyon 6 : carrosserie, débosselage, peinture, remise en état et accompagnement pour vos réparations automobiles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1720;
+      --surface: #16202c;
+      --surface-2: #1d2a38;
+      --text: #f6f8fb;
+      --muted: #b9c3cf;
+      --primary: #d9dde3;
+      --secondary: #1d2a38;
+      --accent: #ff6b2c;
+      --accent-2: #ff8b59;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.22);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(255,107,44,0.18), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(255,255,255,0.06), transparent 20%),
+        linear-gradient(180deg, #0b1118 0%, #101823 100%);
+      line-height: 1.6;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 88px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--primary);
+      font-size: 0.92rem;
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,107,44,0.12);
+    }
+
+    .demo-banner {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #0b1118;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      background: rgba(11,17,24,0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(16px);
+    }
+    .header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(255,107,44,0.35);
+      color: white;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-toggle { display: none; }
+    .burger {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: white;
+      border-radius: 999px;
+      position: relative;
+      transition: 0.3s ease;
+    }
+    .burger span::before,
+    .burger span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .burger span::before { top: -6px; }
+    .burger span::after { top: 6px; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-menu a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      color: var(--primary);
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .hero {
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      align-items: center;
+      padding: 44px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='1200' height='800' viewBox='0 0 1200 800' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.16'%3E%3Cpath d='M96 612C236 488 428 440 634 462C826 482 1010 418 1132 280' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-dasharray='8 14'/%3E%3Cpath d='M55 683C208 558 394 519 570 546C773 577 952 540 1115 416' stroke='%23ff6b2c' stroke-width='2' stroke-linecap='round' stroke-dasharray='8 14'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      margin: 18px 0 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.7rem, 7vw, 5.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    .hero-copy p {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.1rem);
+      margin: 0 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      min-height: 48px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      border: 1px solid transparent;
+    }
+    .btn:hover,
+    .btn:focus-visible { transform: translateY(-2px); outline: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 16px 36px rgba(255,107,44,0.3);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border);
+      color: white;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-points span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 30px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      inset: auto -20% -20% auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255,107,44,0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .hero-card-top strong { font-size: 1rem; }
+    .badge {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--primary);
+    }
+    .hero-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .hero-card li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: var(--primary);
+    }
+    .icon-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,107,44,0.14);
+      color: var(--accent-2);
+      font-size: 0.95rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      margin: 12px 0 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .section-head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(255,107,44,0.4);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    }
+    .service-card:nth-child(1) { grid-column: span 5; }
+    .service-card:nth-child(2) { grid-column: span 7; }
+    .service-card:nth-child(3) { grid-column: span 4; }
+    .service-card:nth-child(4) { grid-column: span 4; }
+    .service-card:nth-child(5) { grid-column: span 4; }
+    .service-card:nth-child(6) { grid-column: span 12; }
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,107,44,0.18), rgba(255,107,44,0.08));
+      border: 1px solid rgba(255,107,44,0.2);
+      color: var(--accent-2);
+      margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.2rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .hours-grid,
+    .contact-grid,
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+    }
+    .hours-table th,
+    .hours-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hours-table th { color: white; font-weight: 600; }
+    .hours-table td { color: var(--primary); }
+    .hours-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .review-placeholder,
+    .contact-card,
+    .map-card {
+      min-height: 100%;
+    }
+    .review-box {
+      min-height: 220px;
+      border-radius: 22px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.03);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 14px;
+    }
+    .contact-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: var(--primary);
+    }
+    .contact-list a {
+      color: white;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,107,44,0.5);
+      text-underline-offset: 3px;
+    }
+
+    .footer {
+      padding: 26px 0 110px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer strong { color: white; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 55;
+      display: none;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(11,17,24,0.82);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.28);
+    }
+    .bottom-bar a {
+      flex: 1;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+    .bottom-bar .call { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .bottom-bar .route { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .reveal.delay-1 { animation-delay: 0.08s; }
+    .reveal.delay-2 { animation-delay: 0.16s; }
+    .reveal.delay-3 { animation-delay: 0.24s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .hours-grid,
+      .contact-grid,
+      .reviews-grid { grid-template-columns: 1fr; }
+      .service-card:nth-child(n) { grid-column: span 6; }
+    }
+
+    @media (max-width: 760px) {
+      :root { --header-h: 72px; }
+      .demo-banner { top: 82px; font-size: 0.74rem; }
+      .burger { display: inline-flex; }
+      .nav-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 16px;
+        right: 16px;
+        display: grid;
+        gap: 8px;
+        padding: 12px;
+        background: rgba(11,17,24,0.95);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 22px;
+        backdrop-filter: blur(16px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: 0.28s ease;
+      }
+      .nav-menu a { width: 100%; background: rgba(255,255,255,0.04); }
+      .nav-toggle:checked ~ .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .nav-toggle:checked + .burger span { background: transparent; }
+      .nav-toggle:checked + .burger span::before { top: 0; transform: rotate(45deg); }
+      .nav-toggle:checked + .burger span::after { top: 0; transform: rotate(-45deg); }
+      .hero { padding-top: 24px; }
+      .hero-copy h1 { max-width: 10ch; }
+      .section { padding: 74px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .service-card:nth-child(n) { grid-column: span 12; }
+      .bottom-bar { display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoBodyShop",
+    "name": "Carrosserie Fernandes",
+    "telephone": "+33 4 22 91 21 72",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "15 Rue Curie",
+      "postalCode": "69006",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="#accueil" class="brand" aria-label="Carrosserie Fernandes, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span class="brand-text">
+          <strong>Carrosserie Fernandes</strong>
+          <span>Lyon 6 • Carrosserie auto</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale" style="position: relative;">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Carrosserie à Lyon 6</span>
+          <h1>Votre carrosserie de confiance aux Brotteaux.</h1>
+          <p>Nous prenons soin de votre véhicule pour vos travaux de carrosserie, peinture et remise en état à deux pas du quartier des Brotteaux, de Foch et de la Part-Dieu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="tel:+33422912172">Appeler</a>
+          </div>
+          <div class="hero-points" aria-label="Points forts">
+            <span>Carrosserie</span>
+            <span>Peinture auto</span>
+            <span>Débosselage</span>
+            <span>Lyon 6</span>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal delay-1" aria-label="Prestations principales">
+          <div class="hero-card-top">
+            <strong>Interventions courantes</strong>
+            <span class="badge">Sur rendez-vous</span>
+          </div>
+          <ul>
+            <li><span class="icon-chip" aria-hidden="true">⚒</span><span>Réparation de rayures, impacts et éléments de carrosserie abîmés.</span></li>
+            <li><span class="icon-chip" aria-hidden="true">🎨</span><span>Mise en peinture avec finitions soignées et teinte adaptée à votre véhicule.</span></li>
+            <li><span class="icon-chip" aria-hidden="true">🚗</span><span>Remise en état après accrochage et préparation avant restitution.</span></li>
+          </ul>
+          <svg viewBox="0 0 520 260" role="img" aria-label="Illustration d'une voiture stylisée" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="carGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff8b59"/>
+                <stop offset="100%" stop-color="#ff6b2c"/>
+              </linearGradient>
+            </defs>
+            <rect x="30" y="180" width="460" height="10" rx="5" fill="rgba(255,255,255,0.12)"/>
+            <path d="M120 154C139 114 175 86 233 86H322C352 86 377 100 393 123L424 154H120Z" fill="url(#carGlow)" opacity="0.95"/>
+            <path d="M95 154H433C448 154 460 166 460 181V188H68V181C68 166 80 154 95 154Z" fill="#d9dde3"/>
+            <path d="M176 102H319C338 102 352 112 361 128H154C161 111 169 102 176 102Z" fill="#0f1720" opacity="0.35"/>
+            <circle cx="148" cy="189" r="28" fill="#0f1720"/>
+            <circle cx="148" cy="189" r="14" fill="#d9dde3"/>
+            <circle cx="377" cy="189" r="28" fill="#0f1720"/>
+            <circle cx="377" cy="189" r="14" fill="#d9dde3"/>
+            <rect x="404" y="162" width="31" height="8" rx="4" fill="#ff8b59"/>
+            <rect x="87" y="162" width="22" height="8" rx="4" fill="#fff" opacity="0.9"/>
+          </svg>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Nos services</span>
+            <h2>Des prestations adaptées à votre véhicule</h2>
+          </div>
+          <p>Nous vous accueillons pour les réparations esthétiques et les remises en état de carrosserie les plus courantes.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card service-card reveal delay-1">
+            <div class="service-icon" aria-hidden="true">🛠️</div>
+            <h3>Réparation carrosserie</h3>
+            <p>Nous intervenons sur les éléments endommagés de votre véhicule pour retrouver une ligne propre et soignée.</p>
+          </article>
+
+          <article class="card service-card reveal delay-2">
+            <div class="service-icon" aria-hidden="true">🎨</div>
+            <h3>Peinture automobile</h3>
+            <p>Nous réalisons vos travaux de peinture avec une attention particulière portée à l'harmonie de la teinte et des finitions.</p>
+          </article>
+
+          <article class="card service-card reveal delay-1">
+            <div class="service-icon" aria-hidden="true">✨</div>
+            <h3>Effacement de rayures</h3>
+            <p>Nous traitons les marques superficielles et les défauts visibles pour améliorer l'aspect de votre carrosserie.</p>
+          </article>
+
+          <article class="card service-card reveal delay-2">
+            <div class="service-icon" aria-hidden="true">🔩</div>
+            <h3>Débosselage</h3>
+            <p>Nous prenons en charge les bosses et petits enfoncements selon l'état de la zone concernée.</p>
+          </article>
+
+          <article class="card service-card reveal delay-3">
+            <div class="service-icon" aria-hidden="true">🚙</div>
+            <h3>Remise en état après choc</h3>
+            <p>Nous vous accompagnons pour les réparations de carrosserie à la suite d'un accrochage ou d'un impact.</p>
+          </article>
+
+          <article class="card service-card reveal delay-3">
+            <div class="service-icon" aria-hidden="true">📋</div>
+            <h3>Diagnostic visuel et prise de rendez-vous</h3>
+            <p>Nous échangeons avec vous sur l'état du véhicule et les travaux à prévoir avant intervention à l'atelier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Horaires</span>
+            <h2>Retrouvez-nous à l'atelier</h2>
+          </div>
+          <p>Nous vous recevons à Lyon 6. Pour toute demande, appelez-nous ou contactez-nous pour convenir d'un rendez-vous.</p>
+        </div>
+
+        <div class="hours-grid">
+          <div class="card reveal delay-1">
+            <table class="hours-table" aria-label="Horaires d'ouverture">
+              <thead>
+                <tr><th>Jour</th><th>Horaires</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Lundi</td><td>À compléter</td></tr>
+                <tr><td>Mardi</td><td>À compléter</td></tr>
+                <tr><td>Mercredi</td><td>À compléter</td></tr>
+                <tr><td>Jeudi</td><td>À compléter</td></tr>
+                <tr><td>Vendredi</td><td>À compléter</td></tr>
+                <tr><td>Samedi</td><td>À compléter</td></tr>
+                <tr><td>Dimanche</td><td>À compléter</td></tr>
+              </tbody>
+            </table>
+            <div class="hours-note">Horaires à compléter</div>
+          </div>
+
+          <div class="card reveal delay-2">
+            <h3>Avant votre venue</h3>
+            <p>Pour nous permettre de vous recevoir dans les meilleures conditions, nous vous invitons à nous appeler avant de passer à l'atelier.</p>
+            <ul class="contact-list">
+              <li><span class="icon-chip" aria-hidden="true">📞</span><span><a href="tel:+33422912172">+33 4 22 91 21 72</a></span></li>
+              <li><span class="icon-chip" aria-hidden="true">📍</span><span>15 Rue Curie, 69006 Lyon</span></li>
+              <li><span class="icon-chip" aria-hidden="true">🧭</span><span>Quartier Brotteaux, à proximité de la gare Part-Dieu et du cours Franklin Roosevelt.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Avis clients</span>
+            <h2>Ils parlent de leur passage chez nous</h2>
+          </div>
+          <p>Nous remercions nos clients pour leur confiance au quotidien.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="card review-placeholder reveal delay-1">
+            <div class="review-box">Vos meilleurs avis Google s'afficheront ici</div>
+          </div>
+          <div class="card reveal delay-2">
+            <h3>Un atelier proche de vous</h3>
+            <p>Que vous veniez du 6e arrondissement, des Brotteaux, de Foch ou de la Part-Dieu, nous vous accueillons pour vos besoins de carrosserie automobile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Parlons de votre véhicule</h2>
+          </div>
+          <p>Nous sommes à votre écoute pour préparer votre passage à l'atelier.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="card contact-card reveal delay-1">
+            <h3>Coordonnées</h3>
+            <ul class="contact-list">
+              <li><span class="icon-chip" aria-hidden="true">📍</span><span>Carrosserie Fernandes<br>15 Rue Curie, 69006 Lyon</span></li>
+              <li><span class="icon-chip" aria-hidden="true">📞</span><span><a href="tel:+33422912172">+33 4 22 91 21 72</a></span></li>
+              <li><span class="icon-chip" aria-hidden="true">🚇</span><span>Accès TCL : secteur Brotteaux et Foch, à proximité de la gare Part-Dieu, du boulevard des Brotteaux et du cours Vitton.</span></li>
+            </ul>
+            <div class="hero-actions" style="margin-top: 22px; margin-bottom: 0;">
+              <a class="btn btn-primary" href="tel:+33422912172">Appeler</a>
+              <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=15+Rue+Curie,+69006+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+            </div>
+          </article>
+
+          <article class="card map-card reveal delay-2">
+            <h3>Plan d'accès</h3>
+            <p>Nous vous recevons au 15 Rue Curie dans le 6e arrondissement de Lyon. Si vous arrivez depuis la Part-Dieu, rejoignez le quartier des Brotteaux. Depuis Foch ou le cours Franklin Roosevelt, l'atelier se situe rapidement à proximité des grands axes du secteur.</p>
+            <svg viewBox="0 0 640 360" role="img" aria-label="Illustration de plan d'accès" xmlns="http://www.w3.org/2000/svg" style="margin-top: 20px; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,0.03);">
+              <rect width="640" height="360" fill="#121b26"/>
+              <path d="M0 280C100 230 160 240 240 280C330 325 410 320 520 255C563 230 602 214 640 206" stroke="#ff6b2c" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+              <path d="M40 40C120 88 195 105 265 94C349 80 429 91 506 143C547 171 591 187 640 192" stroke="#d9dde3" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+              <path d="M140 0V360M320 0V360M500 0V360" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+              <path d="M0 120H640M0 220H640" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+              <circle cx="360" cy="172" r="18" fill="#ff8b59"/>
+              <circle cx="360" cy="172" r="8" fill="#fff"/>
+              <rect x="382" y="148" width="140" height="46" rx="16" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)"/>
+              <text x="398" y="177" fill="#ffffff" font-size="18" font-family="Inter, sans-serif">Rue Curie</text>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>Carrosserie Fernandes</strong><br>
+      15 Rue Curie, 69006 Lyon • <a href="tel:+33422912172">+33 4 22 91 21 72</a><br>
+      © Carrosserie Fernandes
+    </div>
+  </footer>
+
+  <div class="bottom-bar" aria-label="Actions rapides">
+    <a class="call" href="tel:+33422912172">Appeler</a>
+    <a class="route" href="https://www.google.com/maps/search/?api=1&amp;query=15+Rue+Curie,+69006+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=carrosserie-fernandes-69006" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
