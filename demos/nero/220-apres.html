@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numogalo — Barbier à Genas</title>
+  <meta name="description" content="Numogalo, barbier à Genas près de Lyon : taille de barbe, coupe homme, rasage traditionnel et entretien soigné dans une adresse de proximité au .">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e0e10;
+      --surface:#17171b;
+      --surface-2:#1f2026;
+      --text:#f6f3ee;
+      --muted:#c8c1b8;
+      --line:rgba(255,255,255,.12);
+      --primary:#d9c2a3;
+      --primary-2:#9f7b54;
+      --accent:#8fd3ff;
+      --shadow:0 20px 50px rgba(0,0,0,.28);
+      --radius:24px;
+      --radius-sm:18px;
+      --max:1180px;
+      --header-h:74px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(159,123,84,.22), transparent 26%),
+        radial-gradient(circle at 85% 10%, rgba(143,211,255,.12), transparent 22%),
+        linear-gradient(180deg, #121216 0%, #0b0b0d 100%);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block;max-width:100%}
+    .container{width:min(calc(100% - 2rem), var(--max));margin-inline:auto}
+    .demo-banner{
+      position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1100;
+      background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border-radius:999px;padding:.4rem .8rem;font-size:.82rem;letter-spacing:.02em;
+      box-shadow:var(--shadow)
+    }
+
+    header.site-header{
+      position:sticky;top:0;z-index:1000;
+      background:rgba(14,14,16,.58);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    }
+    .header-row{
+      min-height:var(--header-h);
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    }
+    .brand{
+      display:flex;align-items:center;gap:.75rem;min-height:44px;padding:.35rem 0;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+      background:linear-gradient(145deg, rgba(217,194,163,.22), rgba(143,211,255,.12));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .brand-mark svg{width:24px;height:24px}
+    .brand-name{font-weight:800;letter-spacing:.08em;font-size:1rem}
+    .brand-sub{font-size:.82rem;color:var(--muted);margin-top:.1rem}
+
+    nav.primary-nav ul{display:flex;gap:.4rem;list-style:none;padding:0;margin:0}
+    nav.primary-nav a{
+      display:inline-flex;align-items:center;min-height:44px;padding:.65rem .95rem;border-radius:999px;
+      color:var(--muted);font-weight:600
+    }
+    nav.primary-nav a:hover, nav.primary-nav a:focus-visible{background:rgba(255,255,255,.06);color:var(--text);outline:none}
+
+    #menu-toggle{position:absolute;opacity:0;pointer-events:none}
+    .burger{
+      display:none;align-items:center;justify-content:center;min-width:48px;min-height:48px;
+      border-radius:14px;border:1px solid rgba(255,255,255,.12);cursor:pointer;
+      background:rgba(255,255,255,.04)
+    }
+    .burger span,.burger span::before,.burger span::after{
+      content:'';display:block;width:20px;height:2px;background:var(--text);border-radius:2px;position:relative;transition:.28s ease
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    main{overflow:hidden}
+    section{padding:clamp(3.5rem, 6vw, 6rem) 0}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .8rem;border-radius:999px;
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:var(--muted);
+      font-size:.92rem;font-weight:600
+    }
+    .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(143,211,255,.12)}
+
+    .hero{min-height:calc(100svh - var(--header-h));display:grid;align-items:center;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:2rem;align-items:center}
+    .hero h1{
+      margin:.9rem 0 1rem;font-family:'Playfair Display',serif;font-weight:800;
+      font-size:clamp(3rem, 8vw, 6.8rem);line-height:.93;letter-spacing:-.03em;
+    }
+    .hero h1 .accent{color:var(--primary)}
+    .hero p.lead{
+      margin:0 0 1.5rem;color:var(--muted);font-size:clamp(1.05rem, 2.4vw, 1.28rem);max-width:60ch
+    }
+    .cta-row{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.2rem}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:52px;padding:.9rem 1.15rem;
+      border-radius:999px;font-weight:800;letter-spacing:.01em;border:1px solid transparent;transition:transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+      box-shadow:var(--shadow)
+    }
+    .btn-primary{background:linear-gradient(135deg, var(--primary), var(--primary-2));color:#111}
+    .btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);outline:none}
+    .btn-secondary{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--text)}
+    .btn-secondary:hover,.btn-secondary:focus-visible{background:rgba(255,255,255,.08);outline:none}
+
+    .hero-card{
+      position:relative;padding:1.1rem;border-radius:32px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)
+    }
+    .hero-illustration{
+      aspect-ratio:1/1.12;border-radius:26px;overflow:hidden;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(217,194,163,.22), transparent 26%),
+        linear-gradient(180deg, #202127 0%, #121216 100%);
+      border:1px solid rgba(255,255,255,.08);position:relative
+    }
+    .hero-illustration svg{position:absolute;inset:0;width:100%;height:100%}
+    .mini-chip-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:.75rem}
+    .mini-chip{
+      padding:.9rem;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+      text-align:center
+    }
+    .mini-chip strong{display:block;font-size:.96rem}
+    .mini-chip span{display:block;color:var(--muted);font-size:.82rem;margin-top:.2rem}
+
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+    .section-head h2{margin:.4rem 0 0;font-size:clamp(1.9rem, 4.5vw, 3rem);line-height:1.05}
+    .section-head p{margin:0;color:var(--muted);max-width:56ch}
+
+    .bento{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:1rem
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:1.25rem;
+      box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .22s ease, border-color .22s ease, background .22s ease
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(217,194,163,.35)}
+    .card::after{
+      content:'';position:absolute;inset:auto -10% -35% auto;width:140px;height:140px;border-radius:50%;
+      background:radial-gradient(circle, rgba(217,194,163,.16), transparent 68%);pointer-events:none
+    }
+    .span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}
+    .service-icon{
+      width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:1rem;
+      background:linear-gradient(145deg, rgba(217,194,163,.18), rgba(143,211,255,.08));border:1px solid rgba(255,255,255,.1)
+    }
+    .service-icon svg{width:28px;height:28px}
+    .card h3{margin:0 0 .5rem;font-size:1.16rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-wrap{
+      display:grid;grid-template-columns:1fr .9fr;gap:1rem;align-items:start
+    }
+    .hours-table{
+      width:100%;border-collapse:collapse;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)
+    }
+    .hours-table th,.hours-table td{padding:1rem 1.1rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+    .hours-table tr:last-child td{border-bottom:none}
+    .hours-table th{color:var(--muted);font-weight:700;width:45%}
+    .note-card{min-height:100%;display:flex;flex-direction:column;justify-content:space-between}
+    .note-card strong{font-size:1.05rem}
+
+    .reviews-box,.contact-box{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .reviews-box{padding:1.4rem}
+    .reviews-placeholder{
+      min-height:180px;border-radius:20px;border:1px dashed rgba(255,255,255,.16);
+      display:grid;place-items:center;text-align:center;color:var(--muted);padding:1.5rem;background:rgba(255,255,255,.02)
+    }
+
+    .contact-grid{display:grid;grid-template-columns:1fr .95fr;gap:1rem}
+    .contact-box{padding:1.4rem}
+    .contact-list{display:grid;gap:.9rem;margin-top:.8rem}
+    .contact-item{
+      display:flex;gap:.85rem;align-items:flex-start;padding:1rem;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)
+    }
+    .contact-item svg{width:22px;height:22px;flex:0 0 auto;margin-top:.1rem}
+    .contact-item strong{display:block;margin-bottom:.15rem}
+    .map-link{
+      display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:1rem;padding:.85rem 1rem;border-radius:999px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:700
+    }
+    .map-link:hover,.map-link:focus-visible{background:rgba(255,255,255,.1);outline:none}
+
+    footer{
+      padding:2rem 0 calc(2rem + 80px);
+      border-top:1px solid rgba(255,255,255,.08);color:var(--muted)
+    }
+    .footer-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+    .mobile-bar{
+      position:fixed;left:0;right:0;bottom:0;z-index:1050;display:none;gap:.75rem;padding:.75rem;
+      background:rgba(12,12,14,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.1)
+    }
+    .mobile-bar a{
+      flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;font-weight:800
+    }
+    .mobile-bar .call{background:linear-gradient(135deg, var(--primary), var(--primary-2));color:#111}
+    .mobile-bar .route{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+
+    .fade-up{opacity:0;transform:translateY(14px);animation:fadeUp .8s ease forwards}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}.delay-4{animation-delay:.32s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    @media (max-width: 920px){
+      .hero-grid,.hours-wrap,.contact-grid{grid-template-columns:1fr}
+      .span-4,.span-6,.span-8{grid-column:span 6}
+    }
+
+    @media (max-width: 760px){
+      .demo-banner{top:auto;bottom:84px}
+      .burger{display:inline-flex}
+      nav.primary-nav{
+        position:fixed;top:calc(var(--header-h) + 8px);left:1rem;right:1rem;opacity:0;pointer-events:none;transform:translateY(-8px);
+        transition:.25s ease
+      }
+      nav.primary-nav ul{
+        flex-direction:column;padding:.6rem;background:rgba(14,14,16,.96);border:1px solid rgba(255,255,255,.1);
+        border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+      }
+      nav.primary-nav a{width:100%;padding:.95rem 1rem}
+      #menu-toggle:checked ~ nav.primary-nav{opacity:1;pointer-events:auto;transform:none}
+      #menu-toggle:checked + label.burger span{background:transparent}
+      #menu-toggle:checked + label.burger span::before{top:0;transform:rotate(45deg)}
+      #menu-toggle:checked + label.burger span::after{top:0;transform:rotate(-45deg)}
+      .hero{min-height:auto;padding-top:2rem}
+      .hero h1{font-size:clamp(2.9rem, 16vw, 4.6rem)}
+      .mini-chip-row{grid-template-columns:1fr}
+      .bento{grid-template-columns:1fr}
+      .span-4,.span-6,.span-8{grid-column:auto}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .mobile-bar{display:flex}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .fade-up{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Barbershop",
+    "name": "Numogalo",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "postalCode": "69740",
+      "addressLocality": "Genas",
+      "addressCountry": "FR"
+    },
+    "areaServed": "Lyon",
+    "url": "https://example.com"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner" aria-label="Information">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#accueil" aria-label="Numogalo, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" role="img" aria-label="Logo Numogalo">
+            <path d="M7 5v14M17 5v14M7 7l10 10M7 17l10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".95"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Numogalo</span>
+          <span class="brand-sub">Barbier à Genas</span>
+        </span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" aria-label="Ouvrir le menu">
+      <label class="burger" for="menu-toggle" aria-hidden="true"><span></span></label>
+
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow fade-up">Adresse de proximité à Genas</span>
+          <h1 id="hero-title" class="fade-up delay-1"><span class="accent">Numogalo</span><br>la barbe nette, le style juste.</h1>
+          <p class="lead fade-up delay-2">À deux pas du centre de Genas, nous accueillons les hommes qui veulent une coupe soignée, une barbe précise et un moment maîtrisé du premier geste jusqu’à la finition.</p>
+          <div class="cta-row fade-up delay-3">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="#">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-card fade-up delay-4">
+          <div class="hero-illustration" aria-hidden="true">
+            <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#d9c2a3" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#9f7b54" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#8fd3ff" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#d9c2a3" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="600" height="700" fill="transparent"/>
+              <circle cx="470" cy="110" r="74" fill="url(#g2)" opacity="0.55"/>
+              <path d="M219 118c25-25 137-30 169 34 18 37 12 79 12 116 0 30 12 47 28 67 19 24 25 58 16 90-15 49-64 84-112 95-18 4-37 6-55 4-58-6-115-38-136-95-13-34-10-74 9-106 11-18 27-32 35-51 9-20 3-42 5-63 4-43 5-68 29-91z" fill="#f4efe7" opacity="0.96"/>
+              <path d="M176 178c18-65 92-111 160-98 53 11 104 56 109 114-27-22-56-35-91-43-19-4-45-7-67-4-41 6-81 22-111 52z" fill="#1e1b19" opacity="0.95"/>
+              <path d="M218 390c23 14 49 21 78 23 34 3 71-4 98-22-6 31-24 63-49 83-20 16-42 24-65 24-22 0-44-8-63-23-25-19-46-52-52-85 16 0 35-1 53 0z" fill="#1a1715"/>
+              <path d="M186 378c26 11 58 17 93 17 51 0 97-13 127-35-6 51-57 91-127 91-66 0-121-35-133-82 13 4 26 6 40 9z" fill="url(#g1)" opacity="0.92"/>
+              <path d="M249 527c20 9 42 12 63 11 18-1 36-5 53-12" stroke="url(#g2)" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+              <g opacity="0.9">
+                <rect x="72" y="520" width="164" height="22" rx="11" fill="#f4efe7" opacity="0.15"/>
+                <rect x="72" y="560" width="120" height="22" rx="11" fill="#f4efe7" opacity="0.1"/>
+                <rect x="72" y="600" width="146" height="22" rx="11" fill="#f4efe7" opacity="0.08"/>
+              </g>
+              <g transform="translate(430 470)">
+                <rect x="0" y="0" width="92" height="92" rx="24" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.15)"/>
+                <path d="M32 52c8-12 20-20 28-20 8 0 8 10 0 20-8 10-20 18-28 18-8 0-8-8 0-18z" fill="url(#g1)"/>
+                <path d="M25 24l42 42" stroke="#8fd3ff" stroke-width="8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="mini-chip-row">
+            <div class="mini-chip"><strong>Coupe homme</strong><span>Finition soignée</span></div>
+            <div class="mini-chip"><strong>Taille de barbe</strong><span>Lignes nettes</span></div>
+            <div class="mini-chip"><strong>Rasage</strong><span>Gestes précis</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2 id="services-title">Nos prestations</h2>
+          </div>
+          <p>Nous travaillons les lignes, les volumes et les finitions pour un résultat propre, durable et facile à entretenir au quotidien.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-4 fade-up">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 4v16M17 4v16M7 8h10M7 12h10M7 16h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Coupe homme</h3>
+            <p>Coupe courte, dégradé, contours propres et coiffage final pour une tenue nette du matin au soir.</p>
+          </article>
+
+          <article class="card span-4 fade-up delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 18c4-6 10-10 14-12M7 20l10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3>Taille de barbe</h3>
+            <p>Structure de la barbe, travail des joues, du cou et de la moustache avec une ligne équilibrée selon votre visage.</p>
+          </article>
+
+          <article class="card span-4 fade-up delay-2">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 16c4-1 6-6 10-8 2-1 4-1 6 0-2 4-5 8-10 9-3 .7-4.7.3-6-1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 6l3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Rasage traditionnel</h3>
+            <p>Préparation de la peau, rasage précis et finitions délicates pour une sensation de fraîcheur et de netteté.</p>
+          </article>
+
+          <article class="card span-6 fade-up delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 18c1-5 4-8 6-8s5 3 6 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 8a4 4 0 1 1 8 0" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <h3>Coupe et barbe</h3>
+            <p>Un passage complet pour harmoniser la coupe, la barbe et les contours avec une finition cohérente et précise.</p>
+          </article>
+
+          <article class="card span-6 fade-up delay-2">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M8 8h8M7 16h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Entretien des contours</h3>
+            <p>Rafraîchissement rapide des lignes de barbe et de nuque pour garder un style impeccable entre deux rendez-vous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires" aria-labelledby="hours-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Horaires</span>
+            <h2 id="hours-title">Préparez votre visite</h2>
+          </div>
+          <p>Retrouvez ici les jours et créneaux d’ouverture avant de nous appeler ou de venir sur place.</p>
+        </div>
+
+        <div class="hours-wrap">
+          <table class="hours-table" aria-label="Horaires d'ouverture">
+            <tbody>
+              <tr><th>Lundi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mardi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Mercredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Jeudi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Vendredi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Samedi</th><td>Horaires à compléter</td></tr>
+              <tr><th>Dimanche</th><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+
+          <div class="card note-card">
+            <div>
+              <strong>Nous vous accueillons à Genas</strong>
+              <p>Pour une demande de rendez-vous, un renseignement sur nos prestations ou votre arrivée au salon, contactez-nous directement par téléphone.</p>
+            </div>
+            <div class="cta-row" style="margin-top:1.2rem">
+              <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+              <a class="btn btn-secondary" href="#">Appeler</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Avis clients</span>
+            <h2 id="reviews-title">Ils parlent de leur passage chez nous</h2>
+          </div>
+          <p>Les retours de nos clients prendront place ici pour vous aider à préparer votre prochaine visite.</p>
+        </div>
+        <div class="reviews-box">
+          <div class="reviews-placeholder">Vos meilleurs avis Google s'afficheront ici</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title">Nous trouver facilement</h2>
+          </div>
+          <p>Appelez-nous pour préparer votre venue ou retrouvez l’adresse et l’itinéraire en un instant.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="contact-list">
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+                <div>
+                  <strong>Adresse</strong>
+                  <span></span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 4h2.7l1.3 3.6-1.7 1.9a15.6 15.6 0 0 0 5.6 5.6l1.9-1.7L20 14.7v2.7a1.9 1.9 0 0 1-2.1 1.9c-7.7-.8-13-6.1-13.8-13.8A1.9 1.9 0 0 1 6.6 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <div>
+                  <strong>Téléphone</strong>
+                  <a href="#"></a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M6 17V8l6-3 6 3v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div>
+                  <strong>Plan d’accès</strong>
+                  <span>Depuis le centre de Genas, rejoignez facilement la rue de l’Égalité. Des arrêts de bus du réseau TCL et des axes desservant l’est lyonnais permettent une arrivée pratique selon votre trajet. Repères utiles : secteur central de Genas, commerces et services de proximité à quelques minutes à pied.</span>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="contact-box">
+            <div class="card" style="min-height:100%;padding:1.6rem;background:linear-gradient(180deg, rgba(217,194,163,.12), rgba(255,255,255,.03));border-color:rgba(217,194,163,.18)">
+              <span class="eyebrow">Numogalo</span>
+              <h3 style="font-size:1.55rem;margin:.9rem 0 .5rem">Prenez contact avec nous</h3>
+              <p style="color:var(--muted);margin:0 0 1.2rem">Pour une coupe, une barbe, un rasage ou un entretien des contours, nous sommes joignables rapidement.</p>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="#">Appeler</a>
+                <a class="btn btn-secondary" href="#" target="_blank" rel="noopener">Itinéraire</a>
+              </div>
+              <div style="margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1);color:var(--muted)">
+                <br>69740 Genas
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>Numogalo — </div>
+      <div>© Numogalo</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a class="call" href="#">Appeler</a>
+    <a class="route" href="#" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+</body>
+</html>
