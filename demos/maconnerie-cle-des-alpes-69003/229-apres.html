@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numogalo | Lyon</title>
+  <meta name="description" content="Numogalo, maçon à Lyon 3e : maçonnerie générale, rénovation, ouvertures, façades et travaux de proximité à Lyon.">
+  <meta name="theme-color" content="#1F2937">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: rgba(255,255,255,0.72);
+      --surface-strong: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --primary: #8b5e3c;
+      --secondary: #1f2937;
+      --accent: #d97706;
+      --line: rgba(31,41,55,0.12);
+      --shadow: 0 20px 60px rgba(31,41,55,0.10);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(217,119,6,0.10), transparent 30%),
+        radial-gradient(circle at right center, rgba(139,94,60,0.14), transparent 26%),
+        linear-gradient(180deg, #fbf8f3 0%, var(--bg) 100%);
+      line-height: 1.6;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      color: #fff;
+      background: linear-gradient(90deg, var(--secondary), #374151);
+      letter-spacing: 0.02em;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 37px;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(246,243,238,0.72);
+      border-bottom: 1px solid rgba(31,41,55,0.08);
+    }
+
+    .header-inner {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--primary), #b88559);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .nav-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .burger {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(255,255,255,0.72);
+    }
+
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--secondary);
+      border-radius: 999px;
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      content: '';
+    }
+
+    .burger span::before { position: absolute; top: -6px; }
+    .burger span::after { position: absolute; top: 6px; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-menu a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .nav-menu a:hover {
+      background: rgba(255,255,255,0.8);
+    }
+
+    main { overflow: clip; }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      padding: 56px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-card,
+    .panel,
+    .service-card,
+    .review-box,
+    .contact-card,
+    .hours-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+    }
+
+    .hero-card {
+      padding: clamp(28px, 4vw, 44px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.8);
+      color: var(--secondary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      max-width: 11ch;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 18px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(217,119,6,0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.9);
+      color: var(--secondary);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero-aside {
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h2,
+    .section-head h2 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.6rem);
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-illustration {
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      background:
+        linear-gradient(160deg, rgba(139,94,60,0.14), rgba(31,41,55,0.06)),
+        radial-gradient(circle at 70% 25%, rgba(217,119,6,0.20), transparent 18%),
+        #fff;
+      border: 1px solid rgba(31,41,55,0.08);
+      display: grid;
+      place-items: center;
+      padding: 22px;
+    }
+
+    .hero-illustration svg { width: 100%; height: auto; }
+
+    section {
+      padding: 34px 0;
+      scroll-margin-top: 112px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 22px;
+      min-height: 190px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(31,41,55,0.14);
+    }
+
+    .service-card:nth-child(1) { grid-column: span 5; }
+    .service-card:nth-child(2) { grid-column: span 7; }
+    .service-card:nth-child(3) { grid-column: span 4; }
+    .service-card:nth-child(4) { grid-column: span 4; }
+    .service-card:nth-child(5) { grid-column: span 4; }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(139,94,60,0.14), rgba(217,119,6,0.18));
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    .service-card p,
+    .hours-note,
+    .review-box p,
+    .contact-card p,
+    td, th { color: var(--muted); }
+
+    .hours-card,
+    .review-box,
+    .contact-card { padding: 24px; }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.8);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(31,41,55,0.08);
+    }
+
+    th {
+      color: var(--secondary);
+      font-size: 0.95rem;
+      background: rgba(31,41,55,0.04);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .review-box {
+      text-align: center;
+    }
+
+    .review-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, rgba(217,119,6,0.16), rgba(139,94,60,0.16));
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      margin-top: 18px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 26px 0 110px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      border-top: 1px solid rgba(31,41,55,0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 55;
+      display: none;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      font-weight: 800;
+    }
+
+    .mobile-bar a:first-child {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .mobile-bar a:last-child {
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      color: #fff;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.8s ease forwards;
+    }
+
+    .reveal:nth-child(2) { animation-delay: 0.08s; }
+    .reveal:nth-child(3) { animation-delay: 0.16s; }
+    .reveal:nth-child(4) { animation-delay: 0.24s; }
+    .reveal:nth-child(5) { animation-delay: 0.32s; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .hours-grid,
+      .contact-layout { grid-template-columns: 1fr; }
+      .service-card:nth-child(n) { grid-column: span 6; }
+    }
+
+    @media (max-width: 720px) {
+      .site-header { top: 37px; }
+      .burger { display: inline-flex; }
+      .nav-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 16px;
+        left: 16px;
+        display: grid;
+        gap: 6px;
+        padding: 10px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid rgba(31,41,55,0.08);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: 0.25s ease;
+      }
+      .nav-toggle:checked ~ .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .nav-toggle:checked + .burger span {
+        background: transparent;
+      }
+      .nav-toggle:checked + .burger span::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .nav-toggle:checked + .burger span::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+      .hero {
+        min-height: auto;
+        padding-top: 30px;
+      }
+      .service-card:nth-child(n) { grid-column: span 12; }
+      .section-head { align-items: start; flex-direction: column; }
+      .mobile-bar { display: flex; }
+      footer { padding-bottom: 120px; }
+      .hero-points { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: min(100% - 20px, 1120px); }
+      .hero-card, .panel, .service-card, .review-box, .contact-card, .hours-card { border-radius: 22px; }
+      .hero-points { grid-template-columns: 1fr; }
+      h1 { max-width: 9ch; }
+      .brand-text span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Numogalo",
+    "telephone": "+336241311184",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "254 rue Vendôme",
+      "postalCode": "69003",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Numogalo - Accueil">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18L12 5l8 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 18l3-5 3 5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Numogalo</strong>
+          <span>Maçon à Lyon 3e</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label class="burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-card reveal">
+          <div class="eyebrow">Maçonnerie générale • Lyon 3e</div>
+          <h1>Des bases solides pour vos projets à Lyon.</h1>
+          <p class="lead">Nous réalisons vos travaux de maçonnerie, rénovation et ouvertures autour de la rue Vendôme, de la Part-Dieu à Moncey, avec un accompagnement sérieux et un chantier soigné.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="#">Appeler</a>
+          </div>
+          <div class="hero-points" aria-label="Points forts">
+            <div class="mini-card">
+              <strong>Maçonnerie de proximité</strong>
+              <span>Interventions à Lyon et dans les alentours.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Rénovation &amp; structure</strong>
+              <span>Du petit ouvrage aux reprises ciblées.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Conseil sur site</strong>
+              <span>Étude de vos besoins et solutions adaptées.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Finitions soignées</strong>
+              <span>Respect du bâti, des accès et du voisinage.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-aside reveal">
+          <div class="hero-illustration panel" aria-label="Illustration maçonnerie">
+            <svg viewBox="0 0 520 520" role="img" aria-label="Illustration d'outils et de murs en maçonnerie">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8b5e3c"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+              </defs>
+              <rect x="72" y="280" width="380" height="150" rx="28" fill="#F8FAFC" stroke="#D1D5DB"/>
+              <rect x="90" y="300" width="78" height="34" rx="10" fill="#E5E7EB"/>
+              <rect x="176" y="300" width="104" height="34" rx="10" fill="#D1D5DB"/>
+              <rect x="288" y="300" width="78" height="34" rx="10" fill="#E5E7EB"/>
+              <rect x="374" y="300" width="58" height="34" rx="10" fill="#D1D5DB"/>
+              <rect x="90" y="344" width="104" height="34" rx="10" fill="#D1D5DB"/>
+              <rect x="202" y="344" width="86" height="34" rx="10" fill="#E5E7EB"/>
+              <rect x="296" y="344" width="136" height="34" rx="10" fill="#D1D5DB"/>
+              <rect x="90" y="388" width="78" height="24" rx="10" fill="#E5E7EB"/>
+              <rect x="176" y="388" width="94" height="24" rx="10" fill="#D1D5DB"/>
+              <rect x="278" y="388" width="74" height="24" rx="10" fill="#E5E7EB"/>
+              <path d="M152 230c46-62 112-93 186-98l24 24c-8 78-42 145-103 195l-38-38c34-34 58-76 68-126-44 9-84 31-118 64l-37-21 18-0z" fill="url(#g1)" opacity="0.95"/>
+              <rect x="120" y="132" width="44" height="136" rx="20" transform="rotate(-45 120 132)" fill="#1F2937"/>
+              <rect x="145" y="110" width="62" height="32" rx="14" transform="rotate(-45 145 110)" fill="#F59E0B"/>
+              <circle cx="400" cy="130" r="54" fill="#fff" stroke="#E5E7EB"/>
+              <path d="M382 145l18-30 18 30" stroke="#8b5e3c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M392 152h16" stroke="#d97706" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="panel">
+            <h2>Votre chantier, étape par étape</h2>
+            <p>Nous intervenons pour les travaux neufs, la rénovation et les reprises de maçonnerie avec une attention particulière portée à la solidité, à la précision des ouvertures et à l'intégration dans l'existant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous accompagnons les particuliers, copropriétés et professionnels pour des travaux de maçonnerie adaptés à leur bâtiment et à leur usage.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4 14h16M4 9h16M6 4h12v16H6z" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Maçonnerie générale</h3>
+            <p>Montage de murs, cloisons maçonnées, petits ouvrages et travaux courants pour vos aménagements intérieurs et extérieurs.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 20h18M6 20V8l6-4 6 4v12" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 12h6" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Rénovation de bâti</h3>
+            <p>Réfection d'éléments existants, reprises localisées, consolidation et remise en état pour redonner une base saine à votre bien.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4h14v16H5z" stroke="#1F2937" stroke-width="1.8"/>
+                <path d="M9 4v16" stroke="#D97706" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Création d'ouvertures</h3>
+            <p>Percements, modifications de murs et préparation d'ouvertures avec une approche rigoureuse selon les contraintes du bâtiment.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19l8-14 8 14" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 19h6" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Façades et seuils</h3>
+            <p>Petites reprises de façade, seuils, appuis et finitions maçonnées pour améliorer l'aspect et la durabilité de vos extérieurs.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17h16M7 17V9h10v8" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 13h4" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Dallages et aménagements</h3>
+            <p>Préparation de supports, petites dalles, socles et aménagements maçonnés pour cours, accès, locaux techniques ou annexes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container hours-grid">
+        <div class="hours-card reveal">
+          <div class="section-head" style="margin-bottom:14px;">
+            <div>
+              <h2>Horaires</h2>
+              <p class="hours-note">Horaires à compléter</p>
+            </div>
+          </div>
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="review-box reveal" id="avis">
+          <div class="review-badge" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l2.7 5.46 6.03.88-4.36 4.25 1.03 6.01L12 16.77 6.6 19.6l1.03-6.01L3.27 9.34l6.03-.88L12 3z" fill="#D97706"/>
+            </svg>
+          </div>
+          <h2>Avis clients</h2>
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-layout">
+        <div class="contact-card reveal">
+          <div class="section-head" style="margin-bottom:14px;">
+            <div>
+              <h2>Contact</h2>
+              <p>Parlons de votre projet de maçonnerie à Lyon. Nous vous accueillons et échangeons avec vous à partir de notre adresse de la rue Vendôme.</p>
+            </div>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s7-5.33 7-11a7 7 0 10-14 0c0 5.67 7 11 7 11z" stroke="#1F2937" stroke-width="1.8"/>
+                <circle cx="12" cy="10" r="2.5" stroke="#D97706" stroke-width="1.8"/>
+              </svg>
+              <div>
+                <strong>Adresse</strong>
+                <span>254 rue Vendôme, 69003 Lyon</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6.6 10.8c1.8 3.54 3.06 4.8 6.6 6.6l2.2-2.2c.28-.28.7-.38 1.08-.27 1.2.4 2.49.62 3.82.62.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.07 21 3 13.93 3 5c0-.55.45-1 1-1h3.47c.55 0 1 .45 1 1 0 1.33.21 2.62.62 3.82.11.38.01.8-.27 1.08l-2.22 2.9z" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>Téléphone</strong>
+                <a href="#"></a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19h16M6 17V8l6-4 6 4v9" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 13h6" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <strong>Accès</strong>
+                <span>À proximité des secteurs Saxe, Moncey et Part-Dieu. Accès pratique depuis le métro Place Guichard - Bourse du Travail, le métro Saxe-Gambetta, le tram T1 et plusieurs lignes de bus du 3e arrondissement.</span>
+              </div>
+            </div>
+          </div>
+
+          <a class="map-link" href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+
+        <div class="contact-card reveal">
+          <h2>Plan d'accès</h2>
+          <p>Nous sommes situés au 254 rue Vendôme à Lyon 3e, dans un secteur central facilement accessible depuis la Part-Dieu, la Préfecture et les quais du Rhône. Si vous venez en transports en commun, privilégiez les arrêts Place Guichard - Bourse du Travail, Saxe-Gambetta ou les lignes de tram les plus proches selon votre point de départ.</p>
+          <div class="hero-illustration" style="margin-top:18px; aspect-ratio: 1.15 / 0.92;">
+            <svg viewBox="0 0 560 420" role="img" aria-label="Plan d'accès stylisé vers la rue Vendôme à Lyon">
+              <rect x="40" y="40" width="480" height="340" rx="28" fill="#fff" stroke="#E5E7EB"/>
+              <path d="M90 120h380" stroke="#D1D5DB" stroke-width="18" stroke-linecap="round"/>
+              <path d="M90 210h380" stroke="#E5E7EB" stroke-width="18" stroke-linecap="round"/>
+              <path d="M90 300h380" stroke="#D1D5DB" stroke-width="18" stroke-linecap="round"/>
+              <path d="M170 80v260" stroke="#E5E7EB" stroke-width="18" stroke-linecap="round"/>
+              <path d="M290 80v260" stroke="#D1D5DB" stroke-width="18" stroke-linecap="round"/>
+              <path d="M410 80v260" stroke="#E5E7EB" stroke-width="18" stroke-linecap="round"/>
+              <path d="M290 120v180" stroke="#D97706" stroke-width="20" stroke-linecap="round" opacity="0.9"/>
+              <circle cx="290" cy="210" r="38" fill="#1F2937"/>
+              <path d="M290 227s22-16.76 22-34.57a22 22 0 10-44 0c0 17.81 22 34.57 22 34.57z" fill="#fff"/>
+              <circle cx="290" cy="192" r="7" fill="#D97706"/>
+              <text x="320" y="216" font-family="Manrope, sans-serif" font-size="20" fill="#1F2937">Rue Vendôme</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-card">
+      <div>
+        <strong>Numogalo</strong><br>
+        254 rue Vendôme, 69003 Lyon
+      </div>
+      <div>© Numogalo</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="#">Appeler</a>
+    <a href="#" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+</body>
+</html>
