@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numogalo | Carreleur & Plaquiste à Lyon</title>
+  <meta name="description" content="Numogalo, carreleur et plaquiste à Lyon : pose de carrelage, rénovation intérieure, cloisons, doublages et finitions soignées." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f6f3ee;
+      --surface: rgba(255,255,255,0.72);
+      --surface-strong: #ffffff;
+      --text: #1f2937;
+      --muted: #5f6b7a;
+      --primary: #2f5d62;
+      --secondary: #b78a56;
+      --accent: #ff6b35;
+      --line: rgba(31,41,55,0.1);
+      --shadow: 0 12px 40px rgba(26, 35, 45, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
+      --header-h: 76px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(183,138,86,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(47,93,98,0.15), transparent 28%),
+        linear-gradient(180deg, #fbfaf8 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .sr-only{
+      position:absolute;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+
+    .demo-bar{
+      position:sticky;
+      top:0;
+      z-index:1001;
+      text-align:center;
+      font-size:.85rem;
+      letter-spacing:.02em;
+      padding:.45rem 1rem;
+      background:#111827;
+      color:#fff;
+    }
+
+    .site-header{
+      position:sticky;
+      top:34px;
+      z-index:1000;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background:rgba(255,255,255,0.66);
+      border-bottom:1px solid rgba(255,255,255,0.45);
+    }
+
+    .nav-wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      min-height:var(--header-h);
+      padding:0 1rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.9rem;
+      min-height:44px;
+    }
+
+    .brand-mark{
+      width:46px;height:46px;
+      border-radius:15px;
+      background:linear-gradient(135deg, var(--primary), #4f7f84 58%, var(--secondary));
+      box-shadow:var(--shadow);
+      display:grid;place-items:center;
+      color:#fff;
+      flex:0 0 auto;
+    }
+
+    .brand-text strong{
+      display:block;
+      font-family:'Manrope',sans-serif;
+      font-size:1rem;
+      letter-spacing:.04em;
+    }
+    .brand-text span{
+      display:block;
+      color:var(--muted);
+      font-size:.84rem;
+      margin-top:-.1rem;
+    }
+
+    #nav-toggle{display:none}
+    .burger{
+      display:inline-flex;
+      width:48px;height:48px;
+      border-radius:14px;
+      align-items:center;justify-content:center;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.8);
+      cursor:pointer;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after{
+      content:"";
+      display:block;
+      width:20px;height:2px;
+      background:var(--text);
+      border-radius:999px;
+      position:relative;
+      transition:.25s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .nav-menu{
+      position:absolute;
+      top:calc(100% + .6rem);
+      left:1rem;right:1rem;
+      background:rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      border:1px solid rgba(31,41,55,0.08);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:.6rem;
+      display:none;
+    }
+    .nav-menu a{
+      display:block;
+      padding:.95rem 1rem;
+      border-radius:14px;
+      font-weight:600;
+      min-height:44px;
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible{background:rgba(47,93,98,0.08)}
+    #nav-toggle:checked ~ .nav-menu{display:block}
+    #nav-toggle:checked + .burger span{background:transparent}
+    #nav-toggle:checked + .burger span::before{transform:translateY(6px) rotate(45deg)}
+    #nav-toggle:checked + .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+    main{overflow:hidden}
+    .container{max-width:var(--max);margin:0 auto;padding:0 1rem}
+    section{padding:4.5rem 0}
+
+    .hero{
+      min-height:calc(100svh - 110px);
+      display:grid;
+      align-items:center;
+      padding:2rem 0 4rem;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:1.5rem;
+      align-items:center;
+    }
+
+    .hero-copy,
+    .hero-visual,
+    .card,
+    .hours-box,
+    .review-box,
+    .contact-box{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.6);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius:var(--radius-xl);
+    }
+
+    .hero-copy{
+      padding:2rem;
+      position:relative;
+      isolation:isolate;
+    }
+    .hero-copy::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -30% auto;
+      width:220px;height:220px;
+      background:radial-gradient(circle, rgba(255,107,53,0.18), transparent 65%);
+      z-index:-1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      min-height:44px;
+      padding:.35rem .8rem;
+      border-radius:999px;
+      background:rgba(47,93,98,0.08);
+      color:var(--primary);
+      font-weight:700;
+      font-size:.92rem;
+    }
+
+    h1,h2,h3{
+      line-height:1.05;
+      margin:0 0 1rem;
+    }
+    h1{
+      font-family:'Manrope',sans-serif;
+      font-size:clamp(2.5rem, 8vw, 5.2rem);
+      letter-spacing:-.04em;
+      margin-top:1rem;
+    }
+    h2{
+      font-family:'Manrope',sans-serif;
+      font-size:clamp(1.8rem, 4vw, 3rem);
+      letter-spacing:-.03em;
+    }
+    .lead{
+      font-size:1.05rem;
+      color:var(--muted);
+      max-width:60ch;
+      margin-bottom:1.5rem;
+    }
+
+    .hero-points{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:.75rem;
+      margin:1.5rem 0 1.8rem;
+      padding:0;
+      list-style:none;
+    }
+    .hero-points li{
+      background:rgba(255,255,255,0.75);
+      border:1px solid rgba(31,41,55,0.06);
+      border-radius:16px;
+      padding:.9rem 1rem;
+      font-weight:600;
+    }
+
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.85rem;
+      align-items:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:.9rem 1.2rem;
+      border-radius:999px;
+      font-weight:700;
+      transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), #ff8b61);
+      color:#fff;
+      box-shadow:0 12px 24px rgba(255,107,53,0.28);
+    }
+    .btn-secondary{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+    .btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+
+    .hero-visual{
+      padding:1.25rem;
+      position:relative;
+      min-height:320px;
+      overflow:hidden;
+    }
+
+    .visual-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:1rem;
+      height:100%;
+    }
+    .tile{
+      border-radius:24px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.62));
+      border:1px solid rgba(31,41,55,0.06);
+      padding:1rem;
+      min-height:130px;
+      position:relative;
+      overflow:hidden;
+    }
+    .tile.tall{grid-row:span 2;min-height:280px}
+    .tile strong{display:block;font-size:1.08rem;margin-top:.75rem}
+    .tile span{display:block;color:var(--muted);font-size:.95rem}
+    .pattern{
+      position:absolute;inset:auto -10px -10px auto;
+      width:120px;height:120px;opacity:.15;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:1.5rem;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:60ch}
+
+    .bento{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:1rem;
+    }
+    .card{
+      padding:1.35rem;
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover,.card:focus-within{transform:translateY(-4px)}
+    .card-icon{
+      width:52px;height:52px;
+      border-radius:16px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(47,93,98,0.13), rgba(183,138,86,0.16));
+      margin-bottom:1rem;
+    }
+    .card p{margin:.5rem 0 0;color:var(--muted)}
+
+    .hours-box,
+    .review-box,
+    .contact-box{padding:1.4rem}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:16px;
+      background:#fff;
+    }
+    th,td{
+      padding:1rem;
+      text-align:left;
+      border-bottom:1px solid rgba(31,41,55,0.08);
+    }
+    th{font-size:.92rem;color:var(--muted);font-weight:700;background:#faf8f5}
+    tr:last-child td{border-bottom:0}
+
+    .notice{
+      margin-top:1rem;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .review-box p,
+    .contact-box p{margin:.4rem 0;color:var(--muted)}
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:1rem;
+    }
+    .contact-item{
+      background:#fff;
+      border:1px solid rgba(31,41,55,0.08);
+      border-radius:18px;
+      padding:1rem;
+    }
+    .contact-item strong{display:block;margin-bottom:.25rem}
+    .contact-link{
+      color:var(--primary);
+      font-weight:700;
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    footer{
+      padding:2rem 0 6rem;
+      color:var(--muted);
+    }
+    .footer-box{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 1rem;
+      display:flex;
+      flex-direction:column;
+      gap:.4rem;
+    }
+
+    .mobile-bar{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      z-index:999;
+      padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top:1px solid rgba(31,41,55,0.08);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:.75rem;
+    }
+    .mobile-bar a{
+      min-height:48px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+    }
+    .mobile-bar a:first-child{background:var(--text);color:#fff}
+    .mobile-bar a:last-child{background:var(--accent);color:#fff}
+
+    :focus-visible{
+      outline:3px solid rgba(255,107,53,0.45);
+      outline-offset:3px;
+    }
+
+    @media (min-width: 760px){
+      .site-header{top:34px}
+      .burger{display:none}
+      .nav-menu{
+        position:static;
+        display:flex !important;
+        background:transparent;
+        box-shadow:none;
+        border:0;
+        padding:0;
+        gap:.25rem;
+      }
+      .nav-menu a{padding:.7rem .95rem}
+      .hero-grid{grid-template-columns:1.1fr .9fr;gap:1.25rem}
+      .bento{grid-template-columns:repeat(2,1fr)}
+      .bento .card:nth-child(1){grid-column:span 2}
+      .contact-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    @media (min-width: 1024px){
+      section{padding:5.5rem 0}
+      .hero-copy{padding:2.5rem}
+      .hero-visual{padding:1.4rem;min-height:520px}
+      .bento{grid-template-columns:repeat(4,1fr)}
+      .bento .card:nth-child(1){grid-column:span 2;grid-row:span 2}
+      .bento .card:nth-child(2){grid-column:span 2}
+      .bento .card:nth-child(5){grid-column:span 2}
+      .mobile-bar{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{
+        animation:none !important;
+        transition:none !important;
+      }
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(14px);
+      animation:fadeUp .7s ease forwards;
+    }
+    .reveal:nth-child(2){animation-delay:.08s}
+    .reveal:nth-child(3){animation-delay:.16s}
+    .reveal:nth-child(4){animation-delay:.24s}
+    @keyframes fadeUp{
+      to{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Numogalo",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Adresse à compléter",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "areaServed": "Lyon"
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Numogalo - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8 10h8M8 14h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Numogalo</strong>
+          <span>Carreleur &amp; Plaquiste · Lyon</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <label for="nav-toggle" class="sr-only">Ouvrir le menu</label>
+        <input type="checkbox" id="nav-toggle" />
+        <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">🏗️ Carrelage · Plâtrerie · Finitions</span>
+          <h1>Numogalo</h1>
+          <p class="lead">Nous accompagnons vos projets à Lyon avec une pose soignée, des lignes nettes et des finitions propres pour vos sols, murs, cloisons et aménagements intérieurs.</p>
+          <ul class="hero-points" aria-label="Points forts">
+            <li>Pose mur &amp; sol</li>
+            <li>Cloisons en plaques</li>
+            <li>Rénovation intérieure</li>
+            <li>Intervention sur Lyon</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="#">Appeler</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Illustration des métiers du carrelage et de la plâtrerie">
+          <div class="visual-grid">
+            <div class="tile tall">
+              <svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Motif de carreaux et truelle stylisés">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#2f5d62"/>
+                    <stop offset="100%" stop-color="#b78a56"/>
+                  </linearGradient>
+                </defs>
+                <rect x="18" y="18" width="204" height="224" rx="26" fill="url(#g1)" opacity="0.12"/>
+                <g stroke="#2f5d62" stroke-width="4" fill="none" opacity="0.9">
+                  <rect x="46" y="42" width="62" height="62" rx="10"/>
+                  <rect x="116" y="42" width="62" height="62" rx="10"/>
+                  <rect x="46" y="112" width="62" height="62" rx="10"/>
+                  <rect x="116" y="112" width="62" height="62" rx="10"/>
+                </g>
+                <path d="M155 190l26-54 20 20-54 26 8-18Z" fill="#ff6b35"/>
+                <path d="M96 200h64" stroke="#b78a56" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+              <strong>Travaux précis</strong>
+              <span>Des surfaces nettes, alignées et pensées pour durer.</span>
+            </div>
+            <div class="tile">
+              <svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="7" y="10" width="46" height="34" rx="8" fill="#2f5d62" opacity="0.14"/>
+                <path d="M14 39h32M20 24h20M20 30h14" stroke="#2f5d62" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <strong>Chantiers intérieurs</strong>
+              <span>Habillage, doublage et rénovation de vos pièces.</span>
+            </div>
+            <div class="tile">
+              <svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="30" cy="30" r="23" fill="#ff6b35" opacity="0.12"/>
+                <path d="M19 33l7 7 15-18" stroke="#ff6b35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Finitions propres</strong>
+              <span>Un rendu clair, sobre et soigné jusque dans les détails.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous réalisons vos travaux de carrelage et de plâtrerie pour l'habitat, la rénovation intérieure et les aménagements du quotidien.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🔲</div>
+            <h3>Pose de carrelage</h3>
+            <p>Nous posons vos revêtements muraux et de sol avec une attention particulière portée à l'alignement, aux découpes et aux joints.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🧱</div>
+            <h3>Cloisons en plaques de plâtre</h3>
+            <p>Nous créons ou restructurons vos espaces avec des cloisons adaptées à vos besoins d'agencement intérieur.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🏠</div>
+            <h3>Doublage et habillage</h3>
+            <p>Nous intervenons pour l'habillage de murs, les doublages et la préparation des surfaces avant finition.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🛁</div>
+            <h3>Salle de bain et pièces d'eau</h3>
+            <p>Nous prenons en charge les revêtements et les finitions des espaces exposés à l'humidité avec des matériaux adaptés.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">🛠️</div>
+            <h3>Rénovation intérieure</h3>
+            <p>Nous accompagnons vos projets de remise à neuf, du support aux finitions, pour un intérieur harmonieux et fonctionnel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Horaires</h2>
+            <p>Contactez-nous pour nous présenter votre projet et convenir de la meilleure organisation pour votre intervention.</p>
+          </div>
+        </div>
+        <div class="hours-box reveal">
+          <table aria-label="Horaires de Numogalo">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <p class="notice">Horaires à compléter</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+            <p>Nous partageons ici les retours laissés par nos clients.</p>
+          </div>
+        </div>
+        <div class="review-box reveal">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+            <p>Parlez-nous de vos besoins en carrelage, cloisons ou rénovation intérieure à Lyon.</p>
+          </div>
+        </div>
+
+        <div class="contact-box reveal">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <strong>Adresse</strong>
+              <p>Adresse à compléter</p>
+              <p><a class="contact-link" href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+            </div>
+            <div class="contact-item">
+              <strong>Téléphone</strong>
+              <p><a class="contact-link" href="#"></a></p>
+            </div>
+            <div class="contact-item">
+              <strong>Accès</strong>
+              <p>Plan d'accès textuel à compléter selon l'adresse exacte, avec les lignes TCL, arrêts proches et repères de quartier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-box">
+      <strong>Numogalo</strong>
+      <span>Adresse à compléter</span>
+      <span><a href="#"></a></span>
+      <span>© 2026 Numogalo. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="#">Appeler</a>
+    <a href="#" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+</body>
+</html>
