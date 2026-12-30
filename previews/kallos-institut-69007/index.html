@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kallos institut | Institut de beauté à Lyon</title>
+  <meta name="description" content="Kallos institut, institut de beauté à Lyon 7e. Soins du visage, beauté du regard, épilation et moments bien-être au 12 rue Louis Dansard, 69007 Lyon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f3ef;
+      --surface:#fffaf7;
+      --text:#221b1a;
+      --muted:#6a5f5b;
+      --primary:#7b5c67;
+      --secondary:#ead8d2;
+      --accent:#c78f2b;
+      --line:rgba(34,27,26,.08);
+      --shadow:0 18px 50px rgba(76,47,56,.12);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --container:min(1120px, calc(100% - 32px));
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(199,143,43,.10), transparent 30%),
+        radial-gradient(circle at right 20% top 10%, rgba(123,92,103,.12), transparent 28%),
+        linear-gradient(180deg, #fcf8f5 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block;max-width:100%}
+    .container{width:var(--container);margin:auto}
+    .demo-bar{
+      text-align:center;
+      font-size:.84rem;
+      padding:8px 12px;
+      background:#2c2322;
+      color:#fff;
+      letter-spacing:.02em;
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(255,250,247,.72);
+      border-bottom:1px solid rgba(34,27,26,.06);
+    }
+    .nav-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:76px;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:44px;
+      font-weight:800;
+      letter-spacing:.02em;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg, var(--primary), #9b7b87 55%, var(--secondary));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.4), var(--shadow);
+      position:relative;
+      flex:none;
+    }
+    .brand-mark::before,
+    .brand-mark::after{
+      content:"";
+      position:absolute;
+      border-radius:999px;
+      background:rgba(255,255,255,.8);
+      filter:blur(.2px);
+    }
+    .brand-mark::before{width:18px;height:18px;top:7px;left:12px}
+    .brand-mark::after{width:10px;height:10px;bottom:8px;right:8px}
+    .brand small{display:block;font-weight:600;color:var(--muted);font-size:.76rem}
+
+    .nav-toggle{display:none}
+    .burger{
+      display:none;
+      width:48px;height:48px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      align-items:center;justify-content:center;
+      cursor:pointer;
+      background:rgba(255,255,255,.7);
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after{
+      display:block;
+      width:20px;height:2px;border-radius:2px;
+      background:var(--text);
+      position:relative;
+      transition:.28s ease;
+      content:"";
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .nav-menu{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .nav-menu a{
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      padding:0 14px;
+      border-radius:999px;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible{
+      color:var(--text);
+      background:rgba(123,92,103,.08);
+      outline:none;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:68px 0 34px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:26px;
+      align-items:center;
+      min-height:calc(100svh - 130px);
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:rgba(255,255,255,.7);
+      border:1px solid rgba(34,27,26,.06);
+      border-radius:999px;
+      padding:8px 14px;
+      color:var(--primary);
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+    .eyebrow::before{
+      content:"";
+      width:8px;height:8px;border-radius:50%;background:var(--accent);
+      box-shadow:0 0 0 6px rgba(199,143,43,.12);
+    }
+    h1{
+      margin:18px 0 14px;
+      font-family:"Playfair Display",serif;
+      font-size:clamp(2.8rem, 7vw, 5.6rem);
+      line-height:.96;
+      letter-spacing:-.03em;
+    }
+    .hero p{
+      font-size:clamp(1rem, 1.7vw, 1.16rem);
+      color:var(--muted);
+      max-width:58ch;
+      margin:0 0 28px;
+    }
+    .cta-row{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+    .btn{
+      min-height:50px;
+      padding:0 20px;
+      border-radius:16px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      box-shadow:var(--shadow);
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--primary), #8f707c);
+      color:#fff;
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(34,27,26,.08);
+      color:var(--text);
+    }
+    .btn:hover,
+    .btn:focus-visible{transform:translateY(-2px);outline:none}
+
+    .hero-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.9));
+      border:1px solid rgba(255,255,255,.6);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      padding:22px;
+      backdrop-filter:blur(10px);
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:180px;height:180px;
+      background:radial-gradient(circle, rgba(199,143,43,.22), transparent 62%);
+    }
+    .hero-visual{
+      background:linear-gradient(135deg, rgba(234,216,210,.75), rgba(255,255,255,.85));
+      border-radius:26px;
+      padding:20px;
+      min-height:420px;
+      display:grid;
+      gap:16px;
+      grid-template-columns:1.2fr .8fr;
+      grid-template-areas:
+        "main side"
+        "main note";
+    }
+    .panel{
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(34,27,26,.06);
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(76,47,56,.08);
+    }
+    .panel-main{grid-area:main;padding:18px;display:flex;align-items:center;justify-content:center}
+    .panel-side{grid-area:side;padding:18px;display:grid;place-items:center}
+    .panel-note{grid-area:note;padding:18px}
+    .mini-title{margin:0 0 8px;font-weight:800;font-size:1rem}
+    .mini-text{margin:0;color:var(--muted);font-size:.96rem}
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    .stat{
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.75);
+      border:1px solid rgba(34,27,26,.06);
+    }
+    .stat strong{display:block;font-size:1.06rem}
+    .stat span{color:var(--muted);font-size:.92rem}
+
+    section{padding:34px 0}
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:20px;
+    }
+    .section-head h2{
+      margin:0;
+      font-family:"Playfair Display",serif;
+      font-size:clamp(2rem, 4vw, 3rem);
+      line-height:1.02;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:60ch}
+
+    .bento{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .service-card{
+      grid-column:span 4;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(34,27,26,.06);
+      border-radius:var(--radius-xl);
+      padding:22px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .service-card.large{grid-column:span 8}
+    .service-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(76,47,56,.16)}
+    .service-icon{
+      width:52px;height:52px;border-radius:18px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(123,92,103,.14), rgba(199,143,43,.18));
+      margin-bottom:14px;
+    }
+    .service-card h3{margin:0 0 8px;font-size:1.18rem}
+    .service-card p{margin:0;color:var(--muted)}
+
+    .hours-card,
+    .reviews-card,
+    .contact-card{
+      background:rgba(255,255,255,.8);
+      border:1px solid rgba(34,27,26,.06);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .hours-layout,
+    .contact-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+    table{
+      width:100%;border-collapse:collapse;font-size:1rem;
+      overflow:hidden;border-radius:18px;background:var(--surface);
+    }
+    th,td{
+      padding:14px 16px;
+      text-align:left;
+      border-bottom:1px solid var(--line);
+    }
+    th{font-size:.95rem;color:var(--muted);font-weight:700}
+    tr:last-child td{border-bottom:none}
+    .note{
+      margin-top:14px;
+      color:var(--primary);
+      font-weight:700;
+    }
+    .reviews-card p,
+    .contact-card p,
+    .hours-card p{margin:0;color:var(--muted)}
+    .contact-list{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:14px 16px;border-radius:18px;background:var(--surface);
+      border:1px solid var(--line);
+    }
+    .contact-item strong{display:block;margin-bottom:2px;color:var(--text)}
+    .map-link{
+      display:inline-flex;align-items:center;justify-content:center;
+      margin-top:18px;min-height:48px;padding:0 18px;border-radius:16px;
+      background:var(--text);color:#fff;font-weight:700;
+    }
+
+    .footer{
+      padding:26px 0 98px;
+      color:var(--muted);
+    }
+    .footer-box{
+      border-top:1px solid rgba(34,27,26,.08);
+      padding-top:18px;
+      display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    }
+
+    .mobile-bar{
+      position:fixed;
+      left:12px;right:12px;bottom:12px;
+      z-index:60;
+      display:none;
+      gap:10px;
+      background:rgba(34,27,26,.9);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:10px;
+      box-shadow:0 18px 40px rgba(0,0,0,.25);
+    }
+    .mobile-bar a{
+      flex:1;min-height:48px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;
+    }
+    .mobile-bar a:first-child{background:#fff;color:var(--text)}
+    .mobile-bar a:last-child{background:var(--accent);color:#221b1a}
+
+    .reveal{animation:fadeUp .7s ease both}
+    .delay-1{animation-delay:.08s}
+    .delay-2{animation-delay:.16s}
+    .delay-3{animation-delay:.24s}
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media (max-width: 920px){
+      .hero-grid,
+      .hours-layout,
+      .contact-layout{grid-template-columns:1fr}
+      .hero-visual{min-height:auto}
+      .service-card,
+      .service-card.large{grid-column:span 6}
+    }
+
+    @media (max-width: 760px){
+      .burger{display:inline-flex}
+      .nav-menu{
+        position:absolute;left:16px;right:16px;top:84px;
+        display:grid;gap:8px;padding:14px;
+        background:rgba(255,250,247,.96);
+        backdrop-filter:blur(16px);
+        border:1px solid rgba(34,27,26,.08);
+        border-radius:22px;
+        box-shadow:var(--shadow);
+        transform-origin:top;
+        opacity:0;pointer-events:none;transform:scaleY(.92) translateY(-8px);
+        transition:.28s ease;
+      }
+      .nav-menu a{padding:10px 12px;border-radius:14px}
+      .nav-toggle:checked ~ .nav-menu{opacity:1;pointer-events:auto;transform:scaleY(1) translateY(0)}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{transform:translateY(6px) rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+      .hero{padding-top:34px}
+      .hero-grid{min-height:auto}
+      .hero-visual{grid-template-columns:1fr;grid-template-areas:"main" "side" "note"}
+      .hero-stats{grid-template-columns:1fr}
+      .section-head{align-items:start;flex-direction:column}
+      .service-card,
+      .service-card.large{grid-column:1/-1}
+      .mobile-bar{display:flex}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Kallos institut",
+    "telephone": "+33 4 37 28 64 24",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12 rue Louis Dansard",
+      "postalCode": "69007",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand" aria-label="Kallos institut, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Kallos institut<small>Institut de beauté à Lyon 7e</small></span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu">
+        <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal">Soin & beauté au cœur du 7e arrondissement</span>
+          <h1 class="reveal delay-1">Révélez votre éclat avec douceur et précision.</h1>
+          <p class="reveal delay-2">Chez Kallos institut, nous vous accueillons à Lyon 7e pour des soins beauté pensés pour vous faire sentir bien, vous détendre et mettre en valeur votre visage comme votre peau.</p>
+          <div class="cta-row reveal delay-3">
+            <a class="btn btn-primary" href="#contact">Prendre rendez-vous</a>
+            <a class="btn btn-secondary" href="tel:+33437286424">Appeler</a>
+          </div>
+          <div class="hero-stats reveal delay-3" aria-label="Informations clés">
+            <div class="stat"><strong>Adresse</strong><span>12 rue Louis Dansard, Lyon 7e</span></div>
+            <div class="stat"><strong>Ambiance</strong><span>Calme, soignée et lumineuse</span></div>
+            <div class="stat"><strong>Contact</strong><span>+33 4 37 28 64 24</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-2" aria-hidden="true">
+          <div class="hero-visual">
+            <div class="panel panel-main">
+              <svg viewBox="0 0 320 360" role="img" aria-label="Illustration beauté et bien-être">
+                <defs>
+                  <linearGradient id="skin" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#f2d7cb"/>
+                    <stop offset="100%" stop-color="#eac5bb"/>
+                  </linearGradient>
+                  <linearGradient id="hair" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#6d4f59"/>
+                    <stop offset="100%" stop-color="#8d6a76"/>
+                  </linearGradient>
+                </defs>
+                <rect x="18" y="18" width="284" height="324" rx="36" fill="#fff8f5"/>
+                <circle cx="160" cy="120" r="58" fill="url(#skin)"/>
+                <path d="M99 115c8-42 34-69 67-69s61 24 69 67c-18-15-41-24-69-24-26 0-48 8-67 26Z" fill="url(#hair)"/>
+                <rect x="106" y="176" width="108" height="92" rx="48" fill="url(#skin)"/>
+                <path d="M78 304c13-38 42-57 82-57s71 21 82 57" fill="#dcc2ba"/>
+                <path d="M141 129c5 6 11 9 19 9s14-3 19-9" stroke="#9d6c5d" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="139" cy="115" r="4" fill="#5b423f"/>
+                <circle cx="181" cy="115" r="4" fill="#5b423f"/>
+                <path d="M122 86c8-10 20-16 38-16 22 0 41 9 54 25" stroke="#fff" stroke-opacity=".32" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <g fill="#c78f2b" opacity=".9">
+                  <circle cx="252" cy="72" r="6"/>
+                  <circle cx="266" cy="84" r="3"/>
+                  <circle cx="242" cy="90" r="3"/>
+                </g>
+              </svg>
+            </div>
+            <div class="panel panel-side">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Icône feuille et éclat">
+                <rect width="120" height="120" rx="28" fill="#fff"/>
+                <path d="M33 71c22 0 35-11 42-37 7 26 20 37 12 37-17 0-32 10-37 23-4-13-10-23-17-23Z" fill="#7b5c67" opacity=".95"/>
+                <path d="M67 34l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#c78f2b"/>
+              </svg>
+            </div>
+            <div class="panel panel-note">
+              <p class="mini-title">Votre pause beauté à Lyon</p>
+              <p class="mini-text">Soins du visage, épilation, beauté du regard et moments bien-être dans un cadre élégant et apaisant.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nos services</h2>
+            <p>Nous prenons soin de votre peau, de votre regard et de votre bien-être avec des prestations adaptées à vos envies du moment.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="service-card large reveal">
+            <div class="service-icon" aria-hidden="true">✨</div>
+            <h3>Soins du visage</h3>
+            <p>Nettoyer, hydrater, apaiser et raviver l'éclat de votre peau avec un soin adapté à sa nature et à ses besoins.</p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="service-icon" aria-hidden="true">🌿</div>
+            <h3>Soins du corps</h3>
+            <p>Des instants de détente pour relâcher les tensions, retrouver une sensation de légèreté et prendre soin de soi.</p>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-icon" aria-hidden="true">👁️</div>
+            <h3>Beauté du regard</h3>
+            <p>Sublimez vos cils et vos sourcils pour un regard plus intense, structuré et naturel au quotidien.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">🕊️</div>
+            <h3>Épilation</h3>
+            <p>Une prestation soignée pour une peau douce et nette, réalisée avec précision et attention à votre confort.</p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="service-icon" aria-hidden="true">💅</div>
+            <h3>Beauté des mains et des pieds</h3>
+            <p>Des soins dédiés à l'entretien, à la mise en beauté et à la sensation de confort jusque dans les détails.</p>
+          </article>
+
+          <article class="service-card large reveal delay-2">
+            <div class="service-icon" aria-hidden="true">☁️</div>
+            <h3>Moments bien-être</h3>
+            <p>Accordez-vous une parenthèse douce dans le 7e arrondissement pour ralentir, vous ressourcer et repartir pleinement détendue.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container hours-layout">
+        <div class="section-head" style="margin-bottom:0;display:block;">
+          <h2>Horaires</h2>
+          <p>Retrouvez ici les jours et créneaux d'ouverture de l'institut.</p>
+        </div>
+        <div class="hours-card reveal">
+          <table aria-label="Horaires d'ouverture">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Horaires à compléter</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Avis clients</h2>
+            <p>Vos retours occupent une place essentielle dans la vie de notre institut.</p>
+          </div>
+        </div>
+        <div class="reviews-card reveal">
+          <p>Vos meilleurs avis Google s'afficheront ici</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-layout">
+        <div class="section-head" style="margin-bottom:0;display:block;">
+          <h2>Contact</h2>
+          <p>Nous vous accueillons à Lyon 7e pour vos rendez-vous beauté et vos moments de détente.</p>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-list">
+            <div class="contact-item">
+              <div aria-hidden="true">📍</div>
+              <div>
+                <strong>Adresse</strong>
+                <span>12 rue Louis Dansard, 69007 Lyon</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">☎️</div>
+              <div>
+                <strong>Téléphone</strong>
+                <a href="tel:+33437286424">+33 4 37 28 64 24</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div aria-hidden="true">🚇</div>
+              <div>
+                <strong>Plan d'accès</strong>
+                <span>Dans le 7e arrondissement de Lyon, à proximité du secteur Jean Macé. Accès pratique en transports en commun avec métro, tramways et bus du quartier, puis quelques minutes à pied selon votre arrêt.</span>
+              </div>
+            </div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=12+rue+Louis+Dansard+69007+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-box">
+      <div>
+        <strong>Kallos institut</strong><br>
+        12 rue Louis Dansard, 69007 Lyon
+      </div>
+      <div>© Kallos institut</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:+33437286424">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=12+rue+Louis+Dansard+69007+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=kallos-institut-69007" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
