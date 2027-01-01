@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numogalo | Peintre en bâtiment à Vénissieux</title>
+  <meta name="description" content="Numogalo, peintre en bâtiment à Vénissieux près de Lyon : Numogalo intérieure, extérieure, rénovation de murs et plafonds, finitions soignées et accompagnement pour vos projets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f4ef;
+      --surface:#fffdf9;
+      --surface-2:rgba(255,255,255,0.68);
+      --text:#1f2937;
+      --muted:#5b6472;
+      --line:rgba(31,41,55,0.10);
+      --primary:#1f4b6e;
+      --secondary:#d9b36a;
+      --accent:#e66a3d;
+      --shadow:0 12px 40px rgba(31,41,55,0.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --header-h:78px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(230,106,61,0.09), transparent 28%),
+        radial-gradient(circle at top left, rgba(217,179,106,0.12), transparent 24%),
+        linear-gradient(180deg, #fbfaf7 0%, var(--bg) 100%);
+      line-height:1.6;
+    }
+
+    img,svg{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,label{font:inherit}
+    .container{width:min(calc(100% - 32px), var(--max));margin-inline:auto}
+    .demo-bar{
+      text-align:center;
+      padding:8px 12px;
+      background:#18212c;
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.04em;
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      background:rgba(246,244,239,0.72);
+      border-bottom:1px solid rgba(31,41,55,0.08);
+    }
+    .header-inner{
+      min-height:var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:44px;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),#2f6d96);
+      display:grid;place-items:center;
+      color:#fff;font-weight:800;box-shadow:var(--shadow);
+      flex:0 0 auto;
+    }
+    .brand-text strong{display:block;font-size:1rem;line-height:1.1}
+    .brand-text span{display:block;font-size:.84rem;color:var(--muted)}
+
+    .nav-toggle{display:none}
+    .burger{
+      display:none;
+      width:48px;height:48px;border-radius:14px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+      align-items:center;justify-content:center;
+      cursor:pointer;
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after{
+      content:"";
+      display:block;
+      width:20px;height:2px;border-radius:2px;
+      background:var(--text);
+      position:relative;
+      transition:.28s ease;
+    }
+    .burger span::before{position:absolute;top:-6px}
+    .burger span::after{position:absolute;top:6px}
+
+    .nav-menu{
+      display:flex;align-items:center;gap:10px;
+    }
+    .nav-menu a{
+      min-height:44px;
+      display:inline-flex;align-items:center;
+      padding:0 14px;
+      border-radius:999px;
+      color:var(--text);
+      font-weight:500;
+    }
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible{background:rgba(31,75,110,0.08);outline:none}
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:42px 0 26px;
+    }
+    .hero-grid{
+      min-height:calc(100svh - var(--header-h) - 36px);
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:26px;
+      align-items:center;
+    }
+    .hero-copy,
+    .hero-art{animation:fadeUp .8s ease both}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,0.72);
+      border:1px solid rgba(31,41,55,0.08);
+      color:var(--primary);font-weight:700;font-size:.9rem;
+      box-shadow:var(--shadow);
+    }
+    h1{
+      margin:16px 0 14px;
+      font-family:Manrope,Inter,sans-serif;
+      font-size:clamp(2.6rem,7vw,5.8rem);
+      line-height:.95;
+      letter-spacing:-.04em;
+    }
+    .hero-copy p{
+      margin:0;
+      max-width:62ch;
+      font-size:clamp(1rem,2vw,1.15rem);
+      color:var(--muted);
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{
+      min-height:50px;
+      padding:0 20px;
+      border-radius:16px;
+      display:inline-flex;align-items:center;justify-content:center;
+      font-weight:700;
+      transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      border:1px solid transparent;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg,var(--accent),#ef835e);
+      box-shadow:0 10px 30px rgba(230,106,61,0.30);
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,0.7);
+      border-color:var(--line);
+      color:var(--text);
+      backdrop-filter:blur(10px);
+    }
+
+    .hero-points{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none
+    }
+    .hero-points li{
+      background:rgba(255,255,255,0.8);
+      border:1px solid rgba(31,41,55,0.08);
+      border-radius:999px;
+      padding:10px 14px;
+      color:var(--text);
+      font-weight:600;
+      box-shadow:var(--shadow);
+    }
+
+    .art-card{
+      position:relative;
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.62));
+      border:1px solid rgba(255,255,255,0.7);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      min-height:480px;
+      padding:24px;
+      overflow:hidden;
+    }
+    .paint-badge{
+      position:absolute;top:20px;right:20px;
+      background:#fff;
+      color:var(--primary);
+      border:1px solid rgba(31,41,55,0.08);
+      padding:10px 14px;border-radius:999px;font-weight:700;
+      box-shadow:var(--shadow);
+    }
+    .mini-panel{
+      position:absolute;
+      left:20px;bottom:20px;
+      right:20px;
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .mini-box{
+      background:rgba(255,255,255,0.82);
+      border:1px solid rgba(31,41,55,0.08);
+      border-radius:22px;
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .mini-box strong{display:block;font-size:1.05rem}
+    .mini-box span{color:var(--muted);font-size:.95rem}
+
+    .section{padding:34px 0}
+    .section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:20px}
+    .section-head h2{
+      margin:0;
+      font-family:Manrope,Inter,sans-serif;
+      font-size:clamp(1.7rem,4vw,3rem);
+      letter-spacing:-.03em;
+      line-height:1;
+    }
+    .section-head p{margin:0;color:var(--muted);max-width:58ch}
+
+    .bento{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.66));
+      border:1px solid rgba(31,41,55,0.08);
+      border-radius:var(--radius-xl);
+      padding:22px;
+      box-shadow:var(--shadow);
+      transition:transform .25s ease, box-shadow .25s ease;
+      backdrop-filter:blur(8px);
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(31,41,55,0.14)}
+    .service-1{grid-column:span 7}
+    .service-2{grid-column:span 5}
+    .service-3{grid-column:span 4}
+    .service-4{grid-column:span 4}
+    .service-5{grid-column:span 4}
+    .service-6{grid-column:span 12}
+    .icon{
+      width:52px;height:52px;border-radius:18px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(31,75,110,0.12), rgba(217,179,106,0.18));
+      color:var(--primary);
+      margin-bottom:16px;
+    }
+    .card h3{margin:0 0 8px;font-size:1.15rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .hours-wrap,
+    .reviews-wrap,
+    .contact-wrap{
+      display:grid;grid-template-columns:1fr 1fr;gap:16px;
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.70));
+      border:1px solid rgba(31,41,55,0.08);
+      border-radius:var(--radius-xl);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:13px 0;text-align:left;border-bottom:1px solid rgba(31,41,55,0.08)}
+    th{font-size:.95rem;color:var(--muted);font-weight:600}
+    td strong{font-weight:700}
+    .note{
+      margin-top:14px;
+      display:inline-block;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(217,179,106,0.16);
+      color:#7b5b22;font-weight:700;font-size:.92rem;
+    }
+
+    .reviews-box{
+      min-height:220px;display:grid;place-items:center;text-align:center;
+      color:var(--muted);font-size:1.1rem
+    }
+
+    .contact-list{display:grid;gap:14px}
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:14px 0;border-bottom:1px solid rgba(31,41,55,0.08)
+    }
+    .contact-item:last-child{border-bottom:0}
+    .contact-item .dot{
+      width:40px;height:40px;border-radius:14px;flex:0 0 auto;
+      display:grid;place-items:center;
+      background:rgba(31,75,110,0.10);color:var(--primary);font-weight:800
+    }
+    .contact-item a{color:var(--primary);font-weight:700}
+    .map-link{
+      display:inline-flex;align-items:center;gap:10px;margin-top:16px;
+      min-height:48px;padding:0 16px;border-radius:16px;
+      background:var(--primary);color:#fff;font-weight:700
+    }
+
+    .footer{
+      padding:24px 0 110px;
+      color:var(--muted);
+    }
+    .footer-inner{
+      border-top:1px solid rgba(31,41,55,0.08);
+      padding-top:18px;
+      display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    }
+
+    .mobile-actions{
+      position:fixed;
+      left:12px;right:12px;bottom:12px;
+      z-index:60;
+      display:none;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      padding:10px;
+      background:rgba(255,255,255,0.78);
+      border:1px solid rgba(31,41,55,0.08);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      border-radius:22px;
+    }
+    .mobile-actions a{
+      min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800
+    }
+    .mobile-actions a:first-child{background:var(--accent);color:#fff}
+    .mobile-actions a:last-child{background:rgba(31,75,110,0.10);color:var(--primary)}
+
+    .sr-only{
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .hours-wrap,
+      .reviews-wrap,
+      .contact-wrap{grid-template-columns:1fr}
+      .art-card{min-height:420px}
+      .service-1,.service-2,.service-3,.service-4,.service-5,.service-6{grid-column:span 12}
+    }
+
+    @media (max-width: 780px){
+      .burger{display:flex}
+      .nav-menu{
+        position:absolute;left:16px;right:16px;top:calc(100% + 10px);
+        display:grid;gap:8px;padding:12px;
+        background:rgba(255,255,255,0.92);
+        border:1px solid rgba(31,41,55,0.08);
+        border-radius:22px;box-shadow:var(--shadow);
+        transform-origin:top;
+        transform:scale(.98);
+        opacity:0;visibility:hidden;pointer-events:none;
+        transition:.25s ease;
+      }
+      .nav-menu a{padding:12px 14px;border-radius:14px}
+      .nav-toggle:checked ~ .nav-menu{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
+      .nav-toggle:checked + .burger span{background:transparent}
+      .nav-toggle:checked + .burger span::before{top:0;transform:rotate(45deg)}
+      .nav-toggle:checked + .burger span::after{top:0;transform:rotate(-45deg)}
+      .section{padding:28px 0}
+      .mini-panel{grid-template-columns:1fr}
+      .mobile-actions{display:grid}
+      .footer{padding-bottom:118px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Numogalo",
+    "telephone": "",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "8 rue Eugène Varlin",
+      "postalCode": "69200",
+      "addressLocality": "Vénissieux",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-bar">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="Numogalo, retour à l'accueil">
+        <span class="brand-mark" aria-hidden="true">CLA</span>
+        <span class="brand-text">
+          <strong>Numogalo</strong>
+          <span>Numogalo intérieure &amp; extérieure</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+        <label for="nav-toggle" class="burger" aria-label="Ouvrir le menu">
+          <span></span>
+        </label>
+        <div class="nav-menu">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#horaires">Horaires</a>
+          <a href="#avis">Avis</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Peintre en bâtiment à Vénissieux</span>
+          <h1>Des murs nets, des finitions propres, un chantier soigné.</h1>
+          <p>Chez Numogalo, nous accompagnons vos projets de Numogalo et de rénovation à Vénissieux et dans l'est lyonnais, avec une attention particulière portée à la préparation des supports, à l'harmonie des teintes et à la qualité des finitions.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="#">Appeler</a>
+          </div>
+          <ul class="hero-points" aria-label="Points forts">
+            <li>Intérieur &amp; extérieur</li>
+            <li>Murs, plafonds, boiseries</li>
+            <li>Intervention à Vénissieux et Lyon</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-card" aria-hidden="true">
+            <div class="paint-badge">Finitions soignées</div>
+            <svg viewBox="0 0 640 640" role="img" aria-label="Illustration de rouleau et de nuances de Numogalo">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1f4b6e"/>
+                  <stop offset="100%" stop-color="#2f6d96"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e66a3d"/>
+                  <stop offset="100%" stop-color="#f29c73"/>
+                </linearGradient>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d9b36a"/>
+                  <stop offset="100%" stop-color="#f0d7a2"/>
+                </linearGradient>
+              </defs>
+              <rect x="58" y="118" rx="34" ry="34" width="270" height="110" fill="url(#g1)"/>
+              <rect x="314" y="142" rx="16" ry="16" width="58" height="64" fill="#dfe7ef"/>
+              <rect x="370" y="156" rx="14" ry="14" width="118" height="30" fill="#7d8898"/>
+              <rect x="464" y="174" rx="12" ry="12" width="26" height="160" fill="#c7b08b"/>
+              <rect x="447" y="324" rx="14" ry="14" width="60" height="150" fill="#2a3340"/>
+              <path d="M86 228 C122 252, 154 266, 196 278 C248 293, 294 315, 320 354 C348 395, 341 454, 294 490 C240 530, 166 524, 120 482 C64 430, 64 322, 86 228Z" fill="url(#g2)" opacity="0.95"/>
+              <circle cx="452" cy="104" r="42" fill="url(#g3)" opacity="0.95"/>
+              <circle cx="518" cy="118" r="20" fill="#1f4b6e" opacity="0.18"/>
+              <circle cx="130" cy="96" r="18" fill="#e66a3d" opacity="0.24"/>
+              <rect x="86" y="386" width="220" height="92" rx="28" fill="#ffffff" opacity="0.84"/>
+              <rect x="108" y="410" width="126" height="16" rx="8" fill="#dfe7ef"/>
+              <rect x="108" y="438" width="166" height="12" rx="6" fill="#dfe7ef"/>
+            </svg>
+            <div class="mini-panel">
+              <div class="mini-box">
+                <strong>Supports préparés</strong>
+                <span>Lessivage, reprises, lissage et application adaptée</span>
+              </div>
+              <div class="mini-box">
+                <strong>Conseil teintes</strong>
+                <span>Des ambiances cohérentes pour chaque pièce</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nos services</h2>
+          </div>
+          <p>Nous intervenons sur les surfaces courantes de l'habitat et des locaux, avec une approche sérieuse, propre et régulière du début à la fin du chantier.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card service-1">
+            <div class="icon" aria-hidden="true">🖌️</div>
+            <h3>Numogalo intérieure</h3>
+            <p>Application soignée sur murs, plafonds et pièces de vie, avec un rendu propre, homogène et adapté à l'ambiance recherchée.</p>
+          </article>
+
+          <article class="card service-2">
+            <div class="icon" aria-hidden="true">🏠</div>
+            <h3>Numogalo extérieure</h3>
+            <p>Travaux de rafraîchissement et de protection pour les surfaces extérieures, avec une attention portée à la tenue dans le temps.</p>
+          </article>
+
+          <article class="card service-3">
+            <div class="icon" aria-hidden="true">🧱</div>
+            <h3>Préparation des supports</h3>
+            <p>Rebouchage, ponçage, lissage et remise en état avant Numogalo pour garantir une finition nette.</p>
+          </article>
+
+          <article class="card service-4">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Rénovation murs &amp; plafonds</h3>
+            <p>Remise au propre des surfaces marquées par le temps, l'humidité ancienne ou l'usure du quotidien.</p>
+          </article>
+
+          <article class="card service-5">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Conseil couleurs</h3>
+            <p>Accompagnement dans le choix des teintes et des harmonies pour valoriser les volumes et la lumière.</p>
+          </article>
+
+          <article class="card service-6">
+            <div class="icon" aria-hidden="true">📐</div>
+            <h3>Finitions sur boiseries et détails</h3>
+            <p>Portes, encadrements, plinthes et éléments de finition sont traités avec le même niveau d'exigence pour un résultat cohérent dans tout l'espace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="horaires">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Horaires</h2>
+          </div>
+          <p>Retrouvez ci-dessous les créneaux d'ouverture. Pour toute demande, vous pouvez aussi nous contacter directement par téléphone.</p>
+        </div>
+
+        <div class="hours-wrap">
+          <div class="panel">
+            <table aria-label="Horaires d'ouverture">
+              <thead>
+                <tr>
+                  <th>Jour</th>
+                  <th>Ouverture</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Lundi</strong></td><td>Horaires à compléter</td></tr>
+                <tr><td><strong>Mardi</strong></td><td>Horaires à compléter</td></tr>
+                <tr><td><strong>Mercredi</strong></td><td>Horaires à compléter</td></tr>
+                <tr><td><strong>Jeudi</strong></td><td>Horaires à compléter</td></tr>
+                <tr><td><strong>Vendredi</strong></td><td>Horaires à compléter</td></tr>
+                <tr><td><strong>Samedi</strong></td><td>Horaires à compléter</td></tr>
+                <tr><td><strong>Dimanche</strong></td><td>Horaires à compléter</td></tr>
+              </tbody>
+            </table>
+            <span class="note">Horaires à compléter</span>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0">Zone d'intervention</h3>
+            <p style="color:var(--muted);margin-bottom:0">Nous intervenons à Vénissieux et dans l'agglomération lyonnaise selon la nature du chantier. N'hésitez pas à nous appeler pour nous présenter votre besoin et votre secteur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Avis clients</h2>
+          </div>
+          <p>La satisfaction de nos clients reste au cœur de notre travail au quotidien.</p>
+        </div>
+
+        <div class="reviews-wrap">
+          <div class="panel reviews-box">Vos meilleurs avis Google s'afficheront ici</div>
+          <div class="panel">
+            <h3 style="margin-top:0">Nous contacter simplement</h3>
+            <p style="color:var(--muted)">Pour parler de votre projet, obtenir un premier échange ou vérifier notre disponibilité, nous vous invitons à nous appeler ou à consulter nos coordonnées ci-dessous.</p>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn btn-primary" href="#contact">Voir la carte</a>
+              <a class="btn btn-secondary" href="#">Appeler</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+          </div>
+          <p>Nous sommes à votre disposition pour échanger sur vos travaux de Numogalo à Vénissieux et dans les environs de Lyon.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="panel">
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="dot" aria-hidden="true">📍</div>
+                <div>
+                  <strong>Adresse</strong><br />
+                  8 rue Eugène Varlin<br />
+                  69200 Vénissieux
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="dot" aria-hidden="true">☎</div>
+                <div>
+                  <strong>Téléphone</strong><br />
+                  <a href="#"></a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="dot" aria-hidden="true">🚇</div>
+                <div>
+                  <strong>Accès</strong><br />
+                  Depuis Vénissieux et l'est lyonnais, l'accès se fait facilement en voiture. Côté transports en commun lyonnais, le secteur est desservi par les lignes TCL de Vénissieux, avec une connexion pratique depuis la gare de Vénissieux et le métro D selon votre point de départ.
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="dot" aria-hidden="true">🧭</div>
+                <div>
+                  <strong>Repères</strong><br />
+                  Nous sommes situés à Vénissieux, dans un secteur facilement accessible depuis les axes reliant Lyon, Saint-Fons et le sud-est de l'agglomération.
+                </div>
+              </div>
+            </div>
+
+            <a class="map-link" href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0">Parlons de votre projet</h3>
+            <p style="color:var(--muted)">Que vous souhaitiez rafraîchir un intérieur, remettre en état des murs ou harmoniser plusieurs pièces, nous sommes disponibles pour échanger sur votre besoin.</p>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn btn-primary" href="#">Appeler</a>
+              <a class="btn btn-secondary" href="#" target="_blank" rel="noopener">Itinéraire</a>
+            </div>
+            <div style="margin-top:22px;padding:18px;border-radius:22px;background:rgba(31,75,110,0.07);border:1px solid rgba(31,41,55,0.08)">
+              <strong style="display:block;margin-bottom:6px">Numogalo</strong>
+              <span style="color:var(--muted)">Peintre en bâtiment à Vénissieux, au service de vos chantiers à Lyon et alentours.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Numogalo</strong> — </div>
+      <div>© Numogalo</div>
+    </div>
+  </footer>
+
+  <div class="mobile-actions" aria-label="Actions rapides mobiles">
+    <a href="#">Appeler</a>
+    <a href="#" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+</body>
+</html>
