@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boulangerie Othmani | Traiteur à Lyon</title>
+  <meta name="description" content="Boulangerie Othmani, traiteur à Lyon 3, au 73 cours Docteur Long. Adresse, téléphone, horaires et informations pratiques.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f1e7;
+      --surface: #fffaf5;
+      --primary: #6f3b22;
+      --secondary: #d6a15d;
+      --accent: #166a57;
+      --text: #241814;
+      --muted: #6d5b53;
+      --line: rgba(111, 59, 34, 0.14);
+      --shadow: 0 18px 50px rgba(67, 34, 17, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(214,161,93,0.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(22,106,87,0.12), transparent 30%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .demo-banner {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.45rem 1rem;
+      background: rgba(36, 24, 20, 0.9);
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 2.1rem;
+      z-index: 50;
+      padding: 0.7rem 0;
+    }
+
+    .header-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255, 250, 245, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(67, 34, 17, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-height: 44px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--secondary), #f3c889);
+      color: var(--primary);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+      flex: 0 0 auto;
+    }
+
+    .brand-text small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: -0.1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: rgba(111, 59, 34, 0.08);
+      outline: none;
+    }
+
+    .nav-toggle,
+    .nav-burger { display: none; }
+
+    .hero {
+      min-height: calc(100vh - 7rem);
+      display: grid;
+      align-items: center;
+      padding: 2rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(111, 59, 34, 0.1);
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: -0.04em;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(111, 59, 34, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.72);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-notes span {
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(111,59,34,0.1);
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 34px;
+      padding: 1.2rem;
+      background: linear-gradient(180deg, rgba(255,250,245,0.82), rgba(255,255,255,0.68));
+      border: 1px solid rgba(255,255,255,0.5);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 460px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -20% auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214,161,93,0.3), transparent 68%);
+    }
+
+    .hero-card svg {
+      width: 100%;
+      height: auto;
+    }
+
+    main section {
+      padding: 2rem 0 1rem;
+      scroll-margin-top: 8rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .section-head h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 52ch;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 250, 245, 0.82);
+      border: 1px solid rgba(111,59,34,0.12);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(67, 34, 17, 0.14);
+    }
+
+    .card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(214,161,93,0.22), rgba(22,106,87,0.12));
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+
+    .hours-wrap,
+    .reviews,
+    .contact-grid {
+      background: rgba(255,250,245,0.82);
+      border: 1px solid rgba(111,59,34,0.12);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .hours-wrap { overflow: hidden; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+
+    th, td {
+      padding: 1rem 1.1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    th { background: rgba(111,59,34,0.05); }
+
+    .reviews {
+      padding: 1.6rem;
+      text-align: center;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      padding: 1.2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(111,59,34,0.1);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 0.7rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact-list a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration-thickness: 2px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+      min-height: 44px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 2rem 0 6rem;
+      color: var(--muted);
+    }
+
+    .footer-shell {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      display: none;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: rgba(255,250,245,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(111,59,34,0.12);
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      min-height: 50px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 800;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mobile-bar a:first-child {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mobile-bar a:last-child {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid rgba(111,59,34,0.12);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .reveal.d2 { animation-delay: 0.12s; }
+    .reveal.d3 { animation-delay: 0.24s; }
+    .reveal.d4 { animation-delay: 0.36s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .span-4, .span-5, .span-6, .span-7 { grid-column: span 12; }
+    }
+
+    @media (max-width: 760px) {
+      .site-header { top: 2rem; }
+      .header-shell {
+        border-radius: 24px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-burger {
+        display: inline-flex;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.7);
+      }
+
+      .nav-burger span,
+      .nav-burger span::before,
+      .nav-burger span::after {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 99px;
+        background: var(--text);
+        position: relative;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .nav-burger span::before { position: absolute; top: -6px; }
+      .nav-burger span::after { position: absolute; top: 6px; }
+
+      .nav-toggle { display: none; }
+
+      nav {
+        width: 100%;
+        display: none;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.5rem;
+      }
+
+      nav a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-toggle:checked ~ nav { display: block; }
+      .nav-toggle:checked + label span { background: transparent; }
+      .nav-toggle:checked + label span::before { transform: translateY(6px) rotate(45deg); }
+      .nav-toggle:checked + label span::after { transform: translateY(-6px) rotate(-45deg); }
+
+      .section-head { display: block; }
+      .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; }
+      footer { padding-bottom: 7rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Boulangerie Othmani",
+    "telephone": "+33472346971",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "73 cours Docteur Long",
+      "postalCode": "69003",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="demo-banner">Maquette de démonstration</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-shell">
+        <a class="brand" href="#accueil" aria-label="Boulangerie Othmani - Accueil">
+          <span class="brand-mark" aria-hidden="true">🥖</span>
+          <span class="brand-text">Boulangerie Othmani<small>Traiteur à Lyon 3</small></span>
+        </a>
+
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Ouvrir le menu">
+        <label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#carte">Carte</a></li>
+            <li><a href="#horaires">Horaires</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">📍 Cours Docteur Long · Lyon 3 · Montchat</span>
+          <h1>Boulangerie Othmani</h1>
+          <p>Nous vous accueillons à Lyon 3 avec une offre traiteur gourmande, des préparations salées à partager et des douceurs à emporter pour vos envies du quotidien comme pour vos moments en famille.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Voir la carte</a>
+            <a class="btn btn-secondary" href="tel:0472346971">Appeler</a>
+          </div>
+          <div class="hero-notes" aria-label="Points forts">
+            <span>À emporter</span>
+            <span>Préparations salées</span>
+            <span>Douceurs du jour</span>
+          </div>
+        </div>
+
+        <div class="hero-card reveal d2" aria-hidden="true">
+          <svg viewBox="0 0 560 520" role="img" aria-label="Illustration de produits traiteur et boulangerie">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#fff7ee"/>
+                <stop offset="100%" stop-color="#f2dfc4"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0%" stop-color="#d6a15d"/>
+                <stop offset="100%" stop-color="#b57338"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="0" x2="1">
+                <stop offset="0%" stop-color="#166a57"/>
+                <stop offset="100%" stop-color="#23967a"/>
+              </linearGradient>
+            </defs>
+            <rect x="24" y="36" width="512" height="448" rx="34" fill="url(#g1)" stroke="rgba(111,59,34,0.12)"/>
+            <rect x="58" y="74" width="444" height="140" rx="28" fill="#fffaf5"/>
+            <circle cx="126" cy="144" r="42" fill="#f6e4cc"/>
+            <path d="M102 149c18-38 46-38 64 0-5 20-19 32-32 32s-27-12-32-32z" fill="url(#g2)"/>
+            <rect x="186" y="102" width="274" height="18" rx="9" fill="#ead7bf"/>
+            <rect x="186" y="136" width="206" height="14" rx="7" fill="#efdcc3"/>
+            <rect x="186" y="166" width="154" height="14" rx="7" fill="#efdcc3"/>
+            <rect x="58" y="236" width="212" height="210" rx="26" fill="#fffaf5"/>
+            <rect x="290" y="236" width="212" height="96" rx="26" fill="#fffaf5"/>
+            <rect x="290" y="350" width="212" height="96" rx="26" fill="#fffaf5"/>
+            <circle cx="164" cy="320" r="54" fill="#f8ecd9"/>
+            <path d="M118 327c14-55 78-55 92 0-8 26-28 43-46 43s-38-17-46-43z" fill="url(#g2)"/>
+            <path d="M332 280h128" stroke="#d6a15d" stroke-width="22" stroke-linecap="round"/>
+            <path d="M332 302h96" stroke="#edd9bc" stroke-width="14" stroke-linecap="round"/>
+            <path d="M332 394h134" stroke="url(#g3)" stroke-width="22" stroke-linecap="round"/>
+            <path d="M332 416h102" stroke="#d8ebe5" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="98" cy="96" r="8" fill="#166a57" opacity="0.35"/>
+            <circle cx="474" cy="414" r="10" fill="#d6a15d" opacity="0.35"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="carte">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Notre carte</h2>
+          </div>
+          <p>Nous préparons des incontournables à emporter pour le déjeuner, les repas à partager et les petites envies gourmandes de la journée.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-7 reveal d2">
+            <div class="icon" aria-hidden="true">🥪</div>
+            <h3>Sandwichs et formules salées</h3>
+            <p>Des préparations pratiques et généreuses pour une pause rapide, un déjeuner de quartier ou un repas à emporter sur le pouce.</p>
+          </article>
+
+          <article class="card span-5 reveal d3">
+            <div class="icon" aria-hidden="true">🥐</div>
+            <h3>Viennoiseries et douceurs</h3>
+            <p>Des classiques du matin et des plaisirs sucrés à retrouver selon la production du jour.</p>
+          </article>
+
+          <article class="card span-4 reveal d2">
+            <div class="icon" aria-hidden="true">🥗</div>
+            <h3>Préparations traiteur</h3>
+            <p>Des recettes salées à emporter pour les repas du quotidien et les tables conviviales.</p>
+          </article>
+
+          <article class="card span-4 reveal d3">
+            <div class="icon" aria-hidden="true">🫓</div>
+            <h3>Pains et spécialités</h3>
+            <p>Une sélection de pains et d'accompagnements pensés pour les repas de tous les jours.</p>
+          </article>
+
+          <article class="card span-4 reveal d4">
+            <div class="icon" aria-hidden="true">🍪</div>
+            <h3>Petites gourmandises</h3>
+            <p>Des bouchées sucrées à emporter pour accompagner un café, un goûter ou une visite improvisée.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horaires">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Horaires</h2>
+          </div>
+          <p>Horaires à compléter.</p>
+        </div>
+
+        <div class="hours-wrap reveal d2">
+          <table aria-label="Horaires de la Boulangerie Othmani">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Horaires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Lundi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mardi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Mercredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Jeudi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Vendredi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Samedi</td><td>Horaires à compléter</td></tr>
+              <tr><td>Dimanche</td><td>Horaires à compléter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Avis clients</h2>
+          </div>
+          <p>Retrouvez ici les retours de nos clients.</p>
+        </div>
+        <div class="reviews reveal d2">Vos meilleurs avis Google s'afficheront ici</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Contact</h2>
+          </div>
+          <p>Nous sommes situés au 73 cours Docteur Long, dans le 3e arrondissement de Lyon.</p>
+        </div>
+
+        <div class="contact-grid reveal d2">
+          <div class="contact-card">
+            <h3>Nous trouver</h3>
+            <ul class="contact-list">
+              <li><strong>Boulangerie Othmani</strong></li>
+              <li>73 cours Docteur Long<br>69003 Lyon</li>
+              <li><a href="tel:0472346971">04 72 34 69 71</a></li>
+            </ul>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=73+cours+Docteur+Long+69003+Lyon" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          </div>
+
+          <div class="contact-card">
+            <h3>Plan d'accès</h3>
+            <p>Nous vous accueillons sur le cours Docteur Long, dans le secteur de Montchat à Lyon 3. Le quartier est facilement accessible en transports en commun lyonnais, avec des arrêts de bus et le tramway T3 dans l'environnement proche selon votre point de départ. Si vous venez en voiture ou à pied, repérez le cours Docteur Long et les commerces de proximité du secteur.</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=73+cours+Docteur+Long+69003+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-shell">
+      <div>Boulangerie Othmani · 73 cours Docteur Long 69003 Lyon · 04 72 34 69 71</div>
+      <div>© Boulangerie Othmani</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Actions rapides">
+    <a href="tel:0472346971">Appeler</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=73+cours+Docteur+Long+69003+Lyon" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+  </div>
+<img src="https://numogalo.app.n8n.cloud/webhook/maquette-vue?k=boulangerie-othmani-69003" alt="" width="1" height="1" style="position:absolute;left:-9999px;top:0"></body>
+</html>
